@@ -50,6 +50,27 @@ Nicht erreichbar: Der eingebaute Browser sperrt reddit.com („not allowed due t
 
 Am 20.11.2026 nicht möglich: GitHub war im eingebauten Browser abgemeldet, und das Repository ist für den geplanten Task nicht freigegeben (Git-Push abgelehnt). Nach Stefans Anmeldung am 29.11.2026 über den Webeditor eingespielt (Inhalt per SHA-256 gegen den geprüften Stand abgeglichen); `main` war seit dem 20.11. unverändert.
 
+## 29.10.2026 (zweiter Schritt) — Brief, Ergebnis, Startseite und AGB: Belegeinsicht nach § 556 Abs. 4 BGB
+
+### Anlass
+
+Im SEO/GEO-Lauf vom selben Tag fiel auf, dass das Einsichtsrecht seit 01.01.2025 ausdrücklich in § 556 Abs. 4 BGB steht (Satz 2: Der Vermieter darf die Belege elektronisch bereitstellen). Die Ratgeber wurden dort umgestellt; verkaufter Brief, Ergebnistexte, Startseite und AGB brauchten Stefans Freigabe. Freigabe Stefan am 29.10.2026, für die AGB ausdrücklich.
+
+### Geändert
+
+1. **Brief** (`src/pdf/BriefPDF.jsx`): § 259 BGB → § 556 Abs. 4 BGB in allen drei Fassungen (Einwendungen, Auskunft, Belegeinsicht). Statt „Übersendung der Originalbelege“, auf die das Gesetz keinen Anspruch gibt, bittet der Brief um Belegeinsicht „gern per E-Mail“ bzw. um elektronische Bereitstellung oder einen Termin. Die Sätze sind bewusst nicht länger als vorher: Eine erste, längere Fassung schob im Probedruck ohne Heizkosten-Angaben die Grußformel auf eine fast leere Seite (`npm run probedruck` meldete es).
+2. **Ergebnistexte** (`src/lib/analyse.js`): drei Hinweise auf § 556 Abs. 4 BGB umgestellt.
+3. **Startseite** (`Welcome.jsx`), **Werkzeug-Text** (`werkzeuge.js`), **FAQ** (`faq.js`), **Beispielbrief** (`beispiel.js`): § 556 Abs. 4 BGB.
+4. **AGB § 2 und Leistungsbeschreibung in der Vertragsmail** (`vertrag.js`): § 556 Abs. 4 BGB; `AGB_STAND` 29.10.2026. Inhaltlich ändert sich die Leistung nicht, nur die genannte Rechtsgrundlage.
+
+Quelle: § 556 Abs. 4 BGB (gesetze-im-internet.de, 29.10.2026), Art. 14 Nr. 5 Viertes Bürokratieentlastungsgesetz, BGBl. 2024 I Nr. 323.
+
+### Geprüft
+
+`npm run check` grün (33 Seiten, 0 Verstöße; 72 Konstellationen, 0 Verletzungen; 31 Eingaben). `npm run probedruck`: keine Satzfehler, Brief einseitig. Zusätzlich Brief in den Fassungen „Auskunft“ und „Belegeinsicht“ gerendert: Text korrekt, keine leeren Seiten.
+
+Ausgerollt am 29.11.2026 nach PR #15 (Konflikt nur in CHANGELOG.md, beide Einträge übernommen).
+
 ## 29.10.2026 — SEO/GEO-Lauf: Belegeinsicht nach § 556 Abs. 4 BGB, Kurzantwort Widerspruch, Tabelle nach Wohnungsgröße, Überschrift Fristen-Artikel
 
 ### Anlass (Daten vom 29.10.2026)
