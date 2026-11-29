@@ -87,7 +87,17 @@ const ARTIKEL_ROH = [
     // ─────────────────────────────────────────────────────────────────────
     {
       id: "nebenkostenabrechnung-pruefen-lassen",
-      metaBeschreibung: "Mieterverein, Anwalt, Rechtsschutz oder online: Was es kostet, wie schnell es geht und welcher Weg zu Ihrer Nebenkostenabrechnung passt.",
+      // SEO-LAUF 20.11.2026: 177 Impressionen in 28 Tagen, Ø Position 20,1,
+      // 0 Klicks; der Hauptbegriff "nebenkostenabrechnung prüfen lassen
+      // online" steht auf 54,5. Bisher ohne eigenen Suchtitel (titelKurz +
+      // Markenzusatz, ohne Kostenangabe). Neuer Titel greift die Frage "Was kostet es, eine Nebenkostenabrechnung
+      // überprüfen zu lassen?" aus "Weitere Fragen" bei google.de auf
+      // (abgerufen 20.11.2026). Beträge wie im Text (Stand September 2026).
+      // Der bisherige Fragenblock (Liste) ist jetzt Feld "faq" und damit
+      // auch als FAQPage-Markup lesbar.
+      seoTitel: "Nebenkostenabrechnung prüfen lassen: Was es {JAHR} kostet",
+      metaBeschreibung: "Selbst und per Online-Vorschau kostenlos, Fachleute ab etwa 50 €, Mieterverein ab 96 €/Jahr, Anwalt bis 226,10 €: alle Wege mit Kosten, Dauer, Fristen.",
+      aktualisiert: "November 2026",
       titelKurz: "Nebenkostenabrechnung prüfen lassen {JAHR}",
       titel: "Nebenkostenabrechnung prüfen lassen {JAHR}: alle Wege, Kosten und Fristen im Vergleich",
       teaser: "Mieterverein, Anwalt, Rechtsschutz oder online: Was es kostet, wie schnell es geht und welcher Weg zu Ihrer Nebenkostenabrechnung passt. Mit allen Fristen und einer Anleitung zum Selbstprüfen.",
@@ -160,18 +170,24 @@ const ARTIKEL_ROH = [
         { typ: "verweis", ziel: "betriebskostenabrechnung-fristen-und-verjaehrung-2026", text: "Alle Fristen mit Ausnahmen und Beispielen stehen im Ratgeber zu Fristen und Verjährung." },
         { typ: "verweis", ziel: "widerspruch-nebenkostenabrechnung", text: "Wie ein Widerspruch gegen die Nebenkostenabrechnung aufgebaut sein muss, zeigt der Widerspruchs-Ratgeber." },
 
-        { typ: "h2", text: "Häufige Fragen" },
-        { typ: "liste", items: [
-          "Was kostet es, die Nebenkostenabrechnung prüfen zu lassen? Von kostenlos, wenn Sie selbst prüfen oder eine Online-Vorschau nutzen, über etwa 10 bis 20 Euro für einen automatisierten Bericht und ab etwa 50 Euro für Fachleute online bis zu 226,10 Euro für eine anwaltliche Erstberatung.",
-          "Kann ich die Nebenkostenabrechnung kostenlos prüfen lassen? Selbst prüfen und kostenlose Online-Vorschauen kosten nichts. Mit Rechtsschutzversicherung übernehmen manche Dienste die Prüfung ohne Zuzahlung. Als Mitglied eines Mietervereins ist die Beratung im Beitrag enthalten.",
-          "Wie lange habe ich Zeit, Einwände zu erheben? Zwölf Monate ab Zugang der Abrechnung.",
-          "Muss ich die Nachzahlung zahlen, während ich prüfen lasse? Ja, im Zweifel unter Vorbehalt. Wer gar nicht zahlt, riskiert Verzugszinsen, auch wenn der Einwand später Erfolg hat.",
-        ]},
-
         { typ: "h2", text: "Was NebenkostenRadar prüft und was nicht" },
         { typ: "text", text: "NebenkostenRadar ist eine automatisierte Prüfung. Sie geben die Posten Ihrer Abrechnung ein oder laden ein Foto hoch. Jeder Posten wird mit dem Betriebskostenspiegel des Deutschen Mieterbundes verglichen und auf Umlagefähigkeit nach § 2 BetrKV geprüft, dazu kommen die Heizkostenverordnung, die Aufteilung der CO₂-Abgabe und die Fristen. Die Basisanalyse ist kostenlos und ohne Registrierung. Der Bericht als PDF mit Musterbrief an den Vermieter kostet einmalig 12,99 Euro." },
         { typ: "text", text: "Was NebenkostenRadar nicht leistet: Belege einsehen, Ihren Mietvertrag auslegen oder Sie vertreten. Im Bericht trennen wir klar zwischen Posten, die rechtlich nicht umgelegt werden dürfen, und Posten, die nur statistisch auffällig sind. Bei hohen Beträgen oder einem Streit ist ein Mieterverein oder ein Anwalt der richtige nächste Schritt." },
         { typ: "cta", text: "Prüfen Sie Ihre Nebenkostenabrechnung jetzt kostenlos. Das Ergebnis sehen Sie sofort, bezahlen müssen Sie nur, wenn Sie den Bericht als PDF möchten." },
+      ],
+      // Fragenblock (SEO-LAUF 20.11.2026): Fragen 1, 2, 3 und 5 aus "Weitere
+      // Fragen" bei google.de für "nebenkostenabrechnung prüfen (lassen)"
+      // (abgerufen 20.11.2026). Frage 5: Die verbreiteten Fehlerquoten
+      // stammen aus Werbung von Prüfdiensten (gesehen in Anzeigen bei
+      // google.de am 20.11.2026, u. a. "9 von 10 geprüften Abrechnungen");
+      // eine unabhängige repräsentative Erhebung wurde nicht gefunden.
+      // Eigene Quoten erst ab der Mindestfallzahl der Monatsauswertung.
+      faq: [
+        { frage: "Was kostet es, eine Nebenkostenabrechnung prüfen zu lassen?", antwort: "Selbst prüfen und eine kostenlose Online-Vorschau kosten nichts. Ein automatisierter Bericht kostet etwa 10 bis 20 Euro, eine Prüfung durch Fachleute online ab etwa 50 Euro. Ein Mieterverein verlangt einen Jahresbeitrag, zum Beispiel 96 bis 120 Euro zuzüglich Aufnahmegebühr. Eine anwaltliche Erstberatung kostet Verbraucher höchstens 226,10 Euro einschließlich Umsatzsteuer (§ 34 Abs. 1 RVG). Stand der Preise: September 2026." },
+        { frage: "Kann man die Nebenkostenabrechnung kostenlos prüfen lassen?", antwort: "Ja, mit Einschränkungen. Selbst prüfen und kostenlose Online-Vorschauen kosten nichts. Mit einer Rechtsschutzversicherung, die Mietrecht abdeckt, übernehmen manche Dienste die Prüfung ohne Zuzahlung, meist aber erst nach einer Wartezeit von drei Monaten ab Vertragsbeginn. Als Mitglied eines Mietervereins ist die Beratung im Beitrag enthalten." },
+        { frage: "Wie lange hat ein Mieter Zeit, die Nebenkostenabrechnung zu prüfen?", antwort: "Zwölf Monate ab Zugang der Abrechnung. Bis dahin müssen Ihre Einwendungen beim Vermieter sein (§ 556 Abs. 3 Satz 5 BGB). Die Nachzahlung wird aber unabhängig davon fällig; wer Zweifel hat, zahlt unter Vorbehalt." },
+        { frage: "Muss ich die Nachzahlung zahlen, während ich prüfen lasse?", antwort: "Im Zweifel ja, unter Vorbehalt der Rückforderung. Wer gar nicht zahlt, riskiert Verzugszinsen, auch wenn der Einwand später Erfolg hat. Solange der Vermieter eine berechtigte Bitte um Belegeinsicht nicht erfüllt, dürfen Sie die Nachzahlung zurückhalten (§ 273 Abs. 1 BGB; BGH, Urteil vom 8. März 2006, Az. VIII ZR 78/05)." },
+        { frage: "Wie viel Prozent der Nebenkostenabrechnungen sind falsch?", antwort: "Belastbar weiß das niemand. Eine amtliche oder unabhängige repräsentative Erhebung haben wir nicht gefunden (Recherche November 2026). Die verbreiteten Quoten stammen aus der Werbung von Prüfdiensten und beziehen sich auf die dort geprüften Abrechnungen, also meist auf Fälle, in denen Mieter schon Zweifel hatten. NebenkostenRadar veröffentlicht eigene Zahlen erst, wenn genügend Prüfungen für eine Auswertung vorliegen." },
       ],
     },
     {
@@ -847,9 +863,17 @@ const ARTIKEL_ROH = [
       // Crawl am 18.10. live ist. Häufigste sichtbare Suchanfrage: "wann kommt
       // die nebenkostenabrechnung 2026" (und Varianten). Titel jetzt als
       // genau diese Frage mit Antwort; Kurzantwort-Block oben, BGH zum Zugang.
-      seoTitel: "Wann kommt die Nebenkostenabrechnung {VORJAHR}? Bis 31.12.{JAHR}",
-      metaBeschreibung: "Spätestens am 31.12.{JAHR} muss die Abrechnung {VORJAHR} bei Ihnen sein. Absenden reicht nicht (BGH). Kommt sie später, entfällt die Nachzahlung meist.",
-      aktualisiert: "Oktober 2026",
+      // SEO-LAUF 20.11.2026: 7.029 Impressionen in 28 Tagen, Ø Position 6,7,
+      // CTR 0,4 %. Gesucht wird ganz überwiegend mit dem laufenden Jahr
+      // ("wann kommt die nebenkostenabrechnung 2026": 333 Impressionen, dazu
+      // Varianten mit zusammen rund 300; mit dem Vorjahr nur rund 60). Titel
+      // und Überschrift nannten bisher das Vorjahr ("… 2025?"), die Suchenden
+      // meinen die Abrechnung, die {JAHR} kommt. Jetzt nennt der Titel die
+      // Frage in ihrer Wortwahl und den Stichtag; die Beschreibung klärt, für
+      // welches Jahr abgerechnet wird. Quelle Stichtag: § 556 Abs. 3 Satz 2 BGB.
+      seoTitel: "Wann kommt die Nebenkostenabrechnung {JAHR}? Frist 31.12.{JAHR}",
+      metaBeschreibung: "Die Abrechnung für {VORJAHR} muss bis 31.12.{JAHR} bei Ihnen sein, Absenden reicht nicht (BGH). Kommt sie später, entfällt die Nachzahlung meist.",
+      aktualisiert: "November 2026",
       titelKurz: "Fristen und Verjährung 2026",
       // SEO-LAUF 29.10.2026: Google zeigte in der Trefferliste nicht den
       // <title> (seit 23.10. "Wann kommt die Nebenkostenabrechnung …?"),
@@ -859,7 +883,7 @@ const ARTIKEL_ROH = [
       // Hauptüberschrift, wenn sie besser zum Inhalt zu passen scheint.
       // Überschrift deshalb an die Suchfrage angeglichen; Titel und H1 sagen
       // jetzt dasselbe. URL unverändert.
-      titel: "Wann kommt die Nebenkostenabrechnung {VORJAHR}? Fristen und Verjährung",
+      titel: "Wann kommt die Nebenkostenabrechnung {JAHR}? Fristen und Verjährung",
       teaser: "Wann muss der Vermieter abrechnen, wie lange können Sie widersprechen und ab wann sind Nachforderungen verjährt? Der komplette Überblick über alle Fristen rund um die Betriebskostenabrechnung 2026.",
       datum: "Juli 2026",
       lesezeit: "9 Min.",
@@ -1020,6 +1044,9 @@ const ARTIKEL_ROH = [
       // nebenkostenabrechnung 2026") und "Wird auch oft gesucht" bei google.de
       // ("Nebenkostenabrechnung Zahlungsfrist 14 Tage", "… zu spät").
       faq: [
+        // SEO-LAUF 20.11.2026: Frage aus "Weitere Fragen" bei google.de für
+        // "wann kommt die nebenkostenabrechnung 2026" (abgerufen 20.11.2026).
+        { frage: "Für welches Jahr kommt jetzt die Nebenkostenabrechnung?", antwort: "Für das Vorjahr. Wer {JAHR} eine Abrechnung erhält, bekommt in aller Regel die Abrechnung über {VORJAHR}, wenn der Abrechnungszeitraum dem Kalenderjahr entspricht. Der Vermieter kann erst abrechnen, wenn der Zeitraum abgelaufen ist, und hat danach zwölf Monate Zeit (§ 556 Abs. 3 Satz 2 BGB). Welchen Zeitraum Ihre Abrechnung betrifft, muss auf ihr angegeben sein." },
         { frage: "Wann kommt die Nebenkostenabrechnung {JAHR}?", antwort: "Im Jahr {JAHR} ist die Abrechnung für {VORJAHR} dran: Sie muss spätestens am 31. Dezember {JAHR} bei Ihnen sein (§ 556 Abs. 3 Satz 2 BGB). Die Abrechnung über das laufende Jahr {JAHR} kommt erst {FOLGEJAHR}, spätestens am 31. Dezember {FOLGEJAHR}. Einen früheren gesetzlichen Termin gibt es nicht." },
         { frage: "Reicht es, wenn der Vermieter die Abrechnung am 31. Dezember abschickt?", antwort: "Nein. Die Abrechnung muss Ihnen innerhalb der Frist zugehen, die rechtzeitige Absendung genügt nicht. Für einen einfachen Brief gibt es keinen Anscheinsbeweis, dass er angekommen ist, und Verzögerungen oder Verluste bei der Post muss sich der Vermieter grundsätzlich zurechnen lassen (BGH, Urteil vom 21. Januar 2009, VIII ZR 107/08)." },
         { frage: "Wie lange habe ich Zeit, die Nachzahlung zu bezahlen?", antwort: "Eine feste gesetzliche Zahlungsfrist von 14 oder 30 Tagen gibt es nicht. In Verzug kommen Sie nach einer Mahnung des Vermieters (§ 286 Abs. 1 BGB) oder spätestens 30 Tage nach Fälligkeit und Zugang, wenn die Abrechnung ausdrücklich auf diese Folge hinweist (§ 286 Abs. 3 BGB). Die zwölf Monate für Einwendungen schieben die Zahlung nicht hinaus. Wer Zweifel hat, zahlt unter Vorbehalt und lässt die Abrechnung prüfen." },
@@ -1333,13 +1360,18 @@ const ARTIKEL_ROH = [
       // in den KI-Übersichten (260 Impressionen). Titel bisher ohne Zahl,
       // und die Seite versprach ein "Muster", das sie nicht enthielt. Jetzt:
       // konkrete Frist im Titel, echter Musterbrief und Fragenblock.
-      seoTitel: "Widerspruch Nebenkostenabrechnung: 12 Monate Frist + Muster",
+      // SEO-LAUF 20.11.2026: Für den Hauptbegriff "widerspruch
+      // nebenkostenabrechnung" steht die Seite nur auf Ø Position 48,8 (51
+      // Impressionen in 28 Tagen), die Seite insgesamt auf 9,1. Die vorderen
+      // Treffer bei google.de (20.11.2026) führen das Jahr bzw. "Muster" im
+      // Titel; Jahr ergänzt. Dazu zwei Fragen aus "Weitere Fragen".
+      seoTitel: "Widerspruch Nebenkostenabrechnung {JAHR}: Frist + Muster",
       metaBeschreibung: "12 Monate ab Zugang (§ 556 Abs. 3 BGB), die Nachzahlung wird aber früher fällig. Mit kostenlosem Musterbrief zum Kopieren und Anleitung in 5 Schritten.",
       titelKurz: "Widerspruch Nebenkostenabrechnung",
       titel: "Widerspruch Nebenkostenabrechnung {JAHR}: Frist, Musterbrief & Anleitung",
       teaser: "12 Monate Zeit für den Widerspruch, aber die Nachzahlung wird früher fällig: Viele Mieter verwechseln diese Fristen. Mit Musterbrief zum Kopieren.",
       datum: "Juni 2026",
-      aktualisiert: "Oktober 2026",
+      aktualisiert: "November 2026",
       lesezeit: "6 Min.",
       bild: "/artikelbilder/widerspruch-nebenkostenabrechnung.jpg",
       bildAlt: "Person schreibt mit einem Stift auf einen Notizblock",
@@ -1424,6 +1456,10 @@ const ARTIKEL_ROH = [
         { frage: "Wie lange kann ich gegen die Nebenkostenabrechnung Widerspruch einlegen?", antwort: "Ihre Einwendungen müssen dem Vermieter spätestens bis zum Ablauf des zwölften Monats nach Zugang der Abrechnung vorliegen (§ 556 Abs. 3 Satz 5 BGB). Danach sind sie ausgeschlossen, es sei denn, Sie haben die Verspätung nicht zu vertreten (Satz 6). Notieren Sie deshalb das Datum, an dem die Abrechnung bei Ihnen angekommen ist." },
         { frage: "Muss der Vermieter auf einen Widerspruch reagieren?", antwort: "Eine gesetzliche Antwortfrist gibt es nicht. Der Vermieter muss Ihnen aber auf Verlangen Einsicht in die Belege gewähren (§ 556 Abs. 4 BGB). Ihre Einwendungen bleiben auch dann wirksam erhoben, wenn er nicht antwortet, sofern sie rechtzeitig bei ihm eingegangen sind." },
         { frage: "Ist ein Widerspruch per E-Mail wirksam?", antwort: "Das Gesetz verlangt nur, dass Sie dem Vermieter Ihre Einwendungen mitteilen (§ 556 Abs. 3 Satz 5 BGB), eine bestimmte Form schreibt es nicht vor. Entscheidend ist, dass Sie den rechtzeitigen Zugang später nachweisen können. Ein Brief per Einwurf-Einschreiben ist dafür ein verbreiteter Weg." },
+        // SEO-LAUF 20.11.2026: zwei Fragen aus "Weitere Fragen" bei google.de
+        // für "widerspruch nebenkostenabrechnung" (abgerufen 20.11.2026).
+        { frage: "Wie schreibe ich einen Widerspruch gegen die Nebenkostenabrechnung?", antwort: "Nennen Sie die Abrechnung mit Datum und Abrechnungszeitraum und den Tag, an dem sie bei Ihnen eingegangen ist. Führen Sie dann jede beanstandete Position einzeln mit Betrag und Begründung auf; eine pauschale Ablehnung genügt nicht. Verlangen Sie bei Zweifeln Einsicht in die Belege (§ 556 Abs. 4 BGB) und behalten Sie sich weitere Einwendungen vor. Schicken Sie den Brief so, dass Sie den rechtzeitigen Zugang nachweisen können. Ein Musterbrief zum Kopieren steht oben in diesem Artikel." },
+        { frage: "Was macht eine Nebenkostenabrechnung ungültig?", antwort: "Formell unwirksam ist eine Abrechnung nach der ständigen Rechtsprechung des Bundesgerichtshofs, wenn eine der Mindestangaben fehlt: die Gesamtkosten je Kostenart, der Verteilerschlüssel, die Berechnung Ihres Anteils und der Abzug Ihrer Vorauszahlungen. Kommt sie erst nach Ablauf der zwölf Monate (§ 556 Abs. 3 Satz 2 BGB), bleibt sie zwar eine Abrechnung, eine Nachzahlung kann der Vermieter dann aber in der Regel nicht mehr verlangen. Falsche Beträge oder nicht umlagefähige Posten machen die Abrechnung nicht ungültig, sie muss dann korrigiert werden." },
         { frage: "Was passiert nach einem Widerspruch?", antwort: "Der Vermieter prüft Ihre Einwendungen und korrigiert die Abrechnung, legt Belege vor oder bleibt bei seiner Abrechnung. Bleibt es strittig, können ein Mieterverein oder eine Anwältin für Mietrecht weiterhelfen. Bis zur Klärung ist die Zahlung unter Vorbehalt der sichere Weg." },
       ],
     },

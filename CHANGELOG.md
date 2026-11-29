@@ -2,6 +2,54 @@
 
 Alle wesentlichen Änderungen an diesem Projekt, mit Datum und Begründung. Dient der Nachvollziehbarkeit, damit auch ohne KI-Unterstützung verstanden werden kann, warum etwas so ist, wie es ist.
 
+## 20.11.2026 — SEO/GEO-Lauf: Fristen-Titel auf das laufende Jahr, Fragenblöcke „prüfen lassen“ und Widerspruch
+
+### Anlass (Daten vom 20.11.2026)
+
+Search Console, letzte 28 Tage: 155 Klicks, 23.500 Impressionen, CTR 0,7 %, Ø Position 8,2 (29.10.: 51 / 7.680 / 0,7 % / 10,7; Referenz 17.10.: 31 / 3.430 / 0,9 % / 11,6). 3 Monate: 214 / 30.300 / 0,7 % / 9,1.
+
+| Seite | Klicks | Impr. 28 T | CTR | Ø Pos. |
+|---|---|---|---|---|
+| /ratgeber/muellgebuehren-und-abfallentsorgung-als-betriebskosten-2026 | 30 | 5.597 | 0,5 % | 6,1 |
+| /ratgeber/betriebskostenabrechnung-fristen-und-verjaehrung-2026 | 27 | 7.029 | 0,4 % | 6,7 |
+| /ratgeber/belegeinsicht-nebenkostenabrechnung-verlangen | 26 | 1.686 | 1,5 % | 5,6 |
+| /ratgeber/betriebskostenspiegel-2024 | 21 | 2.484 | 0,8 % | 12,4 |
+| /ratgeber/widerspruch-nebenkostenabrechnung | 20 | 2.800 | 0,7 % | 9,1 |
+| /nebenkostenabrechnung-pruefen | 5 | 119 | 4,2 % | 23,9 |
+| /ratgeber/nebenkostenabrechnung-pruefen-lassen | 0 | 177 | 0 % | 20,1 |
+
+Suchanfragen: „wann kommt die nebenkostenabrechnung 2026“ 333 Impressionen (Pos. 6,0), Varianten mit dem laufenden Jahr zusammen rund 300 weitere, mit dem Vorjahr rund 60. „widerspruch nebenkostenabrechnung“ Pos. 48,8. Kaufabsicht: „… prüfen lassen online“ 54,5, „… prüfen online kostenlos“ 18,7, „… prüfen lassen kostenlos“ 59,6, „wo kann man kostenlos die nebenkostenabrechnung prüfen lassen“ 75,8.
+
+Funnel (Issue #14, Monatsauswertung Oktober 2026): 25 Prüfungen gestartet, 6 Ergebnisse angezeigt, 0 Kaufklicks gezählt, 1 Kauf (Auswertung + Brief, 12,99 €), keine Partnerbesuche. Mindestfallzahl für Kennzahlen nicht erreicht. Auffällig: 1 Kauf bei 0 gezählten Kaufklicks, der Kaufklick-Zähler sollte geprüft werden.
+
+google.de am 20.11.2026:
+- „wann kommt die nebenkostenabrechnung 2026“: KI-Übersicht nennt nebenkostenradar.com als eine von drei Quellen; die Quellenkarte zeigt unsere Überschrift „Wann kommt die Nebenkostenabrechnung 2025 …“, gesucht wird mit 2026. Organisch vorn: nebenkostenpro.de, anwalt.de, mineko.de, nebify.de, hortus-haus.de, prentha.de.
+- „betriebskostenspiegel 2026“: wir Platz 4 (vor uns nebenkostenpro.de, mieterbund.de, mein-nebenkostenrechner.de).
+- „nebenkostenabrechnung prüfen“ / „… prüfen lassen“: Anzeigen mineko.de, nebenkostenprofi.de (nur Gewerbe), mister-check.com, mieterhilfeverein.de, yourxpert.de, ergo.de. KI-Übersicht nennt NebenkostenPro als Online-Tool. Wir nicht unter den ersten 9.
+- „widerspruch nebenkostenabrechnung“: Anzeige mieterverein-hamburg.de; vorn mieterengel.de, fachanwalt.de, mein-nebenkostenrechner.de („… 2026: Muster & …“). Die KI-Übersicht nennt den Widerspruch weiter „schriftlich“; § 556 Abs. 3 Satz 5 BGB verlangt nur, die Einwendungen mitzuteilen.
+
+### Rechtslage
+
+BGH-Pressemitteilungen 207/2026 bis 222/2026 (29.10.–19.11.2026): nichts zu Betriebskosten. DMB-Betriebskostenspiegel unverändert (2,67 €/m², Abrechnungsjahr 2024; mieterbund.de, abgerufen 20.11.2026). Hinweis ohne Primärquelle: Sekundärquellen (gegen-hartz.de) berichten über eine Heizkosten-Beteiligung von Vermietern ab 2028; nicht übernommen, im nächsten Lauf mit Gesetzestext prüfen.
+
+### Änderungen
+
+1. **Fristen-Artikel**: Suchtitel „Wann kommt die Nebenkostenabrechnung {JAHR}? Frist 31.12.{JAHR}“ und Überschrift mit {JAHR} statt {VORJAHR}; Beschreibung nennt, dass für {VORJAHR} abgerechnet wird. Neue Frage „Für welches Jahr kommt jetzt die Nebenkostenabrechnung?“ (aus „Weitere Fragen“). Begründung: stärkste Seite nach Impressionen, CTR 0,4 %, Titel passte nicht zur Wortwahl der Suchenden. Rechtsgrundlage unverändert § 556 Abs. 3 Satz 2 BGB.
+2. **Ratgeber „prüfen lassen“**: eigener Suchtitel „Nebenkostenabrechnung prüfen lassen: Was es {JAHR} kostet“ und Beschreibung mit den Beträgen aus dem Text (Stand September 2026). Fragenliste in einen Fragenblock mit FAQPage-Markup umgewandelt, ergänzt um „Wie viel Prozent der Nebenkostenabrechnungen sind falsch?“: Antwort trennt Werbequoten von Prüfdiensten (bezogen auf geprüfte, also meist strittige Abrechnungen) von belegten Zahlen; eine unabhängige repräsentative Erhebung wurde nicht gefunden. Saisonplan Oktober bis Dezember: „prüfen lassen“ ist Schwerpunkt.
+3. **Widerspruch-Artikel**: Jahr im Suchtitel („Widerspruch Nebenkostenabrechnung {JAHR}: Frist + Muster“), zwei Fragen aus „Weitere Fragen“: „Wie schreibe ich einen Widerspruch …?“ und „Was macht eine Nebenkostenabrechnung ungültig?“ (formelle Mindestangaben nach ständiger BGH-Rechtsprechung, wie im Artikel zur formell unwirksamen Abrechnung; Abgrenzung zu inhaltlichen Fehlern und Fristversäumnis).
+
+### Reddit
+
+Nicht erreichbar: Der eingebaute Browser sperrt reddit.com („not allowed due to safety restrictions“), die Websuche mit `site:reddit.com` lieferte keine Reddit-Treffer. Keine Spiegelseiten genutzt. Keine Reddit-Befunde in diesem Lauf.
+
+### Geprüft
+
+`npm run check` grün (33 Seiten, 0 Verstöße; 72 Konstellationen, 0 Verletzungen; 31 Eingaben). Playwright 390 px: drei Seiten 200, Titel korrekt, neue Fragen sichtbar, kein Seitenüberlauf, keine Konsolenfehler.
+
+### Ausrollen
+
+Am 20.11.2026 nicht möglich: GitHub war im eingebauten Browser abgemeldet, und das Repository ist für den geplanten Task nicht freigegeben (Git-Push abgelehnt). Nach Stefans Anmeldung am 29.11.2026 über den Webeditor eingespielt (Inhalt per SHA-256 gegen den geprüften Stand abgeglichen); `main` war seit dem 20.11. unverändert.
+
 ## 29.10.2026 (zweiter Schritt) — Brief, Ergebnis, Startseite und AGB: Belegeinsicht nach § 556 Abs. 4 BGB
 
 ### Anlass
@@ -20,6 +68,8 @@ Quelle: § 556 Abs. 4 BGB (gesetze-im-internet.de, 29.10.2026), Art. 14 Nr. 5 Vi
 ### Geprüft
 
 `npm run check` grün (33 Seiten, 0 Verstöße; 72 Konstellationen, 0 Verletzungen; 31 Eingaben). `npm run probedruck`: keine Satzfehler, Brief einseitig. Zusätzlich Brief in den Fassungen „Auskunft“ und „Belegeinsicht“ gerendert: Text korrekt, keine leeren Seiten.
+
+Ausgerollt am 29.11.2026 nach PR #15 (Konflikt nur in CHANGELOG.md, beide Einträge übernommen).
 
 ## 29.10.2026 — SEO/GEO-Lauf: Belegeinsicht nach § 556 Abs. 4 BGB, Kurzantwort Widerspruch, Tabelle nach Wohnungsgröße, Überschrift Fristen-Artikel
 
