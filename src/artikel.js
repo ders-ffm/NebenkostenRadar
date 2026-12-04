@@ -57,6 +57,19 @@ function groessenTabelle() {
   return [kopf, ...zeilen];
 }
 
+// Gartenpflege nach Wohnungsgröße (SEO-LAUF 04.12.2026). Wie oben aus
+// BUSINESS.RICHTWERTE berechnet, damit eine neue DMB-Ausgabe automatisch
+// in Tabelle, Titel und Text ankommt.
+const euroDE = (x, stellen) => x.toLocaleString("de-DE", { minimumFractionDigits: stellen, maximumFractionDigits: stellen }) + "\u00A0€";
+function gartenTabelle() {
+  const g = BUSINESS.RICHTWERTE.gartenpflege;
+  const kopf = ["Fläche", "Ø Monat", "Ø Jahr"];
+  const zeilen = [50, 70, 90, 110].map(qm => [qm + "\u00A0m²", euroDE(g * qm, 2), euroDE(g * qm * 12, 0)]);
+  return [kopf, ...zeilen];
+}
+const GARTEN_QM = euroDE(BUSINESS.RICHTWERTE.gartenpflege, 2);
+const GARTEN_70_JAHR = euroDE(BUSINESS.RICHTWERTE.gartenpflege * 70 * 12, 0);
+
 const ARTIKEL_ROH = [
     // ─────────────────────────────────────────────────────────────────────
     // ZIELSEITE "Nebenkostenabrechnung prüfen lassen", angelegt 25.09.2026.
@@ -434,6 +447,13 @@ const ARTIKEL_ROH = [
         {
                 "typ": "text",
                 "text": "Übernimmt der Hausmeister zusätzlich die Gartenpflege oder die Treppenhausreinigung, dürfen diese Kosten zwar grundsätzlich umgelegt werden, aber nur einmal. Wenn der Hausmeister etwa die Treppenhausreinigung übernimmt, darf der Vermieter entweder die Reinigungskosten als Teil der Hausmeisterkosten abrechnen oder die Position Gebäudereinigung separat aufführen, nicht beides gleichzeitig. Findet sich in Ihrer Abrechnung sowohl eine eigene Position 'Gartenpflege' oder 'Reinigung' als auch Hausmeisterkosten, die diese Leistungen mit umfassen, sollten Sie genau nachrechnen."
+        },
+        // SEO-LAUF 04.12.2026: interne Verlinkung auf den Gartenpflege-
+        // Artikel; bisher verwies keine Seite darauf.
+        {
+                "typ": "verweis",
+                "ziel": "gartenpflege-nebenkostenabrechnung",
+                "text": "Was zur Gartenpflege gehört, was sie im Schnitt pro Quadratmeter kostet und was der BGH zur Baumfällung entschieden hat, steht im Ratgeber zur Gartenpflege."
         },
         {
                 "typ": "h2",
@@ -1581,6 +1601,10 @@ const ARTIKEL_ROH = [
         ]},
         { typ: "verweis", ziel: "kabelanschluss-nicht-umlagefaehig", text: "Steht in Ihrer Abrechnung trotzdem noch ein Posten für Kabel oder Gemeinschaftsantenne? Seit Juli 2024 ist er grundsätzlich nicht mehr umlagefähig, was das für Sie bedeutet, steht im Detailartikel." },
         { typ: "verweis", ziel: "grundsteuerreform-2026-auswirkungen-auf-die-nebenkostenabrechnung", text: "Ein zweiter Kostentreiber kommt gerade erst in den Abrechnungen an: die reformierte Grundsteuer, die seit Januar 2025 neu berechnet wird." },
+        // SEO-LAUF 04.12.2026: Verweise auf die Detailartikel einzelner
+        // Kostenarten (Gartenpflege bisher ohne interne Verlinkung).
+        { typ: "verweis", ziel: "gartenpflege-nebenkostenabrechnung", text: "Einzelne Kostenarten im Detail: Was bei der Gartenpflege umlagefähig ist und was sie im Schnitt pro Quadratmeter kostet." },
+        { typ: "verweis", ziel: "muellgebuehren-und-abfallentsorgung-als-betriebskosten-2026", text: "Müllgebühren: Ob nach Personen oder Fläche verteilt wird und was im Schnitt normal ist." },
 
         { typ: "h2", text: "Die Grenzen des Betriebskostenspiegels, ehrlich betrachtet" },
         { typ: "text", text: "Der DMB-Betriebskostenspiegel ist ein bundesweiter Durchschnitt. Er unterscheidet nicht nach Region, Gebäudegröße oder Ausstattung. Das macht ihn zu einem guten ersten Anhaltspunkt, aber zu einem schlechten Beweismittel und wer ihn als Beweis benutzt, verliert im Zweifel die Diskussion mit dem Vermieter." },
@@ -1617,7 +1641,7 @@ const ARTIKEL_ROH = [
       faq: [
         { frage: "Wie viel Nebenkosten sind {JAHR} normal?", antwort: "Laut aktuellem Betriebskostenspiegel des Deutschen Mieterbunds (Abrechnungsjahr 2024, veröffentlicht am 18.12.2025) zahlen Mieter im Schnitt 2,67 € pro Quadratmeter und Monat, Heizung und Warmwasser eingerechnet. Fallen alle denkbaren Kostenarten an, können es bis zu 3,68 € sein. Für eine 75-Quadratmeter-Wohnung entspricht der Durchschnitt rund 200 € im Monat." },
         { frage: "Wie hoch sind die Nebenkosten pro m² im Durchschnitt?", antwort: "Im Schnitt 2,67 € pro Quadratmeter und Monat, Heizung und Warmwasser eingerechnet (DMB-Betriebskostenspiegel, Abrechnungsjahr 2024). Für 50 m² sind das rund 134 € im Monat, für 70 m² rund 187 €, für 100 m² rund 267 €. Ohne Heizung und Warmwasser (1,32 €) bleiben im Schnitt rund 1,35 € pro m² für die übrigen Betriebskosten." },
-        { frage: "Gibt es schon einen Betriebskostenspiegel für das Abrechnungsjahr 2025?", antwort: "Noch nicht (geprüft am 29.10.2026 auf mieterbund.de). Die aktuelle Ausgabe wertet das Abrechnungsjahr 2024 aus und wurde am 18.12.2025 veröffentlicht. Sobald der Deutsche Mieterbund neue Werte veröffentlicht, übernehmen wir sie hier." },
+        { frage: "Gibt es schon einen Betriebskostenspiegel für das Abrechnungsjahr 2025?", antwort: "Noch nicht (geprüft am 04.12.2026 auf mieterbund.de). Die aktuelle Ausgabe wertet das Abrechnungsjahr 2024 aus und wurde am 18.12.2025 veröffentlicht. Sobald der Deutsche Mieterbund neue Werte veröffentlicht, übernehmen wir sie hier." },
         { frage: "Wie hoch sind die durchschnittlichen Heizkosten pro Quadratmeter?", antwort: "Für Heizung und Warmwasser nennt der Deutsche Mieterbund für das Abrechnungsjahr 2024 durchschnittlich 1,32 € pro Quadratmeter und Monat, als Spitzenwert 2,18 €. Wie hoch die Kosten im Einzelfall sind, hängt stark vom energetischen Zustand des Gebäudes, vom Energieträger und vom Versorger ab." },
         { frage: "Woher stammen die Daten?", antwort: "Vom Deutschen Mieterbund, ausgewertet aus bundesweit eingereichten realen Abrechnungen. Die Ausgabe für das Abrechnungsjahr 2024 wurde am 18.12.2025 veröffentlicht." },
         { frage: "Warum gibt es keine Werte für meine Stadt?", antwort: "Auf Stadt- oder Kreisebene existieren in Deutschland keine belastbaren Betriebskostendaten. Was dort veröffentlicht wird, sind Mietspiegel: Die bilden die Kaltmiete ab, nicht die Nebenkosten." },
@@ -1927,32 +1951,83 @@ const ARTIKEL_ROH = [
     },
     {
       id: "gartenpflege-nebenkostenabrechnung",
-      metaBeschreibung: "Rasenmähen ja, neue Bäume nein: Wo die Grenze zwischen Pflege und Neuanlage verläuft und was Sie zahlen müssen, auch ohne eigenen Gartenzugang.",
+      // SEO-LAUF 04.12.2026: 487 Impressionen in 28 Tagen bei Ø Position 59
+      // (7 Tage: 241, Position 74), verteilt auf viele Varianten wie
+      // "nebenkosten gartenpflege", "kosten gartenpflege pro qm nebenkosten",
+      // "überhöhte nebenkosten gartenpflege", "gartenpflege auf mieter
+      // umlegen". Die vorderen Treffer bei google.de (04.12.2026) nennen den
+      // Durchschnitt pro m² und erklären, was bei zu hohen Kosten zu tun ist;
+      // der Artikel hatte beides nicht. Außerdem war die Baumfällung als
+      // "umstritten" beschrieben, obwohl der BGH sie seit 2021 als
+      // umlagefähig ansieht (VIII ZR 107/20). Quellen: DMB-Betriebskosten-
+      // spiegel (Grafik "BKS-2024-Deutschland", abgerufen 04.12.2026),
+      // BGH-Urteile VIII ZR 107/20 und VIII ZR 33/15 (bundesgerichtshof.de,
+      // abgerufen 04.12.2026). URL unverändert.
+      seoTitel: "Gartenpflege Nebenkosten: Schnitt " + GARTEN_QM + "/m² im Monat",
+      metaBeschreibung: "Im Schnitt " + GARTEN_QM + " pro m² und Monat (DMB). Was umlagefähig ist, was der BGH zu Baumfällung und öffentlichen Flächen sagt und was bei zu hohen Kosten hilft.",
       titelKurz: "Gartenpflege in der Abrechnung",
-      titel: "Gartenpflege in der Nebenkostenabrechnung: Was umlagefähig ist",
-      teaser: "Rasenmähen ja, neue Bäume nein: Bei der Gartenpflege verläuft die Grenze zwischen laufender Pflege und einmaliger Neuanlage. Was das für Ihre Abrechnung bedeutet, auch ohne eigenen Gartenzugang.",
+      titel: "Gartenpflege in der Nebenkostenabrechnung: Was umlagefähig ist und was sie im Schnitt kostet",
+      teaser: "Rasenmähen ja, neue Bäume nein: Bei der Gartenpflege verläuft die Grenze zwischen laufender Pflege und einmaliger Neuanlage. Mit Durchschnittskosten pro m², den wichtigsten BGH-Urteilen und dem Vorgehen bei zu hohen Kosten.",
       datum: "September 2026",
-      lesezeit: "5 Min.",
+      aktualisiert: "Dezember 2026",
+      lesezeit: "7 Min.",
       bild: "/artikelbilder/gartenpflege-nebenkostenabrechnung.jpg",
       bildAlt: "Gepflegter Rasen mit Hecke vor einem Wohngebäude",
       kategorie: "Mietrecht",
-      keywords: ["Gartenpflege Nebenkosten", "§ 2 Nr. 10 BetrKV", "Gartenkosten umlagefähig"],
+      keywords: ["Gartenpflege Nebenkosten", "§ 2 Nr. 10 BetrKV", "Gartenkosten umlagefähig", "Gartenpflege pro qm", "Gartenpflege zu hoch"],
       inhalt: [
         { typ: "intro", text: "Die Gartenpflege ist einer der Posten, bei denen sich zwei Fragen überlagern: Darf sie überhaupt umgelegt werden und ist der Betrag angemessen? Die erste Frage ist rechtlich meist schnell beantwortet, die zweite lohnt den genaueren Blick." },
+        { typ: "h2", text: "Kurz beantwortet" },
+        { typ: "liste", items: [
+          "Umlagefähig, wenn der Mietvertrag die Umlage der Betriebskosten vereinbart: § 2 Nr. 10 BetrKV nennt die Gartenpflege ausdrücklich.",
+          "Im Schnitt " + GARTEN_QM + " pro Quadratmeter Wohnfläche und Monat, bei 70 m² also rund " + GARTEN_70_JAHR + " im Jahr (Betriebskostenspiegel des Deutschen Mieterbunds, Abrechnungsjahr 2024).",
+          "Laufende Pflege ja, Neuanlage und Umgestaltung nein.",
+          "Das Fällen eines morschen, nicht mehr standsicheren Baums ist grundsätzlich umlagefähig (BGH, Urteil vom 10. November 2021, VIII ZR 107/20).",
+          "Flächen, die für die Öffentlichkeit gewidmet sind, gehören nicht dazu (BGH, Urteil vom 10. Februar 2016, VIII ZR 33/15).",
+          "Bei auffällig hohen Kosten: Belege einsehen (§ 556 Abs. 4 BGB) und innerhalb von zwölf Monaten nach Zugang widersprechen (§ 556 Abs. 3 Satz 5 BGB).",
+        ]},
         { typ: "h2", text: "Grundsätzlich umlagefähig" },
         { typ: "text", text: "§ 2 Nr. 10 BetrKV nennt die Kosten der Gartenpflege ausdrücklich: die Pflege gärtnerisch angelegter Flächen einschließlich der Erneuerung von Pflanzen und Gehölzen, die Pflege von Spielplätzen einschließlich der Erneuerung von Sand sowie die Pflege von Plätzen, Zugängen und Zufahrten, die dem nicht öffentlichen Verkehr dienen." },
         { typ: "text", text: "Bemerkenswert ist der Zusatz „einschließlich der Erneuerung von Pflanzen und Gehölzen“. Das Ersetzen einer eingegangenen Hecke ist also umlagefähig, obwohl es einer Reparatur ähnelt. Der Verordnungsgeber hat das bewusst so geregelt." },
+        { typ: "h2", text: "Was kostet Gartenpflege im Schnitt pro m²?" },
+        { typ: "text", text: "Laut Betriebskostenspiegel des Deutschen Mieterbunds zahlten Mieterinnen und Mieter für die Gartenpflege im Abrechnungsjahr 2024 durchschnittlich " + GARTEN_QM + " pro Quadratmeter Wohnfläche und Monat. Daraus ergeben sich diese Beträge:" },
+        { typ: "tabelle", zeilen: gartenTabelle() },
+        { typ: "hinweis", text: "Der Durchschnitt ist eine Orientierung, keine Obergrenze. Große Gartenflächen, wenige Wohnungen im Haus oder ein Spielplatz treiben die Kosten nach oben. Liegt Ihr Betrag deutlich darüber, ist das ein Anlass, die Belege anzusehen, aber noch kein Beweis für einen Fehler." },
+        { typ: "verweis", ziel: "betriebskostenspiegel-2024", text: "Die Durchschnittswerte für alle anderen Kostenarten stehen im Ratgeber zum Betriebskostenspiegel {JAHR}." },
         { typ: "h2", text: "Wo die Grenze verläuft" },
         { typ: "liste", items: [
           "Umlagefähig: Rasenmähen, Heckenschnitt, Laubentfernung, Bewässerung, Düngung, Ersatz einzelner abgestorbener Pflanzen, Sand im Sandkasten.",
-          "Nicht umlagefähig: die erstmalige Anlage eines Gartens, die Umgestaltung einer Fläche, das Anlegen neuer Wege oder Beete: das ist Investition, nicht laufende Pflege.",
-          "Nicht umlagefähig: das Fällen eines Baumes aus Gründen der Verkehrssicherung ist umstritten; die Neupflanzung als Teil einer Umgestaltung ist es nicht.",
+          "Umlagefähig: das Fällen eines morschen, nicht mehr standsicheren Baums. Der Bundesgerichtshof ordnet diese Kosten grundsätzlich der Gartenpflege zu (Urteil vom 10. November 2021, VIII ZR 107/20).",
+          "Umlagefähig: das Beseitigen von Verunreinigungen auf den Außenanlagen, auch wenn Mieter oder Dritte sie verursacht haben (BGH, Urteil vom 10. Februar 2016, VIII ZR 33/15).",
+          "Nicht umlagefähig: die erstmalige Anlage eines Gartens, die Umgestaltung einer Fläche, das Anlegen neuer Wege oder Beete. Das ist Investition, nicht laufende Pflege.",
+          "Nicht umlagefähig: Reparaturen an Zäunen, Wegen oder Spielgeräten. Sie sind Instandhaltung (§ 1 Abs. 2 Nr. 2 BetrKV).",
         ]},
+        { typ: "h2", text: "Öffentlich zugängliche Grünflächen" },
+        { typ: "text", text: "Ist eine Garten- oder Parkfläche durch den Bebauungsplan oder durch den Vermieter selbst für die Öffentlichkeit gewidmet, darf also jeder sie nutzen, ob er im Haus wohnt oder nicht, fehlt nach dem Bundesgerichtshof der Bezug zur Mietsache. Die Pflegekosten dieser Flächen dürfen dann nicht als Betriebskosten auf die Mieter umgelegt werden (Urteil vom 10. Februar 2016, VIII ZR 33/15)." },
         { typ: "h2", text: "Muss ich zahlen, wenn ich den Garten nicht nutzen darf?" },
         { typ: "text", text: "In der Regel ja. Maßgeblich ist, ob die Fläche zum gemeinschaftlichen Gebrauch bestimmt ist, nicht, ob Sie sie tatsächlich nutzen. Etwas anderes gilt, wenn eine Fläche einem einzelnen Mieter zur alleinigen Nutzung überlassen ist: Deren Pflegekosten dürfen dann nicht auf die übrigen Mieter umgelegt werden." },
+        { typ: "h2", text: "Gartenpflege zu hoch: was Sie tun können" },
+        { typ: "schritte", items: [
+          "Mit dem Durchschnitt vergleichen: Teilen Sie Ihren Jahresbetrag durch Ihre Wohnfläche und durch zwölf. Das Ergebnis lässt sich mit den " + GARTEN_QM + " pro m² und Monat vergleichen.",
+          "Doppelabrechnung prüfen: Übernimmt der Hausmeister auch die Gartenpflege, darf derselbe Aufwand nicht zusätzlich unter „Gartenpflege“ stehen.",
+          "Belege verlangen: Sie haben ein Recht auf Einsicht in die Rechnungen (§ 556 Abs. 4 BGB). Daraus geht hervor, ob Neuanlagen, Reparaturen oder Arbeiten an öffentlichen Flächen enthalten sind.",
+          "Wirtschaftlichkeit ansprechen: Der Vermieter muss den Grundsatz der Wirtschaftlichkeit beachten (§ 556 Abs. 3 Satz 1 BGB). Dass er keine Vergleichsangebote eingeholt hat, ist nach dem BGH allein aber noch kein Verstoß (Urteil vom 20. Mai 2026, VIII ZR 6/24).",
+          "Frist wahren: Einwände müssen spätestens zwölf Monate nach Zugang der Abrechnung beim Vermieter sein (§ 556 Abs. 3 Satz 5 BGB).",
+        ]},
         { typ: "hinweis", text: "Häufiger Prüfpunkt: Wenn der Hausmeister auch die Gartenpflege übernimmt, darf derselbe Aufwand nicht zweimal abgerechnet werden, einmal unter „Hausmeister“ und einmal unter „Gartenpflege“. Eine Doppelabrechnung lässt sich nur über die Belegeinsicht ausschließen." },
         { typ: "verweis", ziel: "hausmeisterkosten-in-der-nebenkostenabrechnung-was-ist-umlagefaehig", text: "Welche Tätigkeiten unter die Hausmeisterkosten fallen und welche nicht, steht im Ratgeber zu Hausmeisterkosten." },
+        { typ: "verweis", ziel: "bgh-urteile-mietrecht-nebenkosten-2026", text: "Was der Bundesgerichtshof 2026 zum Wirtschaftlichkeitsgebot entschieden hat, steht in der Übersicht der BGH-Urteile." },
         { typ: "cta", text: "NebenkostenRadar prüft Gartenpflege und Hausmeister getrennt gegen die jeweiligen Richtwerte, auffällige Kombinationen fallen dabei auf." },
+      ],
+      // Fragenblock (SEO-LAUF 04.12.2026): Fragen 1 bis 3 aus "Weitere
+      // Fragen" bei google.de für "gartenpflege nebenkosten" (abgerufen
+      // 04.12.2026), Frage 4 greift den Steuerhinweis der KI-Übersicht auf
+      // (Rechtsgrundlage § 35a EStG, Arbeitskosten ohne Material).
+      faq: [
+        { frage: "Wie hoch darf Gartenpflege in den Nebenkosten sein?", antwort: "Eine feste Obergrenze gibt es nicht. Der Vermieter muss aber wirtschaftlich handeln (§ 556 Abs. 3 Satz 1 BGB). Zur Orientierung: Im Schnitt zahlten Mieter laut Betriebskostenspiegel des Deutschen Mieterbunds im Abrechnungsjahr 2024 " + GARTEN_QM + " pro Quadratmeter und Monat. Liegt Ihr Betrag deutlich darüber, lohnt die Belegeinsicht." },
+        { frage: "Welche Gartenarbeiten dürfen auf den Mieter umgelegt werden?", antwort: "Die laufende Pflege: Rasenmähen, Heckenschnitt, Laubentfernung, Bewässerung, Düngung, der Ersatz abgestorbener Pflanzen und Gehölze sowie die Pflege von Spielplätzen, Zugängen und Zufahrten (§ 2 Nr. 10 BetrKV). Auch das Fällen eines morschen, nicht mehr standsicheren Baums gehört grundsätzlich dazu (BGH, VIII ZR 107/20). Neuanlagen, Umgestaltungen und Reparaturen gehören nicht dazu." },
+        { frage: "Muss ich als Mieter die Gartenpflege bezahlen?", antwort: "Ja, wenn der Mietvertrag die Umlage der Betriebskosten vereinbart (§ 556 Abs. 1 BGB) und die Fläche zum gemeinschaftlichen Gebrauch bestimmt ist, auch wenn Sie den Garten selbst nicht nutzen. Nein für Flächen, die einem anderen Mieter allein überlassen sind, und für Flächen, die für die Öffentlichkeit gewidmet sind (BGH, VIII ZR 33/15)." },
+        { frage: "Kann ich Gartenpflegekosten von der Steuer absetzen?", antwort: "Der Arbeitskostenanteil kann als haushaltsnahe Dienstleistung nach § 35a EStG berücksichtigt werden, auch wenn Sie ihn über die Nebenkosten zahlen. Dafür brauchen Sie eine Aufstellung, aus der der Lohnanteil hervorgeht. Materialkosten zählen nicht. Ob und in welcher Höhe es sich für Sie auswirkt, klärt im Zweifel eine Steuerberatung." },
       ],
     },
     {
