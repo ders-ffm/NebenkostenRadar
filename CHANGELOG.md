@@ -2,6 +2,45 @@
 
 Alle wesentlichen Änderungen an diesem Projekt, mit Datum und Begründung. Dient der Nachvollziehbarkeit, damit auch ohne KI-Unterstützung verstanden werden kann, warum etwas so ist, wie es ist.
 
+## 04.12.2026 — SEO/GEO-Lauf: Gartenpflege-Artikel (Durchschnitt pro m², BGH zur Baumfällung), interne Verlinkung
+
+### Anlass (Daten vom 04.12.2026)
+
+Search Console, letzte 28 Tage: 146 Klicks, 22.000 Impressionen, CTR 0,7 %, Ø Position 10,3 (20.11.: 155 / 23.500 / 0,7 % / 8,2; Referenz 17.10.: 31 / 3.430 / 0,9 % / 11,6). Letzte 7 Tage gegen die 7 Tage davor: 28 statt 23 Klicks, CTR 0,6 statt 0,5 %.
+
+- Fristen-Artikel (Titel seit 29.11. mit dem laufenden Jahr): 7 Tage 7 Klicks bei 1.105 Impressionen (CTR 0,6 %), davor 3 Klicks bei 1.161 (0,3 %). Kleine Fallzahl, Richtung passt.
+- Gartenpflege-Artikel: 487 Impressionen in 28 Tagen bei Ø Position 59; in den letzten 7 Tagen 241 (davor 104) bei Position 74. Die Impressionen verteilen sich auf viele Varianten („nebenkosten gartenpflege“ 52, Pos. 77; „kosten gartenpflege pro qm nebenkosten“ 46, Pos. 58; „gartenpflege nebenkosten“ 42, Pos. 72; „überhöhte nebenkosten gartenpflege“ 30, Pos. 81; „gartenpflege auf mieter umlegen“ 28, Pos. 85).
+- Betriebskostenspiegel-Artikel: Ø Position 19,0 (20.11.: 12,4), 7 Tage 24,2. Bei google.de am 04.12. für „betriebskostenspiegel“ und „betriebskostenspiegel 2026“ weiter Platz 4; der Rückgang im Durchschnitt kommt vor allem aus regionalen Varianten („… bayern 2025“ Pos. 43, „… sachsen 2024“ Pos. 22), für die die Seite keine Daten hat.
+- Kaufabsicht weiter hinten: „nebenkostenabrechnung prüfen lassen online“ 54,9, „… prüfen lassen kostenlos“ 49,9, „wo kann man kostenlos die nebenkostenabrechnung prüfen lassen“ 73,2.
+
+Funnel (Issue #16, Monatsauswertung November 2026): 44 Prüfungen gestartet, 18 Ergebnisse angezeigt, 3 Kaufklicks, 2 Käufe (je 12,99 €), keine Partnerbesuche. Der Kaufklick-Zähler zählt wieder (Oktober: 0 Klicks bei 1 Kauf). Abschnitt 4 nennt „27 von 30 bezahlten Prüfungen“; das passt nicht zu 1 + 2 Käufen in Oktober und November und zählt vermutlich auch frühere Test- oder Gutscheinkäufe mit (nicht geprüft).
+
+google.de am 04.12.2026:
+- „gartenpflege nebenkosten“: KI-Übersicht nennt 0,10 bis 0,15 € pro m² und Monat und das Fällen morscher Bäume als umlagefähig (Quellen u. a. MieterEngel, mietrechtsiegen.de, Mineko). Vorn: mietrechtsiegen.de, mieterengel.de, fachanwalt.de, anwaltonline.com, nebenkostenpro.de, heizkostenchecker.de („im Schnitt 0,15 € pro m² und Monat“). Unser Artikel nannte keine Zahl und beschrieb die Baumfällung als „umstritten“.
+- „nebenkostenabrechnung prüfen“ / „… prüfen lassen“: Anzeigen mineko.de, ista.com, arag.de, rueden.de, ergo.de, mieterhilfeverein.de, yourxpert.de (neu gegenüber 20.11.: ista, ARAG, Rueden). Wir nicht unter den ersten 9.
+- „widerspruch nebenkostenabrechnung“: Anzeigen mineko.de, aboalarm.de, mieterverein-hamburg.de, finanztip.de, mieterhilfeverein.de. Wir nicht unter den ersten 7.
+
+### Rechtslage (Primärquellen)
+
+- DMB-Betriebskostenspiegel (Grafik „BKS-2024-Deutschland“, mieterbund.de, abgerufen 04.12.2026): Gartenpflege 0,15 € pro m² und Monat, Abrechnungsjahr 2024; entspricht `BUSINESS.RICHTWERTE.gartenpflege`. Noch keine neue Ausgabe; die letzte erschien am 18.12.2025.
+- BGH, Urteil vom 10.11.2021, VIII ZR 107/20 (bundesgerichtshof.de, Leitsatz): Kosten der Fällung eines morschen, nicht mehr standsicheren Baums sind grundsätzlich umlagefähige Kosten der Gartenpflege (§ 2 Nr. 10 BetrKV).
+- BGH, Urteil vom 10.02.2016, VIII ZR 33/15 (bundesgerichtshof.de, Leitsatz): Pflegekosten für Garten- oder Parkflächen, die für die Öffentlichkeit gewidmet sind, sind nicht umlagefähig; die Beseitigung von Verunreinigungen durch Mieter oder Dritte gehört zur ordnungsgemäßen Pflege.
+- BGH-Pressemitteilungen 223/2026 bis 240/2026 (24.11.–03.12.2026): nichts zu Betriebskosten (226/2026 betrifft Balkonkraftwerke).
+
+### Änderungen
+
+1. **Gartenpflege-Artikel** (URL unverändert): Suchtitel „Gartenpflege Nebenkosten: Schnitt 0,15 €/m² im Monat“, neue Beschreibung, Block „Kurz beantwortet“, Abschnitt „Was kostet Gartenpflege im Schnitt pro m²?“ mit Tabelle für 50 bis 110 m² (berechnet aus `BUSINESS.RICHTWERTE.gartenpflege`, `gartenTabelle()`), Abschnitt zu öffentlich gewidmeten Flächen, Schritte „Gartenpflege zu hoch“, vier Fragen mit FAQPage-Markup. **Korrektur:** Die Baumfällung stand als „umstritten“ im Text; nach BGH VIII ZR 107/20 ist sie bei morschen, nicht mehr standsicheren Bäumen grundsätzlich umlagefähig.
+2. **Interne Verlinkung:** Kein Artikel verwies bisher auf den Gartenpflege-Artikel. Verweise ergänzt im Hausmeister-Artikel (Doppelabrechnung) und im Betriebskostenspiegel-Artikel (dort zusätzlich auf den Müll-Artikel).
+3. **Betriebskostenspiegel-Frage** „Gibt es schon einen Betriebskostenspiegel für 2025?“: Prüfdatum auf 04.12.2026. Bei der nächsten DMB-Ausgabe (die letzte erschien am 18.12.2025) Werte in `business.js` und die Texte mit festen Zahlen anpassen.
+
+### Reddit
+
+Nicht erreichbar: Der eingebaute Browser sperrt reddit.com, die Websuche mit `site:reddit.com` lieferte keine Reddit-Treffer. Keine Spiegelseiten genutzt. Keine Reddit-Befunde in diesem Lauf.
+
+### Geprüft
+
+`npm run check` grün (33 Seiten, 0 Verstöße; 72 Konstellationen, 0 Verletzungen; 31 Eingaben). Playwright 390 px: drei Seiten 200, Tabelle ohne Seitenüberlauf, keine Konsolenfehler.
+
 ## 20.11.2026 — SEO/GEO-Lauf: Fristen-Titel auf das laufende Jahr, Fragenblöcke „prüfen lassen“ und Widerspruch
 
 ### Anlass (Daten vom 20.11.2026)
