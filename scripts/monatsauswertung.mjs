@@ -25,6 +25,7 @@
 // ─────────────────────────────────────────────────────────────────────────
 import { buildResult } from "../src/lib/analyse.js";
 import { BUSINESS } from "../src/config/business.js";
+import { TEST_FILTER, testSpalteFehlt } from "../src/lib/testkauf.js";
 
 export const MIN_FAELLE = 30;
 const AUFFAELLIG = ["hoch", "sehr_hoch", "nicht_umlagefaehig", "verstoss"];
@@ -51,7 +52,7 @@ export function median(werte) {
 }
 
 // Reine Rechenfunktion, ohne Netzwerk (wird in den Tests direkt geprüft).
-export function berichtErstellen({ zeitraum, zaehler, kaeufe, reportsMonat, reportsAlle }) {
+export function berichtErstellen({ zeitraum, zaehler, kaeufe, reportsMonat, reportsAlle, testFilterAktiv = true }) {
   const summe = e => zaehler.filter(z => z.ereignis === e).reduce((s, z) => s + z.anzahl, 0);
   const start = summe("start"), ergebnis = summe("ergebnis"), klick = summe("kauf_klick"), partnerBesuche = summe("partner");
   const nKauf = kaeufe.length;
@@ -81,6 +82,9 @@ export function berichtErstellen({ zeitraum, zaehler, kaeufe, reportsMonat, repo
   z.push(`| „Jetzt kaufen“ geklickt | ${klick} | ${pct(klick, ergebnis)} |`);
   z.push(`| Bezahlt (echte Zahlungen) | ${nKauf} | ${pct(nKauf, klick)} |`);
   z.push("", `Kauf je gestarteter Prüfung: **${pct(nKauf, start)}**. Kauf je angezeigtem Ergebnis: **${pct(nKauf, ergebnis)}**.`, "");
+  z.push(testFilterAktiv
+    ? "Testkäufe (0 € per Gutschein oder Stripe-Testmodus) sind in allen Kaufzahlen nicht enthalten."
+    : "**Achtung:** Testkäufe sind mitgezählt, weil die Spalte nkr_purchases.test fehlt (supabase/2026-11-20-testkaeufe.sql ausführen). Kaufzahlen und Befund-Statistik nicht verwenden.", "");
   z.push("Hinweis: Die Zähler laufen ohne Cookie und zählen jedes Ereignis einmal pro Seitenaufruf. Wer die Seite neu lädt, wird erneut gezählt. Bots werden grob herausgefiltert. Käufe stammen dagegen aus den echten Zahlungen.", "");
   z.push("### 2. Käufe", "");
   z.push(`| Stufe | Anzahl |`, "|---|---|");
@@ -130,6 +134,19 @@ async function holen(pfad) {
   return r.json();
 }
 
+// NEU 20.11.2026: nur echte Käufe, Testkäufe (0 € / Stripe-Testmodus) ausgelassen.
+// Fehlt die Spalte "test" noch, ohne Filter und mit Warnung im Bericht.
+let testFilterAktiv = true;
+async function kaeufeHolen(pfad) {
+  try { return await holen(pfad + TEST_FILTER); }
+  catch (e) {
+    if (!testSpalteFehlt(e.message)) throw e;
+    console.warn("Spalte nkr_purchases.test fehlt (supabase/2026-11-20-testkaeufe.sql) — Testkäufe werden mitgezählt.");
+    testFilterAktiv = false;
+    return holen(pfad);
+  }
+}
+
 async function reportsZu(ids, felder) {
   const out = [];
   for (let i = 0; i < ids.length; i += 100) {
@@ -150,14 +167,14 @@ export async function main() {
   } catch (e) {
     console.warn("Zähler nicht lesbar (Tabelle angelegt? supabase/2026-10-18-wachstum.sql):", e.message);
   }
-  const kaeufe = await holen(`nkr_purchases?purchased_at=gte.${zeitraum.von}&purchased_at=lt.${zeitraum.bis}&select=session_id`);
+  const kaeufe = await kaeufeHolen(`nkr_purchases?purchased_at=gte.${zeitraum.von}&purchased_at=lt.${zeitraum.bis}&select=session_id`);
   let reportsMonat;
   try { reportsMonat = await reportsZu(kaeufe.map(k => k.session_id), "session_id,stufe,partner"); }
   catch { reportsMonat = await reportsZu(kaeufe.map(k => k.session_id), "session_id,stufe"); }
-  const alleKaeufe = await holen("nkr_purchases?select=session_id");
+  const alleKaeufe = await kaeufeHolen("nkr_purchases?select=session_id");
   const reportsAlle = await reportsZu(alleKaeufe.map(k => k.session_id), "session_id,werte,wohnung");
 
-  const text = berichtErstellen({ zeitraum, zaehler, kaeufe, reportsMonat, reportsAlle });
+  const text = berichtErstellen({ zeitraum, zaehler, kaeufe, reportsMonat, reportsAlle, testFilterAktiv });
   const token = process.env.GITHUB_TOKEN, repo = process.env.GITHUB_REPO;
   if (!token || !repo) { console.log(text); return; }
   const r = await fetch("https://api.github.com/repos/" + repo + "/issues", {

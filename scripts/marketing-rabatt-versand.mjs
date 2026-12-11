@@ -31,6 +31,7 @@
 //   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY
 // ─────────────────────────────────────────────────────────────────────────
 import { BUSINESS } from "../src/config/business.js";
+import { TEST_FILTER, testSpalteFehlt } from "../src/lib/testkauf.js";
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -93,15 +94,23 @@ function mailHtml(sessionId, vorname) {
 
 async function main() {
   const jetzt = new Date().toISOString();
-  const faelligeRes = await fetch(
+  const abfrage =
     SUPABASE_URL +
-      "/rest/v1/nkr_purchases?marketing_opt_in=eq.true&followup_sent=eq.false&abgemeldet=eq.false&versand_faellig_am=lte." +
-      encodeURIComponent(jetzt) +
-      "&select=session_id,email,vorname",
-    { headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY } }
-  );
+    "/rest/v1/nkr_purchases?marketing_opt_in=eq.true&followup_sent=eq.false&abgemeldet=eq.false&versand_faellig_am=lte." +
+    encodeURIComponent(jetzt) +
+    "&select=session_id,email,vorname";
+  const kopf = { headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY } };
+  // NEU 20.11.2026: keine Rabatt-Mails an Testkäufe (src/lib/testkauf.js).
+  // Fehlt die Spalte "test" noch, wie bisher ohne Filter.
+  let faelligeRes = await fetch(abfrage + TEST_FILTER, kopf);
+  let fehler = faelligeRes.ok ? "" : await faelligeRes.text();
+  if (!faelligeRes.ok && testSpalteFehlt(fehler)) {
+    console.warn("Spalte nkr_purchases.test fehlt (supabase/2026-11-20-testkaeufe.sql) — ohne Testfilter.");
+    faelligeRes = await fetch(abfrage, kopf);
+    fehler = faelligeRes.ok ? "" : await faelligeRes.text();
+  }
   if (!faelligeRes.ok) {
-    console.error("Supabase-Abfrage fehlgeschlagen:", await faelligeRes.text());
+    console.error("Supabase-Abfrage fehlgeschlagen:", fehler);
     process.exit(1);
   }
   const faellige = await faelligeRes.json();
