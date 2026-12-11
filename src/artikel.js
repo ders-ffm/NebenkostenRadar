@@ -69,6 +69,19 @@ function gartenTabelle() {
 }
 const GARTEN_QM = euroDE(BUSINESS.RICHTWERTE.gartenpflege, 2);
 const GARTEN_70_JAHR = euroDE(BUSINESS.RICHTWERTE.gartenpflege * 70 * 12, 0);
+// FELD "quellen" (11.12.2026): Liste der im Artikel zitierten Primärquellen,
+// { titel, url } mit Link auf gesetze-im-internet.de bzw. mieterbund.de,
+// BGH-Aktenzeichen ohne Link. Wird unter dem Artikel sichtbar angezeigt
+// (src/pages/Artikel.jsx, scripts/prerender.mjs) und als "citation" ins
+// Article-Schema übernommen. Grund: Zitierfähigkeit für KI-Antworten (GEO)
+// und Nachprüfbarkeit für Leser. Neue Paragrafen im Text hier mit ergänzen.
+// Ratgeber-Überarbeitung 11.12.2026: Durchschnittswerte für Versicherungen und
+// Gesamtkosten, ebenfalls aus BUSINESS.RICHTWERTE (neue DMB-Ausgabe kommt so
+// automatisch im Text an).
+const VERS_QM = euroDE(BUSINESS.RICHTWERTE.versicherungen, 2);
+const VERS_70_JAHR = euroDE(BUSINESS.RICHTWERTE.versicherungen * 70 * 12, 0);
+const GESAMT_QM = euroDE(BUSINESS.RICHTWERTE.gesamt, 2);
+const GESAMT_70_JAHR = euroDE(BUSINESS.RICHTWERTE.gesamt * 70 * 12, 0);
 
 const ARTIKEL_ROH = [
     // ─────────────────────────────────────────────────────────────────────
@@ -397,7 +410,7 @@ const ARTIKEL_ROH = [
         { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
         { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
       ],
-      seoTitel: "Hausmeisterkosten: Diese Anteile müssen Sie nicht zahlen",
+      seoTitel: "Hausmeisterkosten Nebenkosten: was Mieter nicht zahlen",
       metaBeschreibung: "Reparaturen und Verwaltung erledigt der Hausmeister oft nebenbei, umlegen darf der Vermieter aber nur die Betriebskosten-Anteile. So trennen Sie richtig.",
       titelKurz: "Hausmeisterkosten: was ist umlagefähig?",
       titel: "Hausmeisterkosten in der Nebenkostenabrechnung 2026: Was ist umlagefähig und was nicht?",
@@ -570,7 +583,7 @@ const ARTIKEL_ROH = [
       // mieter oder vermieter", "berechnung müllgebühren …". Titel greift die
       // häufigste Frage auf; Fragenblock unten beantwortet alle drei.
       seoTitel: "Müllgebühren: pro Person oder m²? Schnitt 0,16 €/m²",
-      metaBeschreibung: "Müllabfuhr kostet Mieter im Schnitt 0,16 € pro m² und Monat (DMB). Wer zahlt, wann nach Personen statt Fläche verteilt wird und was der Vermieter trägt.",
+      metaBeschreibung: "Nach Personen oder nach m²? Was ohne Regel im Mietvertrag gilt, was Müll im Schnitt kostet (0,16 €/m², DMB) und wann Sie zu viel zahlen.",
       titelKurz: "Müllgebühren als Betriebskosten",
       titel: "Müllgebühren und Abfallentsorgung als Betriebskosten 2026: Was Mieter zahlen müssen und was nicht",
       teaser: "Müllgebühren gehören zu den Nebenkosten, die fast jede Abrechnung enthält, doch nicht jede Position darf der Vermieter umlegen. Dieser Ratgeber zeigt, was 2026 rechtlich zulässig ist, welche Kosten Vermieter selbst tragen müssen und wie Sie eine überhöhte Müllabrechnung erkennen.",
@@ -757,7 +770,7 @@ const ARTIKEL_ROH = [
       // ohne Beschreibung. 0,29 € = DMB-Richtwert Wasser/Abwasser
       // (business.js, RICHTWERTE.wasser_abwasser); bei neuer DMB-Ausgabe
       // hier, in metaBeschreibung und im Absatz "Zur Orientierung" mitziehen.
-      seoTitel: "Wasserkosten zu hoch? Schnitt 0,29 €/m², Zähler, Eichfrist",
+      seoTitel: "Wasserabrechnung prüfen: Ø 0,29 €/m², Zähler und Eichfrist",
       metaBeschreibung: "Wasser und Abwasser kosten Mieter im Schnitt 0,29 € pro m² und Monat (DMB). Was umlagefähig ist, was bei abgelaufener Eichfrist gilt und wie Sie prüfen.",
       titelKurz: "Wasserkosten und Zähler prüfen",
       titel: "Wasserkosten und Kaltwasserzähler in der Nebenkostenabrechnung 2026: Was Mieter wissen müssen",
@@ -937,7 +950,7 @@ const ARTIKEL_ROH = [
       // Frage in ihrer Wortwahl und den Stichtag; die Beschreibung klärt, für
       // welches Jahr abgerechnet wird. Quelle Stichtag: § 556 Abs. 3 Satz 2 BGB.
       seoTitel: "Wann kommt die Nebenkostenabrechnung {JAHR}? Frist 31.12.{JAHR}",
-      metaBeschreibung: "Die Abrechnung für {VORJAHR} muss bis 31.12.{JAHR} bei Ihnen sein, Absenden reicht nicht (BGH). Kommt sie später, entfällt die Nachzahlung meist.",
+      metaBeschreibung: "Bis wann muss die Abrechnung für {VORJAHR} da sein? Stichtag 31.12.{JAHR}. Was bei Verspätung gilt, wann die Nachzahlung entfällt, mit Fristenrechner.",
       aktualisiert: "November 2026",
       titelKurz: "Fristen und Verjährung 2026",
       // SEO-LAUF 29.10.2026: Google zeigte in der Trefferliste nicht den
@@ -1555,6 +1568,14 @@ const ARTIKEL_ROH = [
         { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
         { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
       ],
+      aktualisiert: "Dezember 2026",
+      faq: [
+        { frage: "Muss ich seit Juli 2024 noch Kabelgebühren über die Nebenkosten zahlen?", antwort: "Nein. Seit dem 1. Juli 2024 dürfen die Kosten für Kabelfernsehen, also Nutzungsentgelte, Grundgebühren und Urheberrechtsgebühren für die Kabelweitersendung, nicht mehr als Betriebskosten umgelegt werden (§ 2 Nr. 15 BetrKV). Umlagefähig bleibt nur der Betriebsstrom der Anlage im Haus. Wer weiter Kabelfernsehen möchte, schließt dafür einen eigenen Vertrag." },
+        { frage: "Was kann ich tun, wenn Kabelgebühren trotzdem abgerechnet wurden?", antwort: "Erheben Sie innerhalb von zwölf Monaten nach Zugang der Abrechnung schriftlich Einwendungen (§ 556 Abs. 3 Satz 5 BGB) und verlangen Sie die Streichung des Postens. Haben Sie die Nachzahlung bereits beglichen, fordern Sie den zu viel gezahlten Betrag zurück." },
+        { frage: "Gilt das auch für Glasfaser?", antwort: "Für Glasfaser gibt es eigene Regeln: Der Betrieb einer gebäudeinternen Glasfaser-Verteilanlage ist in § 2 Nr. 15 Buchstabe c BetrKV geregelt, ein Glasfaserbereitstellungsentgelt in § 556 Abs. 3a BGB, jeweils mit Bedingungen. Das klassische Kabelfernsehen betrifft das nicht." },
+      ],
+      metaBeschreibung: "Seit 1. Juli 2024 dürfen Kabel-TV-Gebühren nicht mehr über die Nebenkosten abgerechnet werden. Was noch erlaubt ist und wie Sie zurückfordern.",
+      seoTitel: "Kabelgebühren in den Nebenkosten: seit Juli 2024 nicht mehr",
       titelKurz: "Kabelanschluss nicht mehr umlagefähig",
       titel: "Kabelanschluss in Nebenkosten: Seit Juli 2024 nicht mehr umlagefähig",
       teaser: "Vermieter dürfen Kabelgebühren seit dem 01.07.2024 nicht mehr auf Mieter umlegen. Was das bedeutet und wie Sie zu viel gezahltes Geld zurückbekommen.",
@@ -1563,12 +1584,12 @@ const ARTIKEL_ROH = [
       bild: "/artikelbilder/kabelanschluss-nicht-umlagefaehig.jpg",
       bildAlt: "Alte Fernsehantenne an einem Wohngebäude",
       kategorie: "Rechtsänderungen",
-      keywords: ["Kabelanschluss Nebenkosten", "nicht umlagefähig 2024", "§ 2 TKG"],
+      keywords: ["Kabelanschluss Nebenkosten", "nicht umlagefähig 2024", "§ 2 Nr. 15 BetrKV"],
       inhalt: [
-        { typ: "intro", text: "Seit dem 1. Juli 2024 dürfen Vermieter die Kosten für einen Kabelanschluss nicht mehr als Betriebskosten auf Mieter umlegen. Das Telekommunikationsgesetz (TKG) schreibt dies klar vor, trotzdem findet sich der Posten noch in vielen Abrechnungen." },
+        { typ: "intro", text: "Seit dem 1. Juli 2024 dürfen Vermieter die Kosten für einen Kabelanschluss nicht mehr als Betriebskosten auf Mieter umlegen. Grundlage ist § 2 Nr. 15 der Betriebskostenverordnung in der durch das Telekommunikationsmodernisierungsgesetz geänderten Fassung, die Übergangsfrist endete am 30. Juni 2024. Trotzdem findet sich der Posten noch in vielen Abrechnungen." },
         { typ: "h2", text: "Was hat sich geändert?" },
-        { typ: "text", text: "Bis Juni 2024 war es Vermietern erlaubt, Kosten für einen Sammelkabelanschluss (§ 2 Nr. 15b BetrKV a.F.) auf die Mieter umzulegen: das sogenannte 'Nebenkostenprivileg'. Durch das Telekommunikationsmodernisierungsgesetz (TKMoG) wurde dieses Privileg abgeschafft." },
-        { typ: "hinweis", text: "Ab dem 01.07.2024 gilt: Kabelanschlusskosten sind keine umlagefähigen Betriebskosten mehr. Jeder Betrag unter diesem Posten in einer Abrechnung für Zeiträume ab Juli 2024 kann vollständig zurückgefordert werden." },
+        { typ: "text", text: "Bis Juni 2024 war es Vermietern erlaubt, Kosten für einen Sammelkabelanschluss (§ 2 Nr. 15 BetrKV, alte Fassung) auf die Mieter umzulegen: das sogenannte 'Nebenkostenprivileg'. Durch das Telekommunikationsmodernisierungsgesetz (TKMoG) wurde dieses Privileg abgeschafft." },
+        { typ: "hinweis", text: "Ab dem 01.07.2024 gilt: Nutzungsentgelte, Grundgebühren und Urheberrechtsgebühren für den Kabelanschluss sind keine umlagefähigen Betriebskosten mehr. Umlagefähig bleibt nur der Betriebsstrom der Antennen- oder Verteilanlage im Haus. Alles andere unter diesem Posten können Sie für Zeiträume ab Juli 2024 beanstanden und zurückfordern, wenn Sie innerhalb von zwölf Monaten nach Zugang der Abrechnung widersprechen." },
         { typ: "h2", text: "Welche Abrechnungen sind betroffen?" },
         { typ: "liste", items: [
           "Abrechnungen für das gesamte Jahr 2025 und später: Kabelkosten komplett nicht umlagefähig.",
@@ -1593,8 +1614,8 @@ const ARTIKEL_ROH = [
       // meldet sie): "2,67" hier, in metaBeschreibung, Intro, Rechenbeispiel
       // und im Fragenblock unten mitziehen; RICHTWERTE in business.js sind
       // die Quelle (gesamt: 2.67).
-      seoTitel: "Betriebskostenspiegel {JAHR}: 2,67 €/m² – alle DMB-Werte",
-      metaBeschreibung: "2,67 € pro m² und Monat im Schnitt: die aktuellen DMB-Werte für alle Nebenkostenarten (Abrechnungsjahr 2024), mit Tabelle und Rechenbeispiel für 75 m².",
+      seoTitel: "Betriebskostenspiegel {JAHR}: 2,67 €/m² Nebenkosten (DMB)",
+      metaBeschreibung: "Durchschnittliche Nebenkosten pro m² laut Deutschem Mieterbund: 2,67 € im Monat (Abrechnungsjahr 2024). Alle Einzelwerte, Tabelle nach Wohnungsgröße.",
       // WICHTIG: Dieses Feld, nicht "titel", landet im <title> der Seite und
       // damit in der Google-Trefferliste (siehe artikelTitel() in
       // src/config/seo.js). Beim Ändern der Jahreszahl am 19.09.2026 hätte
@@ -1755,8 +1776,14 @@ const ARTIKEL_ROH = [
         { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
         { titel: "Bundesgerichtshof, Az. VIII ZR 159/05" },
       ],
+      aktualisiert: "Dezember 2026",
+      faq: [
+        { frage: "Nach welchem Schlüssel werden Nebenkosten verteilt, wenn nichts vereinbart ist?", antwort: "Nach dem Anteil der Wohnfläche (§ 556a Abs. 1 Satz 1 BGB). Kosten, deren Verbrauch erfasst wird, etwa über Zähler, sind nach Verbrauch zu verteilen (§ 556a Abs. 1 Satz 2 BGB). Für Heizung und Warmwasser schreibt die Heizkostenverordnung zusätzlich 50 bis 70 Prozent nach Verbrauch vor." },
+        { frage: "Welcher Umlageschlüssel gilt bei einer vermieteten Eigentumswohnung?", antwort: "Ohne andere Vereinbarung der Maßstab, nach dem die Kosten unter den Wohnungseigentümern verteilt werden (§ 556a Abs. 3 BGB). Widerspricht er billigem Ermessen, gilt die Wohnfläche." },
+        { frage: "Darf der Vermieter den Umlageschlüssel ändern?", antwort: "Nur eingeschränkt: Er darf verbrauchsabhängige Kosten künftig nach Verbrauch umlegen, durch Erklärung in Textform und nur vor Beginn eines Abrechnungszeitraums (§ 556a Abs. 2 BGB). Eine rückwirkende oder einseitige Änderung zu Ihrem Nachteil ist nicht zulässig." },
+      ],
       seoTitel: "Umlageschlüssel prüfen: Fläche, Personen oder Verbrauch?",
-      metaBeschreibung: "Der Umlageschlüssel entscheidet mit, wie viel Sie zahlen. Was im Mietvertrag stehen muss, was ohne Vereinbarung gilt und wann er geändert werden darf.",
+      metaBeschreibung: "Wohnfläche, Personen oder Verbrauch: welcher Umlageschlüssel ohne Vereinbarung gilt, was bei Eigentumswohnungen anders ist und wann er geändert werden darf.",
       titelKurz: "Umlageschlüssel prüfen",
       titel: "Umlageschlüssel in der Nebenkostenabrechnung prüfen: Welcher Maßstab gilt?",
       teaser: "Wohnfläche, Personenzahl oder Verbrauch: der Umlageschlüssel entscheidet mit darüber, wie viel Sie zahlen. Was im Mietvertrag stehen muss, was ohne Vereinbarung gilt und wann Ihr Vermieter den Schlüssel ändern darf.",
@@ -1778,6 +1805,8 @@ const ARTIKEL_ROH = [
           "Wohneinheiten: alle Wohnungen tragen gleich viel, unabhängig von der Größe. Für den Mieter einer kleinen Wohnung meist der ungünstigste Maßstab.",
           "Verbrauch: zwingend, soweit erfasst wird, bei Heizung und Warmwasser zusätzlich durch die Heizkostenverordnung vorgeschrieben.",
         ]},
+        { typ: "h2", text: "Sonderfall vermietete Eigentumswohnung" },
+        { typ: "text", text: "Wohnen Sie in einer vermieteten Eigentumswohnung und ist im Mietvertrag nichts anderes vereinbart, gilt nicht die Wohnfläche, sondern der Maßstab, nach dem die Kosten zwischen den Wohnungseigentümern verteilt werden (§ 556a Abs. 3 BGB). Widerspricht dieser Maßstab billigem Ermessen, wird nach Wohnfläche umgelegt. Fragen Sie deshalb nach dem Verteilerschlüssel der Eigentümergemeinschaft, wenn Ihnen Ihr Anteil unplausibel erscheint." },
         { typ: "h2", text: "Darf der Vermieter den Schlüssel einfach ändern?" },
         { typ: "text", text: "Nicht nach Belieben. Ein einmal vereinbarter Maßstab bindet beide Seiten. § 556a Abs. 2 BGB erlaubt dem Vermieter zwar, verbrauchsabhängige Kosten künftig auf einen Verbrauchsmaßstab umzustellen: das aber nur durch Erklärung in Textform und nur vor Beginn eines Abrechnungszeitraums, nicht rückwirkend mitten im Jahr." },
         { typ: "hinweis", text: "Besonders kritisch: eine Änderung, die genau dann kommt, wenn sie für den Vermieter günstiger wird. Der Bundesgerichtshof hat mit Urteil vom 31. Mai 2006 (Az. VIII ZR 159/05) entschieden, dass ein Vermieter die Flächen leerstehender Wohnungen nicht plötzlich aus der Verteilung herausnehmen darf, wenn zuvor nach Gesamtfläche verteilt wurde: die Kosten würden sonst auf die verbliebenen Mieter verschoben." },
@@ -1809,7 +1838,7 @@ const ARTIKEL_ROH = [
       // 29.10.2026. Der Artikel stützte sich bis dahin nur auf § 259 BGB.
       // Saisonplan Oktober bis Dezember: Belegeinsicht ist Schwerpunkt.
       seoTitel: "Belegeinsicht Nebenkosten: Ihr Recht nach § 556 Abs. 4 BGB",
-      metaBeschreibung: "Seit 2025 ausdrücklich im Gesetz: Sie dürfen die Belege zur Abrechnung einsehen, der Vermieter darf sie auch digital schicken. Bis dahin dürfen Sie die Nachzahlung zurückhalten.",
+      metaBeschreibung: "Seit 2025 im Gesetz (§ 556 Abs. 4 BGB): Sie dürfen alle Belege einsehen, auch digital. Bis dahin dürfen Sie die Nachzahlung zurückhalten.",
       aktualisiert: "Oktober 2026",
       titelKurz: "Belegeinsicht verlangen",
       titel: "Belegeinsicht bei der Nebenkostenabrechnung verlangen: So gehen Sie vor",
