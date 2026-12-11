@@ -2,6 +2,26 @@
 
 Alle wesentlichen Änderungen an diesem Projekt, mit Datum und Begründung. Dient der Nachvollziehbarkeit, damit auch ohne KI-Unterstützung verstanden werden kann, warum etwas so ist, wie es ist.
 
+## 11.12.2026 — Ratgeber: Quellen verlinkt, dünne Artikel ausgebaut, Titel nach Suchanfragen
+
+### Anlass (Daten vom 11.12.2026)
+
+Search Console, 28 Tage: 115 Klicks, 20.200 Impressionen, CTR 0,6 %, Ø Position 11,8 (Referenz 17.10.: 31 / 3.430 / 0,9 % / 11,6). Die stärksten Seiten stehen um Position 7, werden aber selten geklickt (Fristen 4.841 Impressionen / CTR 0,5 %, Müll 5.185 / 0,5 %). Prüfung aller 23 Artikel: technisch in Ordnung, aber kein Artikel verlinkte eine Primärquelle, 11 Artikel unter 550 Wörtern ohne Fragenblock, Belegeinsicht-Beschreibung 177 Zeichen. Häufige Suchanfragen (3 Monate) u. a.: „wann kommt die nebenkostenabrechnung 2026“ (605 Impr.), „betriebskostenspiegel 2026“ (393), „§ 556 abs. 4 bgb“ (253), „müllgebühren pro person oder qm“ (235), „§ 2 nr. 17 betrkv“ (103), „betriebskostenspiegel deutscher mieterbund“ (100), „wie viel nebenkosten nachzahlung sind normal 2026“ (47), „nebenkostenabrechnung von 2024 erst 2026 erhalten“ (30), „wasserkostenabrechnung“ (47), „mietnebenkosten versicherungen“ (31), „betriebskostenabrechnung fahrstuhl“ (20). Leitlinie Stefan (11.12.2026): oft gesuchte Schlagwörter in Titel und Beschreibung, ohne reißerisch zu wirken.
+
+### Änderungen
+
+- **Quellen je Artikel** (neues Feld `quellen` in `src/artikel.js`): alle zitierten Paragrafen verlinkt auf gesetze-im-internet.de (BGB, BetrKV, HeizkostenV, CO2KostAufG, EStG, RVG; Adressen am 11.12.2026 einzeln geprüft), DMB-Betriebskostenspiegel auf mieterbund.de, BGH-Aktenzeichen als Text. Sichtbar unter jedem Artikel (`Artikel.jsx`, `prerender.mjs`) und als `citation` im Article-Schema. `seo-check.mjs` lässt nur diese Quellen-Domains zu.
+- **Fragenblöcke** (je 3 Fragen, mit FAQPage-Markup) für 11 Artikel: Kabelanschluss, keine Abrechnung erhalten, Versicherungen, Leerstand, Auszug, formell unwirksam, sonstige Betriebskosten, Aufzug, Nachzahlung, nicht umlagefähige Kosten, Umlageschlüssel. Formulierungen nach den tatsächlichen Suchanfragen.
+- **Neue Abschnitte**: „Wie viel Nachzahlung ist normal?“ (mit DMB-Durchschnitt aus `BUSINESS.RICHTWERTE` und § 560 Abs. 4 BGB), „Abrechnung erst nach über einem Jahr erhalten?“, „Sonderfall vermietete Eigentumswohnung“ (§ 556a Abs. 3 BGB, fehlte bisher).
+- **Korrekturen Kabelanschluss**: Rechtsgrundlage ist § 2 Nr. 15 BetrKV (geändert durch das TKModG), nicht „das TKG“; der Betriebsstrom der Anlage bleibt umlagefähig; Rückforderung nur innerhalb der Einwendungsfrist. Die bisherige Aussage „jeder Betrag … kann vollständig zurückgefordert werden“ war zu weit.
+- **Feste Jahreszahlen** im Artikel „Keine Abrechnung erhalten“ durch {VORJAHR}/{JAHR} ersetzt.
+- **Titel/Beschreibungen** für 17 Artikel nach den Suchanfragen oben (z. B. „§ 2 Nr. 17 BetrKV: sonstige Betriebskosten erklärt“, „Aufzugskosten und Fahrstuhl: …“, „Wasserabrechnung prüfen: …“, „Betriebskostenspiegel {JAHR}: 2,67 €/m² Nebenkosten (DMB)“). Alle Titel ≤ 60 Zeichen, nur Aussagen, die der Artikel einlöst.
+- `aktualisiert: "Dezember 2026"` für die inhaltlich überarbeiteten Artikel.
+
+### Nicht geändert / offen
+
+Startseite, Preise, Rechtstexte, Kaufablauf: unverändert. Der DMB hat am 11.12.2026 noch keinen neuen Betriebskostenspiegel veröffentlicht (aktuell Abrechnungsjahr 2024); die Aktualisierung folgt, sobald er erscheint. BGH-Aktenzeichen wurden nicht einzeln gegen die BGH-Datenbank geprüft (die Suche dort war nicht per Adresse abfragbar), sie stehen unverändert wie bisher im Text. Reddit war nicht direkt erreichbar; keine Spiegelseiten genutzt.
+
 ## 20.11.2026 — Testkäufe aus Auswertung und Mails herausfiltern; Wartungsmodus
 
 ### Anlass

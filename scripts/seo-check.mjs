@@ -210,6 +210,19 @@ async function main() {
       verstoesse.push(`Artikelbilder: ${bilder.length} bild-Einträge, aber ${altTexte.length} bildAlt-Einträge`);
   }
 
+  // Quellen je Artikel (11.12.2026): jede Quelle braucht einen Titel; Links
+  // nur auf https und nur auf die Primärquellen, die wir bewusst zulassen.
+  {
+    const { ARTIKEL: ARTIKEL_Q } = await import("../src/artikel.js");
+    const ERLAUBT_Q = [/^https:\/\/www\.gesetze-im-internet\.de\//, /^https:\/\/mieterbund\.de\//, /^https:\/\/www\.bundesgerichtshof\.de\//];
+    for (const a of ARTIKEL_Q) {
+      for (const q of a.quellen || []) {
+        if (!q.titel || q.titel.length < 5) verstoesse.push(`${a.id}: Quelle ohne Titel`);
+        if (q.url && !ERLAUBT_Q.some(r => r.test(q.url))) verstoesse.push(`${a.id}: Quelle mit nicht zugelassener Adresse: ${q.url}`);
+      }
+    }
+  }
+
   // FAQPage-Markup gehört nur auf Seiten, auf denen die Fragen auch sichtbar
   // stehen: strukturierte Daten ohne passenden sichtbaren Inhalt wertet
   // Google ab. Erlaubt sind /faq und (seit 17.10.2026) die Werkzeug-Seiten

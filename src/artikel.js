@@ -69,6 +69,19 @@ function gartenTabelle() {
 }
 const GARTEN_QM = euroDE(BUSINESS.RICHTWERTE.gartenpflege, 2);
 const GARTEN_70_JAHR = euroDE(BUSINESS.RICHTWERTE.gartenpflege * 70 * 12, 0);
+// FELD "quellen" (11.12.2026): Liste der im Artikel zitierten Primärquellen,
+// { titel, url } mit Link auf gesetze-im-internet.de bzw. mieterbund.de,
+// BGH-Aktenzeichen ohne Link. Wird unter dem Artikel sichtbar angezeigt
+// (src/pages/Artikel.jsx, scripts/prerender.mjs) und als "citation" ins
+// Article-Schema übernommen. Grund: Zitierfähigkeit für KI-Antworten (GEO)
+// und Nachprüfbarkeit für Leser. Neue Paragrafen im Text hier mit ergänzen.
+// Ratgeber-Überarbeitung 11.12.2026: Durchschnittswerte für Versicherungen und
+// Gesamtkosten, ebenfalls aus BUSINESS.RICHTWERTE (neue DMB-Ausgabe kommt so
+// automatisch im Text an).
+const VERS_QM = euroDE(BUSINESS.RICHTWERTE.versicherungen, 2);
+const VERS_70_JAHR = euroDE(BUSINESS.RICHTWERTE.versicherungen * 70 * 12, 0);
+const GESAMT_QM = euroDE(BUSINESS.RICHTWERTE.gesamt, 2);
+const GESAMT_70_JAHR = euroDE(BUSINESS.RICHTWERTE.gesamt * 70 * 12, 0);
 
 const ARTIKEL_ROH = [
     // ─────────────────────────────────────────────────────────────────────
@@ -100,6 +113,16 @@ const ARTIKEL_ROH = [
     // ─────────────────────────────────────────────────────────────────────
     {
       id: "nebenkostenabrechnung-pruefen-lassen",
+      quellen: [
+        { titel: "§ 273 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__273.html" },
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 1 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__1.html" },
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+        { titel: "§ 7 HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__7.html" },
+        { titel: "§ 34 RVG, Rechtsanwaltsvergütungsgesetz (RVG) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/rvg/__34.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 78/05" },
+      ],
       // SEO-LAUF 20.11.2026: 177 Impressionen in 28 Tagen, Ø Position 20,1,
       // 0 Klicks; der Hauptbegriff "nebenkostenabrechnung prüfen lassen
       // online" steht auf 54,5. Bisher ohne eigenen Suchtitel (titelKurz +
@@ -205,6 +228,14 @@ const ARTIKEL_ROH = [
     },
     {
       id: "grundsteuerreform-2026-auswirkungen-auf-die-nebenkostenabrechnung",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 556a BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556a.html" },
+        { titel: "§ 560 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__560.html" },
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 167/03" },
+      ],
       titelKurz: "Grundsteuerreform 2026 in der Abrechnung",
       titel: "Grundsteuerreform 2026: Auswirkungen auf die Nebenkostenabrechnung für Mieter",
       teaser: "Die neuen Grundsteuerwerte tauchen 2026 erstmals in vielen Nebenkostenabrechnungen auf, mit teils erheblichen Nachzahlungen. Dieser Ratgeber erklärt, welche Rechtsgrundlage gilt, was Sie prüfen sollten und wann Sie sich gegen eine überhöhte Umlage wehren können.",
@@ -374,7 +405,12 @@ const ARTIKEL_ROH = [
     },
     {
       id: "hausmeisterkosten-in-der-nebenkostenabrechnung-was-ist-umlagefaehig",
-      seoTitel: "Hausmeisterkosten: Diese Anteile müssen Sie nicht zahlen",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+      ],
+      seoTitel: "Hausmeisterkosten Nebenkosten: was Mieter nicht zahlen",
       metaBeschreibung: "Reparaturen und Verwaltung erledigt der Hausmeister oft nebenbei, umlegen darf der Vermieter aber nur die Betriebskosten-Anteile. So trennen Sie richtig.",
       titelKurz: "Hausmeisterkosten: was ist umlagefähig?",
       titel: "Hausmeisterkosten in der Nebenkostenabrechnung 2026: Was ist umlagefähig und was nicht?",
@@ -529,6 +565,13 @@ const ARTIKEL_ROH = [
     },
     {
       id: "muellgebuehren-und-abfallentsorgung-als-betriebskosten-2026",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 556a BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556a.html" },
+        { titel: "§ 1 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__1.html" },
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+      ],
       // SEO-LAUF 18.10.2026 (zweiter Lauf): 3 Monate 246 Impressionen bei
       // Ø Position 8,0, bisher ohne eigenen Suchtitel und Beschreibung.
       // 0,16 € = DMB-Richtwert Müllbeseitigung (business.js, RICHTWERTE.muell);
@@ -540,7 +583,7 @@ const ARTIKEL_ROH = [
       // mieter oder vermieter", "berechnung müllgebühren …". Titel greift die
       // häufigste Frage auf; Fragenblock unten beantwortet alle drei.
       seoTitel: "Müllgebühren: pro Person oder m²? Schnitt 0,16 €/m²",
-      metaBeschreibung: "Müllabfuhr kostet Mieter im Schnitt 0,16 € pro m² und Monat (DMB). Wer zahlt, wann nach Personen statt Fläche verteilt wird und was der Vermieter trägt.",
+      metaBeschreibung: "Nach Personen oder nach m²? Was ohne Regel im Mietvertrag gilt, was Müll im Schnitt kostet (0,16 €/m², DMB) und wann Sie zu viel zahlen.",
       titelKurz: "Müllgebühren als Betriebskosten",
       titel: "Müllgebühren und Abfallentsorgung als Betriebskosten 2026: Was Mieter zahlen müssen und was nicht",
       teaser: "Müllgebühren gehören zu den Nebenkosten, die fast jede Abrechnung enthält, doch nicht jede Position darf der Vermieter umlegen. Dieser Ratgeber zeigt, was 2026 rechtlich zulässig ist, welche Kosten Vermieter selbst tragen müssen und wie Sie eine überhöhte Müllabrechnung erkennen.",
@@ -715,12 +758,19 @@ const ARTIKEL_ROH = [
     },
     {
       id: "wasserkosten-und-kaltwasserzaehler-in-der-nebenkostenabrechnung",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 556a BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556a.html" },
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 112/10" },
+      ],
       // SEO-LAUF 18.10.2026: 249 Impressionen, Ø Position 7,4, 0 Klicks. Bisher
       // ohne eigenen Suchtitel ("Wasserkosten und Zähler prüfen | …") und
       // ohne Beschreibung. 0,29 € = DMB-Richtwert Wasser/Abwasser
       // (business.js, RICHTWERTE.wasser_abwasser); bei neuer DMB-Ausgabe
       // hier, in metaBeschreibung und im Absatz "Zur Orientierung" mitziehen.
-      seoTitel: "Wasserkosten zu hoch? Schnitt 0,29 €/m², Zähler, Eichfrist",
+      seoTitel: "Wasserabrechnung prüfen: Ø 0,29 €/m², Zähler und Eichfrist",
       metaBeschreibung: "Wasser und Abwasser kosten Mieter im Schnitt 0,29 € pro m² und Monat (DMB). Was umlagefähig ist, was bei abgelaufener Eichfrist gilt und wie Sie prüfen.",
       titelKurz: "Wasserkosten und Zähler prüfen",
       titel: "Wasserkosten und Kaltwasserzähler in der Nebenkostenabrechnung 2026: Was Mieter wissen müssen",
@@ -875,6 +925,14 @@ const ARTIKEL_ROH = [
     },
     {
       id: "betriebskostenabrechnung-fristen-und-verjaehrung-2026",
+      quellen: [
+        { titel: "§ 195 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__195.html" },
+        { titel: "§ 199 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__199.html" },
+        { titel: "§ 286 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__286.html" },
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 107/08" },
+      ],
       // SEO-LAUF 18.10.2026: 491 Impressionen in 28 Tagen bei Ø Position 8,0,
       // aber 0 Klicks. Der Titel nennt jetzt den konkreten Stichtag, nach
       // dem Mieter mit der Abrechnung in der Hand suchen.
@@ -892,7 +950,7 @@ const ARTIKEL_ROH = [
       // Frage in ihrer Wortwahl und den Stichtag; die Beschreibung klärt, für
       // welches Jahr abgerechnet wird. Quelle Stichtag: § 556 Abs. 3 Satz 2 BGB.
       seoTitel: "Wann kommt die Nebenkostenabrechnung {JAHR}? Frist 31.12.{JAHR}",
-      metaBeschreibung: "Die Abrechnung für {VORJAHR} muss bis 31.12.{JAHR} bei Ihnen sein, Absenden reicht nicht (BGH). Kommt sie später, entfällt die Nachzahlung meist.",
+      metaBeschreibung: "Bis wann muss die Abrechnung für {VORJAHR} da sein? Stichtag 31.12.{JAHR}. Was bei Verspätung gilt, wann die Nachzahlung entfällt, mit Fristenrechner.",
       aktualisiert: "November 2026",
       titelKurz: "Fristen und Verjährung 2026",
       // SEO-LAUF 29.10.2026: Google zeigte in der Trefferliste nicht den
@@ -1079,6 +1137,13 @@ const ARTIKEL_ROH = [
     },
     {
       id: "heizkostenabrechnung-vermieterfehler-2026-leitfaden",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 12 HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__12.html" },
+        { titel: "§ 5 CO2KostAufG, Kohlendioxidkostenaufteilungsgesetz (CO2KostAufG) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/co2kostaufg/__5.html" },
+        { titel: "§ 8 CO2KostAufG, Kohlendioxidkostenaufteilungsgesetz (CO2KostAufG) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/co2kostaufg/__8.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+      ],
       seoTitel: "Heizkostenabrechnung: 6 Fehler, die Mieter Geld kosten",
       metaBeschreibung: "Verpasste Frist, falscher Verteilerschlüssel, CO₂-Kosten voll umgelegt: 6 typische Fehler in der Heizkostenabrechnung und wie Sie darauf reagieren.",
       titelKurz: "Heizkostenabrechnung: typische Fehler",
@@ -1235,6 +1300,11 @@ const ARTIKEL_ROH = [
     },
     {
       id: "bgh-urteile-mietrecht-nebenkosten-2026",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 556c BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556c.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+      ],
       metaBeschreibung: "Von der Wirtschaftlichkeit der Kosten bis zur Grundsteuer: Was der Bundesgerichtshof 2026 zur Betriebskostenabrechnung entschieden hat.",
       titelKurz: "BGH-Urteile zu Nebenkosten 2026",
       titel: "Aktuelle BGH-Urteile Mietrecht Nebenkosten 2026: Das müssen Mieter wissen",
@@ -1375,6 +1445,15 @@ const ARTIKEL_ROH = [
     },
     {
       id: "widerspruch-nebenkostenabrechnung",
+      quellen: [
+        { titel: "§ 273 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__273.html" },
+        { titel: "§ 286 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__286.html" },
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 1 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__1.html" },
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 78/05" },
+      ],
       // SEO-LAUF 18.10.2026 (siehe CHANGELOG): Search Console 28 Tage
       // 992 Impressionen, Ø Position 10,2, CTR 0,8 %; zweitstärkste Seite
       // in den KI-Übersichten (260 Impressionen). Titel bisher ohne Zahl,
@@ -1485,6 +1564,18 @@ const ARTIKEL_ROH = [
     },
     {
       id: "kabelanschluss-nicht-umlagefaehig",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+      ],
+      aktualisiert: "Dezember 2026",
+      faq: [
+        { frage: "Muss ich seit Juli 2024 noch Kabelgebühren über die Nebenkosten zahlen?", antwort: "Nein. Seit dem 1. Juli 2024 dürfen die Kosten für Kabelfernsehen, also Nutzungsentgelte, Grundgebühren und Urheberrechtsgebühren für die Kabelweitersendung, nicht mehr als Betriebskosten umgelegt werden (§ 2 Nr. 15 BetrKV). Umlagefähig bleibt nur der Betriebsstrom der Anlage im Haus. Wer weiter Kabelfernsehen möchte, schließt dafür einen eigenen Vertrag." },
+        { frage: "Was kann ich tun, wenn Kabelgebühren trotzdem abgerechnet wurden?", antwort: "Erheben Sie innerhalb von zwölf Monaten nach Zugang der Abrechnung schriftlich Einwendungen (§ 556 Abs. 3 Satz 5 BGB) und verlangen Sie die Streichung des Postens. Haben Sie die Nachzahlung bereits beglichen, fordern Sie den zu viel gezahlten Betrag zurück." },
+        { frage: "Gilt das auch für Glasfaser?", antwort: "Für Glasfaser gibt es eigene Regeln: Der Betrieb einer gebäudeinternen Glasfaser-Verteilanlage ist in § 2 Nr. 15 Buchstabe c BetrKV geregelt, ein Glasfaserbereitstellungsentgelt in § 556 Abs. 3a BGB, jeweils mit Bedingungen. Das klassische Kabelfernsehen betrifft das nicht." },
+      ],
+      metaBeschreibung: "Seit 1. Juli 2024 dürfen Kabel-TV-Gebühren nicht mehr über die Nebenkosten abgerechnet werden. Was noch erlaubt ist und wie Sie zurückfordern.",
+      seoTitel: "Kabelgebühren in den Nebenkosten: seit Juli 2024 nicht mehr",
       titelKurz: "Kabelanschluss nicht mehr umlagefähig",
       titel: "Kabelanschluss in Nebenkosten: Seit Juli 2024 nicht mehr umlagefähig",
       teaser: "Vermieter dürfen Kabelgebühren seit dem 01.07.2024 nicht mehr auf Mieter umlegen. Was das bedeutet und wie Sie zu viel gezahltes Geld zurückbekommen.",
@@ -1493,12 +1584,12 @@ const ARTIKEL_ROH = [
       bild: "/artikelbilder/kabelanschluss-nicht-umlagefaehig.jpg",
       bildAlt: "Alte Fernsehantenne an einem Wohngebäude",
       kategorie: "Rechtsänderungen",
-      keywords: ["Kabelanschluss Nebenkosten", "nicht umlagefähig 2024", "§ 2 TKG"],
+      keywords: ["Kabelanschluss Nebenkosten", "nicht umlagefähig 2024", "§ 2 Nr. 15 BetrKV"],
       inhalt: [
-        { typ: "intro", text: "Seit dem 1. Juli 2024 dürfen Vermieter die Kosten für einen Kabelanschluss nicht mehr als Betriebskosten auf Mieter umlegen. Das Telekommunikationsgesetz (TKG) schreibt dies klar vor, trotzdem findet sich der Posten noch in vielen Abrechnungen." },
+        { typ: "intro", text: "Seit dem 1. Juli 2024 dürfen Vermieter die Kosten für einen Kabelanschluss nicht mehr als Betriebskosten auf Mieter umlegen. Grundlage ist § 2 Nr. 15 der Betriebskostenverordnung in der durch das Telekommunikationsmodernisierungsgesetz geänderten Fassung, die Übergangsfrist endete am 30. Juni 2024. Trotzdem findet sich der Posten noch in vielen Abrechnungen." },
         { typ: "h2", text: "Was hat sich geändert?" },
-        { typ: "text", text: "Bis Juni 2024 war es Vermietern erlaubt, Kosten für einen Sammelkabelanschluss (§ 2 Nr. 15b BetrKV a.F.) auf die Mieter umzulegen: das sogenannte 'Nebenkostenprivileg'. Durch das Telekommunikationsmodernisierungsgesetz (TKMoG) wurde dieses Privileg abgeschafft." },
-        { typ: "hinweis", text: "Ab dem 01.07.2024 gilt: Kabelanschlusskosten sind keine umlagefähigen Betriebskosten mehr. Jeder Betrag unter diesem Posten in einer Abrechnung für Zeiträume ab Juli 2024 kann vollständig zurückgefordert werden." },
+        { typ: "text", text: "Bis Juni 2024 war es Vermietern erlaubt, Kosten für einen Sammelkabelanschluss (§ 2 Nr. 15 BetrKV, alte Fassung) auf die Mieter umzulegen: das sogenannte 'Nebenkostenprivileg'. Durch das Telekommunikationsmodernisierungsgesetz (TKMoG) wurde dieses Privileg abgeschafft." },
+        { typ: "hinweis", text: "Ab dem 01.07.2024 gilt: Nutzungsentgelte, Grundgebühren und Urheberrechtsgebühren für den Kabelanschluss sind keine umlagefähigen Betriebskosten mehr. Umlagefähig bleibt nur der Betriebsstrom der Antennen- oder Verteilanlage im Haus. Alles andere unter diesem Posten können Sie für Zeiträume ab Juli 2024 beanstanden und zurückfordern, wenn Sie innerhalb von zwölf Monaten nach Zugang der Abrechnung widersprechen." },
         { typ: "h2", text: "Welche Abrechnungen sind betroffen?" },
         { typ: "liste", items: [
           "Abrechnungen für das gesamte Jahr 2025 und später: Kabelkosten komplett nicht umlagefähig.",
@@ -1511,6 +1602,11 @@ const ARTIKEL_ROH = [
     },
     {
       id: "betriebskostenspiegel-2024",
+      quellen: [
+        { titel: "§ 273 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__273.html" },
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+      ],
       // SEO-LAUF 18.10.2026: 1.086 Impressionen, Ø Position 14,5, CTR 0,7 %;
       // stärkste Seite in den KI-Übersichten (322) und bei "betriebskostenspiegel
       // {JAHR}" als Quelle zitiert. Titel nennt jetzt die gesuchte Kernzahl.
@@ -1518,8 +1614,8 @@ const ARTIKEL_ROH = [
       // meldet sie): "2,67" hier, in metaBeschreibung, Intro, Rechenbeispiel
       // und im Fragenblock unten mitziehen; RICHTWERTE in business.js sind
       // die Quelle (gesamt: 2.67).
-      seoTitel: "Betriebskostenspiegel {JAHR}: 2,67 €/m² – alle DMB-Werte",
-      metaBeschreibung: "2,67 € pro m² und Monat im Schnitt: die aktuellen DMB-Werte für alle Nebenkostenarten (Abrechnungsjahr 2024), mit Tabelle und Rechenbeispiel für 75 m².",
+      seoTitel: "Betriebskostenspiegel {JAHR}: 2,67 €/m² Nebenkosten (DMB)",
+      metaBeschreibung: "Durchschnittliche Nebenkosten pro m² laut Deutschem Mieterbund: 2,67 € im Monat (Abrechnungsjahr 2024). Alle Einzelwerte, Tabelle nach Wohnungsgröße.",
       // WICHTIG: Dieses Feld, nicht "titel", landet im <title> der Seite und
       // damit in der Google-Trefferliste (siehe artikelTitel() in
       // src/config/seo.js). Beim Ändern der Jahreszahl am 19.09.2026 hätte
@@ -1675,8 +1771,19 @@ const ARTIKEL_ROH = [
     // ─────────────────────────────────────────────────────────────────────
     {
       id: "umlageschluessel-nebenkostenabrechnung-pruefen",
+      quellen: [
+        { titel: "§ 556a BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556a.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 159/05" },
+      ],
+      aktualisiert: "Dezember 2026",
+      faq: [
+        { frage: "Nach welchem Schlüssel werden Nebenkosten verteilt, wenn nichts vereinbart ist?", antwort: "Nach dem Anteil der Wohnfläche (§ 556a Abs. 1 Satz 1 BGB). Kosten, deren Verbrauch erfasst wird, etwa über Zähler, sind nach Verbrauch zu verteilen (§ 556a Abs. 1 Satz 2 BGB). Für Heizung und Warmwasser schreibt die Heizkostenverordnung zusätzlich 50 bis 70 Prozent nach Verbrauch vor." },
+        { frage: "Welcher Umlageschlüssel gilt bei einer vermieteten Eigentumswohnung?", antwort: "Ohne andere Vereinbarung der Maßstab, nach dem die Kosten unter den Wohnungseigentümern verteilt werden (§ 556a Abs. 3 BGB). Widerspricht er billigem Ermessen, gilt die Wohnfläche." },
+        { frage: "Darf der Vermieter den Umlageschlüssel ändern?", antwort: "Nur eingeschränkt: Er darf verbrauchsabhängige Kosten künftig nach Verbrauch umlegen, durch Erklärung in Textform und nur vor Beginn eines Abrechnungszeitraums (§ 556a Abs. 2 BGB). Eine rückwirkende oder einseitige Änderung zu Ihrem Nachteil ist nicht zulässig." },
+      ],
       seoTitel: "Umlageschlüssel prüfen: Fläche, Personen oder Verbrauch?",
-      metaBeschreibung: "Der Umlageschlüssel entscheidet mit, wie viel Sie zahlen. Was im Mietvertrag stehen muss, was ohne Vereinbarung gilt und wann er geändert werden darf.",
+      metaBeschreibung: "Wohnfläche, Personen oder Verbrauch: welcher Umlageschlüssel ohne Vereinbarung gilt, was bei Eigentumswohnungen anders ist und wann er geändert werden darf.",
       titelKurz: "Umlageschlüssel prüfen",
       titel: "Umlageschlüssel in der Nebenkostenabrechnung prüfen: Welcher Maßstab gilt?",
       teaser: "Wohnfläche, Personenzahl oder Verbrauch: der Umlageschlüssel entscheidet mit darüber, wie viel Sie zahlen. Was im Mietvertrag stehen muss, was ohne Vereinbarung gilt und wann Ihr Vermieter den Schlüssel ändern darf.",
@@ -1698,6 +1805,8 @@ const ARTIKEL_ROH = [
           "Wohneinheiten: alle Wohnungen tragen gleich viel, unabhängig von der Größe. Für den Mieter einer kleinen Wohnung meist der ungünstigste Maßstab.",
           "Verbrauch: zwingend, soweit erfasst wird, bei Heizung und Warmwasser zusätzlich durch die Heizkostenverordnung vorgeschrieben.",
         ]},
+        { typ: "h2", text: "Sonderfall vermietete Eigentumswohnung" },
+        { typ: "text", text: "Wohnen Sie in einer vermieteten Eigentumswohnung und ist im Mietvertrag nichts anderes vereinbart, gilt nicht die Wohnfläche, sondern der Maßstab, nach dem die Kosten zwischen den Wohnungseigentümern verteilt werden (§ 556a Abs. 3 BGB). Widerspricht dieser Maßstab billigem Ermessen, wird nach Wohnfläche umgelegt. Fragen Sie deshalb nach dem Verteilerschlüssel der Eigentümergemeinschaft, wenn Ihnen Ihr Anteil unplausibel erscheint." },
         { typ: "h2", text: "Darf der Vermieter den Schlüssel einfach ändern?" },
         { typ: "text", text: "Nicht nach Belieben. Ein einmal vereinbarter Maßstab bindet beide Seiten. § 556a Abs. 2 BGB erlaubt dem Vermieter zwar, verbrauchsabhängige Kosten künftig auf einen Verbrauchsmaßstab umzustellen: das aber nur durch Erklärung in Textform und nur vor Beginn eines Abrechnungszeitraums, nicht rückwirkend mitten im Jahr." },
         { typ: "hinweis", text: "Besonders kritisch: eine Änderung, die genau dann kommt, wenn sie für den Vermieter günstiger wird. Der Bundesgerichtshof hat mit Urteil vom 31. Mai 2006 (Az. VIII ZR 159/05) entschieden, dass ein Vermieter die Flächen leerstehender Wohnungen nicht plötzlich aus der Verteilung herausnehmen darf, wenn zuvor nach Gesamtfläche verteilt wurde: die Kosten würden sonst auf die verbliebenen Mieter verschoben." },
@@ -1715,6 +1824,12 @@ const ARTIKEL_ROH = [
     },
     {
       id: "belegeinsicht-nebenkostenabrechnung-verlangen",
+      quellen: [
+        { titel: "§ 259 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__259.html" },
+        { titel: "§ 273 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__273.html" },
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 78/05" },
+      ],
       // SEO-LAUF 29.10.2026: Rechtsgrundlage aktualisiert. Seit 01.01.2025
       // steht das Einsichtsrecht ausdrücklich in § 556 Abs. 4 BGB (eingefügt
       // durch Art. 14 Nr. 5 Viertes Bürokratieentlastungsgesetz, BGBl. 2024 I
@@ -1723,7 +1838,7 @@ const ARTIKEL_ROH = [
       // 29.10.2026. Der Artikel stützte sich bis dahin nur auf § 259 BGB.
       // Saisonplan Oktober bis Dezember: Belegeinsicht ist Schwerpunkt.
       seoTitel: "Belegeinsicht Nebenkosten: Ihr Recht nach § 556 Abs. 4 BGB",
-      metaBeschreibung: "Seit 2025 ausdrücklich im Gesetz: Sie dürfen die Belege zur Abrechnung einsehen, der Vermieter darf sie auch digital schicken. Bis dahin dürfen Sie die Nachzahlung zurückhalten.",
+      metaBeschreibung: "Seit 2025 im Gesetz (§ 556 Abs. 4 BGB): Sie dürfen alle Belege einsehen, auch digital. Bis dahin dürfen Sie die Nachzahlung zurückhalten.",
       aktualisiert: "Oktober 2026",
       titelKurz: "Belegeinsicht verlangen",
       titel: "Belegeinsicht bei der Nebenkostenabrechnung verlangen: So gehen Sie vor",
@@ -1776,8 +1891,22 @@ const ARTIKEL_ROH = [
     },
     {
       id: "nebenkosten-nachzahlung-nicht-zahlen",
-      seoTitel: "Nebenkosten-Nachzahlung nicht zahlen? Was Sie dürfen",
-      metaBeschreibung: "Wann Sie eine Nachzahlung zurückhalten dürfen, warum Zahlung unter Vorbehalt meist der bessere Weg ist und ab wann eine Kündigung droht.",
+      quellen: [
+        { titel: "§ 273 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__273.html" },
+        { titel: "§ 286 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__286.html" },
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 560 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__560.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 78/05" },
+      ],
+      aktualisiert: "Dezember 2026",
+      faq: [
+        { frage: "Wie viel Nebenkosten-Nachzahlung ist normal?", antwort: "Einen festen Wert gibt es nicht, die Nachzahlung hängt von Ihren Vorauszahlungen ab. Vergleichen Sie stattdessen Ihre Gesamtkosten mit dem Betriebskostenspiegel: im Schnitt " + GESAMT_QM + " pro m² und Monat (Deutscher Mieterbund). Deutlich höhere Kosten sind ein Anlass, die Abrechnung zu prüfen." },
+        { frage: "Bis wann muss ich die Nachzahlung bezahlen?", antwort: "Die Nachforderung wird mit Zugang einer formell ordnungsgemäßen Abrechnung fällig. Ohne Mahnung kommen Sie spätestens 30 Tage nach Zugang in Verzug, als Verbraucher aber nur, wenn die Abrechnung auf diese Folge besonders hinweist (§ 286 Abs. 3 BGB). Setzt der Vermieter eine Zahlungsfrist, halten Sie diese am besten ein, notfalls unter Vorbehalt." },
+        { frage: "Darf der Vermieter nach einer hohen Nachzahlung die Vorauszahlung erhöhen?", antwort: "Ja, nach einer Abrechnung kann jede Seite die Vorauszahlungen durch Erklärung in Textform auf eine angemessene Höhe anpassen (§ 560 Abs. 4 BGB). Angemessen ist, was sich aus der letzten Abrechnung ergibt, nicht ein beliebiger Aufschlag." },
+      ],
+      seoTitel: "Hohe Nachzahlung Nebenkosten: normal? Zahlen oder nicht?",
+      metaBeschreibung: "Wie viel Nachzahlung normal ist, wann Sie zurückhalten dürfen, warum „Zahlung unter Vorbehalt“ meist besser ist und wann der Vermieter erhöhen darf.",
       titelKurz: "Nachzahlung nicht zahlen?",
       titel: "Nebenkosten-Nachzahlung nicht zahlen: Wann Sie dürfen und wann es riskant wird",
       teaser: "Eine hohe Nachforderung ist noch kein Grund, die Zahlung zu verweigern. Wann ein Zurückbehaltungsrecht besteht, warum die Zahlung unter Vorbehalt fast immer der bessere Weg ist und ab wann eine Kündigung droht.",
@@ -1789,6 +1918,9 @@ const ARTIKEL_ROH = [
       keywords: ["Nachzahlung verweigern", "Zahlung unter Vorbehalt", "Nebenkosten nicht zahlen", "§ 273 BGB"],
       inhalt: [
         { typ: "intro", text: "Der häufigste Reflex bei einer überraschend hohen Nachforderung ist: erst mal nicht zahlen. Verständlich, aber in den meisten Fällen der teuerste Weg. Wer die Zahlung zu Unrecht verweigert, gerät in Verzug, schuldet Zinsen und riskiert im Extremfall die Wohnung. Es gibt einen deutlich besseren Weg, der Sie nichts kostet und alle Rechte erhält." },
+        { typ: "h2", text: "Wie viel Nachzahlung ist normal?" },
+        { typ: "text", text: "Einen festen „normalen“ Betrag gibt es nicht. Eine Nachzahlung zeigt zunächst nur, dass Ihre Vorauszahlungen niedriger waren als die tatsächlichen Kosten, etwa wegen gestiegener Energiepreise oder eines kalten Winters. Aussagekräftiger ist der Blick auf die Gesamtkosten: Laut Betriebskostenspiegel des Deutschen Mieterbundes liegen die Betriebskosten im Schnitt bei " + GESAMT_QM + " pro m² und Monat, für 70 m² also rund " + GESAMT_70_JAHR + " im Jahr. Liegen Ihre Gesamtkosten deutlich darüber, lohnt der Blick auf die einzelnen Positionen." },
+        { typ: "text", text: "Nach einer Abrechnung dürfen beide Seiten die Vorauszahlungen auf eine angemessene Höhe anpassen (§ 560 Abs. 4 BGB). Eine hohe Nachzahlung führt deshalb oft auch zu höheren monatlichen Abschlägen. Umgekehrt können Sie nach einem Guthaben eine Senkung verlangen." },
         { typ: "h2", text: "Der sichere Standardweg: Zahlung unter Vorbehalt" },
         { typ: "text", text: "Sie überweisen die Nachforderung fristgerecht und schreiben in den Verwendungszweck: „Zahlung unter Vorbehalt der Überprüfung“. Damit erklären Sie ausdrücklich, dass die Zahlung kein Anerkenntnis der Forderung ist. Sie kommen nicht in Verzug, es entstehen keine Zinsen, und Sie können zu viel gezahlte Beträge weiterhin zurückfordern." },
         { typ: "hinweis", text: "Der umgekehrte Fall ist der gefährliche: Wer vorbehaltlos zahlt, erschwert eine spätere Rückforderung erheblich, weil die Zahlung als Anerkenntnis gewertet werden kann. Der eine Satz im Verwendungszweck kostet nichts und macht den Unterschied." },
@@ -1816,6 +1948,17 @@ const ARTIKEL_ROH = [
     },
     {
       id: "keine-nebenkostenabrechnung-erhalten",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+      ],
+      aktualisiert: "Dezember 2026",
+      faq: [
+        { frage: "Nebenkostenabrechnung für 2024 erst 2026 erhalten: Muss ich nachzahlen?", antwort: "In der Regel nein. Die Abrechnung für 2024 hätte Ihnen bis zum 31. Dezember 2025 zugehen müssen. Danach ist eine Nachforderung ausgeschlossen, es sei denn, der Vermieter hat die Verspätung nicht zu vertreten (§ 556 Abs. 3 Satz 3 BGB). Ein Guthaben steht Ihnen trotzdem zu." },
+        { frage: "Reicht es, wenn der Vermieter die Abrechnung am 31. Dezember abschickt?", antwort: "Nein. Das Gesetz verlangt, dass die Abrechnung dem Mieter bis zum Ablauf der Frist mitgeteilt ist (§ 556 Abs. 3 Satz 2 BGB). Maßgeblich ist der Zugang bei Ihnen, nicht das Absenden. Kommt sie erst im Januar an, ist die Frist versäumt." },
+        { frage: "Kann ich die Abrechnung vom Vermieter einfordern?", antwort: "Ja. Der Vermieter muss über die Vorauszahlungen jährlich abrechnen (§ 556 Abs. 3 Satz 1 BGB), auch dann, wenn er nichts mehr nachfordern kann. Fordern Sie die Abrechnung schriftlich mit einer Frist an, besonders wenn Sie ein Guthaben erwarten." },
+      ],
+      metaBeschreibung: "Abrechnung für 2024 erst 2026 bekommen oder gar keine? Nach zwölf Monaten entfällt die Nachzahlung meist, ein Guthaben steht Ihnen trotzdem zu.",
+      seoTitel: "Nebenkostenabrechnung zu spät oder gar nicht erhalten?",
       titelKurz: "Keine Nebenkostenabrechnung erhalten",
       titel: "Keine Nebenkostenabrechnung erhalten: Was Mieter jetzt tun können",
       teaser: "Bleibt die Abrechnung aus, verliert der Vermieter nach Ablauf der Frist in der Regel seinen Anspruch auf eine Nachzahlung. Ihr Anspruch auf ein Guthaben bleibt dagegen bestehen. Was das genau bedeutet und wie Sie vorgehen.",
@@ -1828,9 +1971,11 @@ const ARTIKEL_ROH = [
       inhalt: [
         { typ: "intro", text: "Es klingt nach einem Problem, ist aber oft ein Vorteil: Wenn Ihr Vermieter die Nebenkostenabrechnung nicht rechtzeitig erstellt, kann er eine Nachforderung in der Regel nicht mehr durchsetzen. Ihr eigener Anspruch auf ein mögliches Guthaben bleibt davon unberührt." },
         { typ: "h2", text: "Die Frist, auf die es ankommt" },
-        { typ: "text", text: "Nach § 556 Abs. 3 Satz 2 BGB ist dem Mieter die Abrechnung spätestens bis zum Ablauf des zwölften Monats nach Ende des Abrechnungszeitraums mitzuteilen. Für ein Kalenderjahr als Abrechnungszeitraum heißt das: Die Abrechnung für 2025 muss Ihnen bis zum 31. Dezember 2026 zugegangen sein." },
+        { typ: "text", text: "Nach § 556 Abs. 3 Satz 2 BGB ist dem Mieter die Abrechnung spätestens bis zum Ablauf des zwölften Monats nach Ende des Abrechnungszeitraums mitzuteilen. Für ein Kalenderjahr als Abrechnungszeitraum heißt das: Die Abrechnung für {VORJAHR} muss Ihnen bis zum 31. Dezember {JAHR} zugegangen sein." },
         { typ: "text", text: "Versäumt der Vermieter diese Frist, ist die Geltendmachung einer Nachforderung nach § 556 Abs. 3 Satz 3 BGB ausgeschlossen, es sei denn, er hat die verspätete Geltendmachung nicht zu vertreten. Diese Ausnahme ist eng: Personalmangel oder Überlastung der Verwaltung genügen dafür regelmäßig nicht." },
         { typ: "hinweis", text: "Wichtig ist die Unterscheidung: Ausgeschlossen ist die NACHFORDERUNG. Ergibt die verspätete Abrechnung ein Guthaben zu Ihren Gunsten, können Sie es weiterhin verlangen. Der Vermieter bleibt zur Abrechnung verpflichtet, auch wenn er nichts mehr nachfordern kann." },
+        { typ: "h2", text: "Abrechnung erst nach über einem Jahr erhalten?" },
+        { typ: "text", text: "Ein häufiger Fall: Die Abrechnung für 2024 kommt erst im Jahr 2026. Sie hätte Ihnen bis zum 31. Dezember 2025 zugehen müssen. Eine Nachforderung kann der Vermieter dann in der Regel nicht mehr verlangen. Weist die verspätete Abrechnung ein Guthaben aus, müssen Sie es trotzdem erhalten. Prüfen Sie deshalb auch eine verspätete Abrechnung, statt sie zu ignorieren." },
         { typ: "h2", text: "Was Sie tun sollten" },
         { typ: "schritte", items: [
           "Abrechnungszeitraum aus dem Mietvertrag ermitteln, meist das Kalenderjahr, es sind aber auch abweichende Zeiträume möglich.",
@@ -1847,6 +1992,19 @@ const ARTIKEL_ROH = [
     },
     {
       id: "nicht-umlagefaehige-nebenkosten",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 1 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__1.html" },
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 159/05" },
+      ],
+      aktualisiert: "Dezember 2026",
+      faq: [
+        { frage: "Welche Nebenkosten darf der Vermieter nicht umlegen?", antwort: "Keine Betriebskosten sind nach § 1 Abs. 2 BetrKV die Verwaltungskosten und die Instandhaltungs- und Instandsetzungskosten. Dazu kommen unter anderem Rücklagen, Kosten leerstehender Wohnungen, Versicherungen, die nur den Vermieter schützen, Bank- und Kontogebühren sowie seit Juli 2024 Kabel-TV-Gebühren." },
+        { frage: "Darf die Hausverwaltung in der Nebenkostenabrechnung stehen?", antwort: "Bei der Wohnungsmiete nein. Verwaltungskosten sind keine Betriebskosten (§ 1 Abs. 2 Nr. 1 BetrKV), auch nicht als „Verwaltungspauschale“ oder bei einer Eigentumswohnung, deren Eigentümer selbst ein Verwalterhonorar zahlt." },
+        { frage: "Was mache ich, wenn nicht umlagefähige Kosten abgerechnet wurden?", antwort: "Innerhalb von zwölf Monaten nach Zugang der Abrechnung schriftlich Einwendungen erheben (§ 556 Abs. 3 Satz 5 BGB) und die Streichung verlangen. Bereits gezahlte Beträge können Sie zurückfordern." },
+      ],
+      seoTitel: "Nicht umlagefähige Nebenkosten: Liste mit Rechtsgrundlage",
       metaBeschreibung: "Verwaltung, Reparaturen, Rücklagen: Diese Posten haben in keiner Nebenkostenabrechnung etwas zu suchen, egal was im Mietvertrag steht.",
       titelKurz: "Nicht umlagefähige Nebenkosten",
       titel: "Nicht umlagefähige Nebenkosten: Was Ihr Vermieter nicht abrechnen darf",
@@ -1883,7 +2041,20 @@ const ARTIKEL_ROH = [
     },
     {
       id: "sonstige-betriebskosten-nr-17-betrkv",
-      metaBeschreibung: "Der Auffangposten für alles, was sonst nirgends passt. Umlagefähig ist er nur unter einer klaren Bedingung, und die erfüllen viele Mietverträge nicht.",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 1 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__1.html" },
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 167/03" },
+      ],
+      aktualisiert: "Dezember 2026",
+      faq: [
+        { frage: "Was fällt unter § 2 Nr. 17 BetrKV?", antwort: "Betriebskosten im Sinne von § 1 BetrKV, die von den Nummern 1 bis 16 nicht erfasst sind. Es muss sich um laufend entstehende Kosten des Gebäudes handeln, zum Beispiel die Wartung von Rauchwarnmeldern oder die Reinigung einer Dachrinne. Reparaturen und Verwaltung gehören nie dazu." },
+        { frage: "Reicht im Mietvertrag ein Verweis auf die Betriebskostenverordnung?", antwort: "Für die Nummern 1 bis 16 ja (BGH, Urteil vom 7. April 2004, Az. VIII ZR 167/03). Für die sonstigen Betriebskosten nach Nummer 17 nicht: Jede einzelne Kostenart muss im Mietvertrag konkret benannt sein." },
+        { frage: "Was tun, wenn „Sonstiges“ ohne Aufschlüsselung in der Abrechnung steht?", antwort: "Verlangen Sie schriftlich die Aufschlüsselung und Einsicht in die Belege (§ 556 Abs. 4 BGB) und erheben Sie innerhalb von zwölf Monaten nach Zugang Einwendungen gegen den Posten (§ 556 Abs. 3 Satz 5 BGB)." },
+      ],
+      seoTitel: "§ 2 Nr. 17 BetrKV: sonstige Betriebskosten erklärt",
+      metaBeschreibung: "Was unter „sonstige Betriebskosten“ fällt, typische Beispiele und warum der Posten nur zulässig ist, wenn er im Mietvertrag einzeln genannt ist.",
       titelKurz: "Sonstige Betriebskosten (§ 2 Nr. 17)",
       titel: "„Sonstige Betriebskosten“ (§ 2 Nr. 17 BetrKV): Wann sie zulässig sind",
       teaser: "Der Auffangposten ist der häufigste Sammelplatz für Kosten, die nirgends sonst hineinpassen. Umlagefähig ist er nur unter einer klaren Bedingung und die erfüllen viele Mietverträge nicht.",
@@ -1921,6 +2092,19 @@ const ARTIKEL_ROH = [
     },
     {
       id: "aufzugskosten-nebenkostenabrechnung",
+      quellen: [
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 103/06" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 128/08" },
+      ],
+      aktualisiert: "Dezember 2026",
+      faq: [
+        { frage: "Muss ich im Erdgeschoss Aufzugskosten zahlen?", antwort: "In der Regel ja. Der Bundesgerichtshof hat entschieden, dass auch Mieter im Erdgeschoss an den Aufzugskosten beteiligt werden dürfen (Urteil vom 20. September 2006, Az. VIII ZR 103/06). Anders kann es sein, wenn Ihre Wohnung in einem Gebäudeteil liegt, von dem aus der Aufzug gar nicht erreichbar ist." },
+        { frage: "Welche Fahrstuhlkosten sind umlagefähig?", antwort: "Nach § 2 Nr. 7 BetrKV der Betriebsstrom, die Beaufsichtigung, Bedienung, Überwachung und Pflege der Anlage, die regelmäßige Prüfung der Betriebssicherheit einschließlich der Einstellung durch eine Fachkraft sowie die Reinigung. Reparaturen und Modernisierung gehören nicht dazu." },
+        { frage: "Was ist bei einem Vollwartungsvertrag zu beachten?", antwort: "Ein Vollwartungsvertrag deckt auch Reparaturen ab. Dieser Reparaturanteil ist nicht umlagefähig und muss herausgerechnet werden. Ob das geschehen ist, zeigt der Vertrag, den Sie im Rahmen der Belegeinsicht anfordern können." },
+      ],
+      seoTitel: "Aufzugskosten und Fahrstuhl: Muss das Erdgeschoss zahlen?",
       metaBeschreibung: "Ja, sagt der BGH. Es gibt aber eine Ausnahme, die viele nicht kennen, und eine klare Grenze zwischen umlagefähigem Betrieb und Reparatur.",
       titelKurz: "Aufzugskosten: zahlt das Erdgeschoss?",
       titel: "Aufzugskosten in der Nebenkostenabrechnung: Muss auch das Erdgeschoss zahlen?",
@@ -1951,6 +2135,16 @@ const ARTIKEL_ROH = [
     },
     {
       id: "gartenpflege-nebenkostenabrechnung",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 1 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__1.html" },
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+        { titel: "§ 35a EStG, Einkommensteuergesetz (EStG) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/estg/__35a.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 107/20" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 33/15" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 6/24" },
+      ],
       // SEO-LAUF 04.12.2026: 487 Impressionen in 28 Tagen bei Ø Position 59
       // (7 Tage: 241, Position 74), verteilt auf viele Varianten wie
       // "nebenkosten gartenpflege", "kosten gartenpflege pro qm nebenkosten",
@@ -2032,6 +2226,18 @@ const ARTIKEL_ROH = [
     },
     {
       id: "versicherungen-nebenkostenabrechnung",
+      quellen: [
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+      ],
+      aktualisiert: "Dezember 2026",
+      faq: [
+        { frage: "Welche Versicherungen darf der Vermieter auf Mieter umlegen?", antwort: "Nach § 2 Nr. 13 BetrKV die Sach- und Haftpflichtversicherung des Gebäudes: die Versicherung gegen Feuer-, Sturm-, Wasser- und sonstige Elementarschäden, die Glasversicherung sowie die Haftpflichtversicherung für das Gebäude, den Öltank und den Aufzug." },
+        { frage: "Ist die Haftpflichtversicherung des Vermieters umlagefähig?", antwort: "Die Haftpflichtversicherung für das Gebäude ja, sie ist in § 2 Nr. 13 BetrKV ausdrücklich genannt. Nicht umlagefähig sind Versicherungen, die nur das wirtschaftliche Interesse des Vermieters schützen, etwa eine Rechtsschutz- oder Mietausfallversicherung." },
+        { frage: "Wie viel kosten Versicherungen in den Nebenkosten im Schnitt?", antwort: "Laut Betriebskostenspiegel des Deutschen Mieterbundes durchschnittlich " + VERS_QM + " pro m² und Monat. Für eine 70-m²-Wohnung sind das rund " + VERS_70_JAHR + " im Jahr. Liegt Ihr Betrag deutlich darüber, lohnt es sich, die Versicherungsscheine einzusehen." },
+      ],
+      metaBeschreibung: "Gebäude- und Haftpflichtversicherung ja, Rechtsschutz und Mietausfall nein: was § 2 Nr. 13 BetrKV erlaubt und was Versicherungen im Schnitt kosten.",
+      seoTitel: "Versicherung in den Nebenkosten: welche umlagefähig ist",
       titelKurz: "Versicherungen in der Abrechnung",
       titel: "Versicherungen in der Nebenkostenabrechnung: Welche der Vermieter umlegen darf",
       teaser: "Gebäude- und Haftpflichtversicherung ja, Rechtsschutz und Mietausfall nein. Die Unterscheidung ist einfach, sie wird in Abrechnungen aber regelmäßig übergangen.",
@@ -2062,6 +2268,18 @@ const ARTIKEL_ROH = [
     },
     {
       id: "leerstand-nebenkosten-wer-zahlt",
+      quellen: [
+        { titel: "§ 7 HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__7.html" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 159/05" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 9/14" },
+      ],
+      aktualisiert: "Dezember 2026",
+      faq: [
+        { frage: "Müssen Mieter die Nebenkosten leerstehender Wohnungen mitzahlen?", antwort: "Nein, wenn nach Wohnfläche abgerechnet wird. Der Vermieter trägt die Kosten, die auf leerstehende Wohnungen entfallen, grundsätzlich selbst (BGH, Urteil vom 31. Mai 2006, Az. VIII ZR 159/05). Die Gesamtfläche in der Abrechnung bleibt die Fläche des ganzen Hauses." },
+        { frage: "Woran erkenne ich, dass Leerstand auf mich umgelegt wurde?", antwort: "Vergleichen Sie die Gesamtwohnfläche in der Abrechnung mit der des Vorjahres. Ist sie gesunken, obwohl am Haus nichts verändert wurde, oder ist Ihr Anteil gestiegen, obwohl Ihre Wohnung gleich groß ist, sollten Sie nachfragen und die Flächenaufstellung einsehen." },
+        { frage: "Gilt das auch für Heiz- und Warmwasserkosten?", antwort: "Hier gilt zusätzlich die Heizkostenverordnung: Mindestens 50 und höchstens 70 Prozent der Kosten werden nach erfasstem Verbrauch verteilt (§ 7 HeizkostenV). Diese Vorgaben gelten auch bei Leerstand weiter." },
+      ],
+      seoTitel: "Leerstand im Haus: Wer zahlt die Nebenkosten? (BGH)",
       metaBeschreibung: "Nicht die verbliebenen Mieter: Laut BGH trägt der Vermieter die Betriebskosten leerstehender Wohnungen selbst und darf den Schlüssel dafür nicht ändern.",
       titelKurz: "Leerstand: wer zahlt die Nebenkosten?",
       titel: "Leerstand und Nebenkosten: Wer zahlt für leerstehende Wohnungen?",
@@ -2093,6 +2311,16 @@ const ARTIKEL_ROH = [
     },
     {
       id: "nebenkostenabrechnung-bei-auszug",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+      ],
+      aktualisiert: "Dezember 2026",
+      faq: [
+        { frage: "Wie lange nach dem Auszug darf die Nebenkostenabrechnung kommen?", antwort: "Die Frist richtet sich nach dem Ende des Abrechnungszeitraums, nicht nach dem Auszug: zwölf Monate (§ 556 Abs. 3 Satz 2 BGB). Bei Abrechnung nach Kalenderjahr kann die Abrechnung also mehr als ein Jahr nach dem Auszug kommen." },
+        { frage: "Darf der Vermieter wegen der Nebenkosten die Kaution einbehalten?", antwort: "Einen angemessenen Teil, bis die Abrechnung vorliegt, orientiert an der zu erwartenden Nachzahlung. Die gesamte Kaution auf unbestimmte Zeit einzubehalten, ist nicht angemessen. Fordern Sie den Rest schriftlich mit Frist zurück." },
+        { frage: "Wer bekommt das Guthaben nach dem Auszug?", antwort: "Sie, für den Zeitraum, in dem Sie die Wohnung gemietet hatten. Teilen Sie dem Vermieter Ihre neue Anschrift und Bankverbindung schriftlich mit, damit Abrechnung und Guthaben Sie erreichen." },
+      ],
+      seoTitel: "Nebenkostenabrechnung nach Auszug: Frist und Kaution",
       metaBeschreibung: "Auch nach dem Auszug kommt noch eine Abrechnung, und der Vermieter hat länger Zeit, als viele denken. Was gilt, wenn er deshalb die Kaution einbehält.",
       titelKurz: "Nebenkostenabrechnung nach Auszug",
       titel: "Nebenkostenabrechnung nach dem Auszug: Fristen, Kaution und Rückforderung",
@@ -2126,6 +2354,16 @@ const ARTIKEL_ROH = [
     },
     {
       id: "nebenkostenabrechnung-formell-unwirksam",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+      ],
+      aktualisiert: "Dezember 2026",
+      faq: [
+        { frage: "Wann ist eine Nebenkostenabrechnung formell unwirksam?", antwort: "Wenn eine der Mindestangaben fehlt: die Gesamtkosten je Kostenart, der Verteilerschlüssel, die Berechnung Ihres Anteils oder der Abzug Ihrer Vorauszahlungen. Die Abrechnung muss für einen durchschnittlichen Mieter gedanklich und rechnerisch nachvollziehbar sein." },
+        { frage: "Was ist der Unterschied zwischen formellen und inhaltlichen Fehlern?", antwort: "Ein formeller Fehler betrifft den Aufbau, die Abrechnung ist dann nicht nachvollziehbar. Ein inhaltlicher Fehler betrifft einzelne Beträge, etwa einen zu hohen Posten oder eine nicht umlagefähige Position. Inhaltliche Fehler führen zur Korrektur, formelle können die ganze Abrechnung angreifbar machen." },
+        { frage: "Muss ich bei einer formell unwirksamen Abrechnung nachzahlen?", antwort: "Eine Nachforderung aus einer formell unwirksamen Abrechnung wird nicht fällig. Liegt bis zum Ende der Zwölfmonatsfrist (§ 556 Abs. 3 BGB) keine formell ordnungsgemäße Abrechnung vor, kann der Vermieter in der Regel nichts mehr nachfordern. Ein Guthaben können Sie weiter verlangen." },
+      ],
+      seoTitel: "Nebenkostenabrechnung formell unwirksam? 4 Pflichtangaben",
       metaBeschreibung: "Fehlt eine der vier Mindestangaben, ist die ganze Abrechnung angreifbar, egal ob die Zahlen stimmen. So prüfen Sie die Form in fünf Minuten.",
       titelKurz: "Abrechnung formell unwirksam?",
       titel: "Nebenkostenabrechnung formell unwirksam: Diese vier Angaben müssen drinstehen",
