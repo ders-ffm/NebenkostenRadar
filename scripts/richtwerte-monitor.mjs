@@ -122,6 +122,30 @@ async function meldeAbweichung(alt, neu, gruende = []) {
     return;
   }
   const titel = "Neue DMB-Richtwerte verfügbar: " + (neu.dateiJahr ?? neu.jahr) + " (aktuell im Code: " + alt.jahr + ")";
+
+  // NEU 07.12.2026: Im Dezember und Januar läuft der Monitor zweimal täglich
+  // (siehe .github/workflows/richtwerte-monitor.yml). Ohne diese Prüfung
+  // entstünde bis zur Übernahme der neuen Werte bei jedem Lauf ein weiteres
+  // Issue. Ist bereits ein offenes Issue mit dem Label "richtwerte" da, wird
+  // kein neues angelegt. Schlägt die Abfrage fehl, wird zur Sicherheit doch
+  // eines angelegt (lieber doppelt melden als gar nicht).
+  try {
+    const offen = await fetch(
+      "https://api.github.com/repos/" + GITHUB_REPO + "/issues?state=open&labels=richtwerte&per_page=10",
+      { headers: { Authorization: "Bearer " + GITHUB_TOKEN, Accept: "application/vnd.github+json" } }
+    );
+    if (offen.ok) {
+      const liste = (await offen.json()).filter(i => !i.pull_request);
+      if (liste.length > 0) {
+        console.log("Offenes Richtwerte-Issue vorhanden (#" + liste[0].number + ") — kein neues Issue.");
+        return;
+      }
+    } else {
+      console.log("Offene Issues konnten nicht abgefragt werden (HTTP " + offen.status + ") — lege Issue trotzdem an.");
+    }
+  } catch (e) {
+    console.log("Offene Issues konnten nicht abgefragt werden (" + e.message + ") — lege Issue trotzdem an.");
+  }
   const body = [
     "Der Richtwerte-Monitor hat festgestellt, dass der im Code hinterlegte DMB-Betriebskostenspiegel nicht mehr dem aktuellen Stand entspricht.",
     "",

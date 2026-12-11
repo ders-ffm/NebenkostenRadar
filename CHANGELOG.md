@@ -2,6 +2,21 @@
 
 Alle wesentlichen Änderungen an diesem Projekt, mit Datum und Begründung. Dient der Nachvollziehbarkeit, damit auch ohne KI-Unterstützung verstanden werden kann, warum etwas so ist, wie es ist.
 
+## 07.12.2026 — Richtwerte-Monitor im Dezember und Januar zweimal täglich
+
+### Anlass
+
+Stefan: „Wann kommt der Betriebskostenspiegel, damit wir hier schnell sind?“ Der DMB nennt keinen Termin. Die letzten Ausgaben erschienen am 18.01.2024 (Abrechnungsjahr 2022), 20.12.2024 (2023) und 18.12.2025 (2024), jeweils laut Meldung auf mieterbund.de. Der Richtwerte-Monitor lief nur am 1. jedes Monats; eine Ausgabe um den 18.12. wäre erst am 1. Januar aufgefallen.
+
+### Änderungen
+
+1. **`.github/workflows/richtwerte-monitor.yml`:** zusätzlicher Zeitplan `0 6,14 * 12,1 *` (Dezember und Januar täglich 06:00 und 14:00 UTC). Der monatliche Lauf bleibt.
+2. **`scripts/richtwerte-monitor.mjs`:** Vor dem Anlegen eines Issues wird geprüft, ob bereits ein offenes Issue mit dem Label `richtwerte` existiert; dann kein neues. Ohne diese Sperre hätte jeder Lauf bis zur Übernahme ein weiteres Issue erzeugt. Schlägt die Abfrage fehl, wird das Issue trotzdem angelegt.
+
+Unverändert: Der Monitor überschreibt keine Werte. Die Einzelwerte stehen beim DMB nur in der Jahresgrafik und werden von Hand übertragen (Freigabe Stefan).
+
+Ausgerollt am 11.12.2026 über den GitHub-Webeditor (am 07.12. war kein Browser verbunden, Git-Push für diese Sitzung gesperrt).
+
 ## 04.12.2026 — SEO/GEO-Lauf: Gartenpflege-Artikel (Durchschnitt pro m², BGH zur Baumfällung), interne Verlinkung
 
 ### Anlass (Daten vom 04.12.2026)
