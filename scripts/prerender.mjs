@@ -296,6 +296,7 @@ function buildArticleHtml(template, artikel, artikelById) {
   // "aktualisiert" (18.10.2026): Monat der letzten inhaltlichen Überarbeitung.
   // Nur setzen, wenn der Artikel tatsächlich überarbeitet wurde.
   const geaendertIso = lastmodAus(artikel.aktualisiert) || datumIso;
+  const quellenListe = Array.isArray(artikel.quellen) ? artikel.quellen : [];
   const artikelJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -308,6 +309,8 @@ function buildArticleHtml(template, artikel, artikelById) {
     author: { "@id": BASE + "/#organisation" },
     publisher: { "@id": BASE + "/#organisation" },
     ...(datumIso ? { datePublished: datumIso, dateModified: geaendertIso } : {}),
+    // Quellen (11.12.2026): verlinkte Primärquellen als "citation".
+    ...(quellenListe.some(q => q.url) ? { citation: quellenListe.filter(q => q.url).map(q => q.url) } : {}),
   };
 
   const inhaltHtml = (artikel.inhalt || []).map(b => renderBlock(b, artikelById)).join("\n");
@@ -325,6 +328,7 @@ function buildArticleHtml(template, artikel, artikelById) {
       <p>Mit Unterstützung künstlicher Intelligenz erstellt. Kein Ersatz für eine Rechtsberatung.</p>
       ${inhaltHtml}
       ${faqListe.length ? `<h2>Häufige Fragen</h2>${faqListe.map(f => `<h3>${escapeHtml(f.frage)}</h3><p>${escapeHtml(f.antwort)}</p>`).join("")}` : ""}
+      ${quellenListe.length ? `<h2>Quellen</h2><ul>${quellenListe.map(q => `<li>${q.url ? `<a href="${escapeHtml(q.url)}" rel="noopener noreferrer">${escapeHtml(q.titel)}</a>` : escapeHtml(q.titel)}</li>`).join("")}</ul>` : ""}
       <p>Kostenlose Werkzeuge: ${WERKZEUGE.map(w => `<a href="${w.pfad}">${escapeHtml(w.menue)}</a>`).join(" · ")}</p>
     </article>
   `;
