@@ -100,6 +100,16 @@ const ARTIKEL_ROH = [
     // ─────────────────────────────────────────────────────────────────────
     {
       id: "nebenkostenabrechnung-pruefen-lassen",
+      quellen: [
+        { titel: "§ 273 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__273.html" },
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 1 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__1.html" },
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+        { titel: "§ 7 HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__7.html" },
+        { titel: "§ 34 RVG, Rechtsanwaltsvergütungsgesetz (RVG) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/rvg/__34.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 78/05" },
+      ],
       // SEO-LAUF 20.11.2026: 177 Impressionen in 28 Tagen, Ø Position 20,1,
       // 0 Klicks; der Hauptbegriff "nebenkostenabrechnung prüfen lassen
       // online" steht auf 54,5. Bisher ohne eigenen Suchtitel (titelKurz +
@@ -205,6 +215,14 @@ const ARTIKEL_ROH = [
     },
     {
       id: "grundsteuerreform-2026-auswirkungen-auf-die-nebenkostenabrechnung",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 556a BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556a.html" },
+        { titel: "§ 560 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__560.html" },
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 167/03" },
+      ],
       titelKurz: "Grundsteuerreform 2026 in der Abrechnung",
       titel: "Grundsteuerreform 2026: Auswirkungen auf die Nebenkostenabrechnung für Mieter",
       teaser: "Die neuen Grundsteuerwerte tauchen 2026 erstmals in vielen Nebenkostenabrechnungen auf, mit teils erheblichen Nachzahlungen. Dieser Ratgeber erklärt, welche Rechtsgrundlage gilt, was Sie prüfen sollten und wann Sie sich gegen eine überhöhte Umlage wehren können.",
@@ -374,6 +392,11 @@ const ARTIKEL_ROH = [
     },
     {
       id: "hausmeisterkosten-in-der-nebenkostenabrechnung-was-ist-umlagefaehig",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+      ],
       seoTitel: "Hausmeisterkosten: Diese Anteile müssen Sie nicht zahlen",
       metaBeschreibung: "Reparaturen und Verwaltung erledigt der Hausmeister oft nebenbei, umlegen darf der Vermieter aber nur die Betriebskosten-Anteile. So trennen Sie richtig.",
       titelKurz: "Hausmeisterkosten: was ist umlagefähig?",
@@ -529,6 +552,13 @@ const ARTIKEL_ROH = [
     },
     {
       id: "muellgebuehren-und-abfallentsorgung-als-betriebskosten-2026",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 556a BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556a.html" },
+        { titel: "§ 1 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__1.html" },
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+      ],
       // SEO-LAUF 18.10.2026 (zweiter Lauf): 3 Monate 246 Impressionen bei
       // Ø Position 8,0, bisher ohne eigenen Suchtitel und Beschreibung.
       // 0,16 € = DMB-Richtwert Müllbeseitigung (business.js, RICHTWERTE.muell);
@@ -715,6 +745,13 @@ const ARTIKEL_ROH = [
     },
     {
       id: "wasserkosten-und-kaltwasserzaehler-in-der-nebenkostenabrechnung",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 556a BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556a.html" },
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 112/10" },
+      ],
       // SEO-LAUF 18.10.2026: 249 Impressionen, Ø Position 7,4, 0 Klicks. Bisher
       // ohne eigenen Suchtitel ("Wasserkosten und Zähler prüfen | …") und
       // ohne Beschreibung. 0,29 € = DMB-Richtwert Wasser/Abwasser
@@ -875,6 +912,14 @@ const ARTIKEL_ROH = [
     },
     {
       id: "betriebskostenabrechnung-fristen-und-verjaehrung-2026",
+      quellen: [
+        { titel: "§ 195 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__195.html" },
+        { titel: "§ 199 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__199.html" },
+        { titel: "§ 286 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__286.html" },
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 107/08" },
+      ],
       // SEO-LAUF 18.10.2026: 491 Impressionen in 28 Tagen bei Ø Position 8,0,
       // aber 0 Klicks. Der Titel nennt jetzt den konkreten Stichtag, nach
       // dem Mieter mit der Abrechnung in der Hand suchen.
@@ -1079,6 +1124,13 @@ const ARTIKEL_ROH = [
     },
     {
       id: "heizkostenabrechnung-vermieterfehler-2026-leitfaden",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 12 HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__12.html" },
+        { titel: "§ 5 CO2KostAufG, Kohlendioxidkostenaufteilungsgesetz (CO2KostAufG) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/co2kostaufg/__5.html" },
+        { titel: "§ 8 CO2KostAufG, Kohlendioxidkostenaufteilungsgesetz (CO2KostAufG) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/co2kostaufg/__8.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+      ],
       seoTitel: "Heizkostenabrechnung: 6 Fehler, die Mieter Geld kosten",
       metaBeschreibung: "Verpasste Frist, falscher Verteilerschlüssel, CO₂-Kosten voll umgelegt: 6 typische Fehler in der Heizkostenabrechnung und wie Sie darauf reagieren.",
       titelKurz: "Heizkostenabrechnung: typische Fehler",
@@ -1235,6 +1287,11 @@ const ARTIKEL_ROH = [
     },
     {
       id: "bgh-urteile-mietrecht-nebenkosten-2026",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 556c BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556c.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+      ],
       metaBeschreibung: "Von der Wirtschaftlichkeit der Kosten bis zur Grundsteuer: Was der Bundesgerichtshof 2026 zur Betriebskostenabrechnung entschieden hat.",
       titelKurz: "BGH-Urteile zu Nebenkosten 2026",
       titel: "Aktuelle BGH-Urteile Mietrecht Nebenkosten 2026: Das müssen Mieter wissen",
@@ -1375,6 +1432,15 @@ const ARTIKEL_ROH = [
     },
     {
       id: "widerspruch-nebenkostenabrechnung",
+      quellen: [
+        { titel: "§ 273 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__273.html" },
+        { titel: "§ 286 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__286.html" },
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 1 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__1.html" },
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 78/05" },
+      ],
       // SEO-LAUF 18.10.2026 (siehe CHANGELOG): Search Console 28 Tage
       // 992 Impressionen, Ø Position 10,2, CTR 0,8 %; zweitstärkste Seite
       // in den KI-Übersichten (260 Impressionen). Titel bisher ohne Zahl,
@@ -1485,6 +1551,10 @@ const ARTIKEL_ROH = [
     },
     {
       id: "kabelanschluss-nicht-umlagefaehig",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+      ],
       titelKurz: "Kabelanschluss nicht mehr umlagefähig",
       titel: "Kabelanschluss in Nebenkosten: Seit Juli 2024 nicht mehr umlagefähig",
       teaser: "Vermieter dürfen Kabelgebühren seit dem 01.07.2024 nicht mehr auf Mieter umlegen. Was das bedeutet und wie Sie zu viel gezahltes Geld zurückbekommen.",
@@ -1511,6 +1581,11 @@ const ARTIKEL_ROH = [
     },
     {
       id: "betriebskostenspiegel-2024",
+      quellen: [
+        { titel: "§ 273 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__273.html" },
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+      ],
       // SEO-LAUF 18.10.2026: 1.086 Impressionen, Ø Position 14,5, CTR 0,7 %;
       // stärkste Seite in den KI-Übersichten (322) und bei "betriebskostenspiegel
       // {JAHR}" als Quelle zitiert. Titel nennt jetzt die gesuchte Kernzahl.
@@ -1675,6 +1750,11 @@ const ARTIKEL_ROH = [
     // ─────────────────────────────────────────────────────────────────────
     {
       id: "umlageschluessel-nebenkostenabrechnung-pruefen",
+      quellen: [
+        { titel: "§ 556a BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556a.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 159/05" },
+      ],
       seoTitel: "Umlageschlüssel prüfen: Fläche, Personen oder Verbrauch?",
       metaBeschreibung: "Der Umlageschlüssel entscheidet mit, wie viel Sie zahlen. Was im Mietvertrag stehen muss, was ohne Vereinbarung gilt und wann er geändert werden darf.",
       titelKurz: "Umlageschlüssel prüfen",
@@ -1715,6 +1795,12 @@ const ARTIKEL_ROH = [
     },
     {
       id: "belegeinsicht-nebenkostenabrechnung-verlangen",
+      quellen: [
+        { titel: "§ 259 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__259.html" },
+        { titel: "§ 273 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__273.html" },
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 78/05" },
+      ],
       // SEO-LAUF 29.10.2026: Rechtsgrundlage aktualisiert. Seit 01.01.2025
       // steht das Einsichtsrecht ausdrücklich in § 556 Abs. 4 BGB (eingefügt
       // durch Art. 14 Nr. 5 Viertes Bürokratieentlastungsgesetz, BGBl. 2024 I
@@ -1776,6 +1862,14 @@ const ARTIKEL_ROH = [
     },
     {
       id: "nebenkosten-nachzahlung-nicht-zahlen",
+      quellen: [
+        { titel: "§ 273 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__273.html" },
+        { titel: "§ 286 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__286.html" },
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 560 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__560.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 78/05" },
+      ],
       seoTitel: "Nebenkosten-Nachzahlung nicht zahlen? Was Sie dürfen",
       metaBeschreibung: "Wann Sie eine Nachzahlung zurückhalten dürfen, warum Zahlung unter Vorbehalt meist der bessere Weg ist und ab wann eine Kündigung droht.",
       titelKurz: "Nachzahlung nicht zahlen?",
@@ -1816,6 +1910,9 @@ const ARTIKEL_ROH = [
     },
     {
       id: "keine-nebenkostenabrechnung-erhalten",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+      ],
       titelKurz: "Keine Nebenkostenabrechnung erhalten",
       titel: "Keine Nebenkostenabrechnung erhalten: Was Mieter jetzt tun können",
       teaser: "Bleibt die Abrechnung aus, verliert der Vermieter nach Ablauf der Frist in der Regel seinen Anspruch auf eine Nachzahlung. Ihr Anspruch auf ein Guthaben bleibt dagegen bestehen. Was das genau bedeutet und wie Sie vorgehen.",
@@ -1847,6 +1944,12 @@ const ARTIKEL_ROH = [
     },
     {
       id: "nicht-umlagefaehige-nebenkosten",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 1 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__1.html" },
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 159/05" },
+      ],
       metaBeschreibung: "Verwaltung, Reparaturen, Rücklagen: Diese Posten haben in keiner Nebenkostenabrechnung etwas zu suchen, egal was im Mietvertrag steht.",
       titelKurz: "Nicht umlagefähige Nebenkosten",
       titel: "Nicht umlagefähige Nebenkosten: Was Ihr Vermieter nicht abrechnen darf",
@@ -1883,6 +1986,12 @@ const ARTIKEL_ROH = [
     },
     {
       id: "sonstige-betriebskosten-nr-17-betrkv",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 1 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__1.html" },
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 167/03" },
+      ],
       metaBeschreibung: "Der Auffangposten für alles, was sonst nirgends passt. Umlagefähig ist er nur unter einer klaren Bedingung, und die erfüllen viele Mietverträge nicht.",
       titelKurz: "Sonstige Betriebskosten (§ 2 Nr. 17)",
       titel: "„Sonstige Betriebskosten“ (§ 2 Nr. 17 BetrKV): Wann sie zulässig sind",
@@ -1921,6 +2030,12 @@ const ARTIKEL_ROH = [
     },
     {
       id: "aufzugskosten-nebenkostenabrechnung",
+      quellen: [
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 103/06" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 128/08" },
+      ],
       metaBeschreibung: "Ja, sagt der BGH. Es gibt aber eine Ausnahme, die viele nicht kennen, und eine klare Grenze zwischen umlagefähigem Betrieb und Reparatur.",
       titelKurz: "Aufzugskosten: zahlt das Erdgeschoss?",
       titel: "Aufzugskosten in der Nebenkostenabrechnung: Muss auch das Erdgeschoss zahlen?",
@@ -1951,6 +2066,16 @@ const ARTIKEL_ROH = [
     },
     {
       id: "gartenpflege-nebenkostenabrechnung",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 1 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__1.html" },
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+        { titel: "§ 35a EStG, Einkommensteuergesetz (EStG) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/estg/__35a.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 107/20" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 33/15" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 6/24" },
+      ],
       // SEO-LAUF 04.12.2026: 487 Impressionen in 28 Tagen bei Ø Position 59
       // (7 Tage: 241, Position 74), verteilt auf viele Varianten wie
       // "nebenkosten gartenpflege", "kosten gartenpflege pro qm nebenkosten",
@@ -2032,6 +2157,10 @@ const ARTIKEL_ROH = [
     },
     {
       id: "versicherungen-nebenkostenabrechnung",
+      quellen: [
+        { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+      ],
       titelKurz: "Versicherungen in der Abrechnung",
       titel: "Versicherungen in der Nebenkostenabrechnung: Welche der Vermieter umlegen darf",
       teaser: "Gebäude- und Haftpflichtversicherung ja, Rechtsschutz und Mietausfall nein. Die Unterscheidung ist einfach, sie wird in Abrechnungen aber regelmäßig übergangen.",
@@ -2062,6 +2191,11 @@ const ARTIKEL_ROH = [
     },
     {
       id: "leerstand-nebenkosten-wer-zahlt",
+      quellen: [
+        { titel: "§ 7 HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__7.html" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 159/05" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 9/14" },
+      ],
       metaBeschreibung: "Nicht die verbliebenen Mieter: Laut BGH trägt der Vermieter die Betriebskosten leerstehender Wohnungen selbst und darf den Schlüssel dafür nicht ändern.",
       titelKurz: "Leerstand: wer zahlt die Nebenkosten?",
       titel: "Leerstand und Nebenkosten: Wer zahlt für leerstehende Wohnungen?",
@@ -2093,6 +2227,9 @@ const ARTIKEL_ROH = [
     },
     {
       id: "nebenkostenabrechnung-bei-auszug",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+      ],
       metaBeschreibung: "Auch nach dem Auszug kommt noch eine Abrechnung, und der Vermieter hat länger Zeit, als viele denken. Was gilt, wenn er deshalb die Kaution einbehält.",
       titelKurz: "Nebenkostenabrechnung nach Auszug",
       titel: "Nebenkostenabrechnung nach dem Auszug: Fristen, Kaution und Rückforderung",
@@ -2126,6 +2263,9 @@ const ARTIKEL_ROH = [
     },
     {
       id: "nebenkostenabrechnung-formell-unwirksam",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+      ],
       metaBeschreibung: "Fehlt eine der vier Mindestangaben, ist die ganze Abrechnung angreifbar, egal ob die Zahlen stimmen. So prüfen Sie die Form in fünf Minuten.",
       titelKurz: "Abrechnung formell unwirksam?",
       titel: "Nebenkostenabrechnung formell unwirksam: Diese vier Angaben müssen drinstehen",
