@@ -267,6 +267,24 @@ export default function Artikel({ navigateTo, navigateToArtikel, ratgeberArtikel
           </section>
         )}
 
+        {/* Quellen (11.12.2026): Primärquellen je Artikel (Feld "quellen" in
+            artikel.js), Gesetze verlinkt auf gesetze-im-internet.de. Dient
+            der Nachprüfbarkeit und der Zitierfähigkeit in KI-Antworten. */}
+        {Array.isArray(artikel.quellen) && artikel.quellen.length > 0 && (
+          <section style={{ marginTop: 32 }}>
+            <h2 style={{ fontFamily: THEME.font.heading, fontSize: 21, fontWeight: 600, color: C.text, margin: "0 0 12px" }}>Quellen</h2>
+            <ul style={{ margin: 0, paddingLeft: 20, fontSize: 15, color: C.textMuted, lineHeight: 1.75 }}>
+              {artikel.quellen.map((q, j) => (
+                <li key={j}>
+                  {q.url
+                    ? <a href={q.url} target="_blank" rel="noopener noreferrer" style={{ color: C.brand, textDecoration: "underline" }}>{q.titel}</a>
+                    : q.titel}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {/* Kostenlose Werkzeuge (17.10.2026): interne Verlinkung von jedem
             Artikel auf die drei Werkzeug-Seiten, siehe werkzeuge.js. */}
         <div style={{ borderTop: "1px solid " + C.border, paddingTop: 24, marginTop: 32 }}>
