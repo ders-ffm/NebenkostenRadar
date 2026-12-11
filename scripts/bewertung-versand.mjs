@@ -28,6 +28,7 @@
 // Benötigte Secrets: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY.
 // ─────────────────────────────────────────────────────────────────────────
 import { BUSINESS } from "../src/config/business.js";
+import { TEST_FILTER, testSpalteFehlt } from "../src/lib/testkauf.js";
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -88,12 +89,19 @@ export async function main() {
   const von = new Date(Date.now() - BUSINESS.BEWERTUNG_BIS_TAGE * tag).toISOString();
   const bis = new Date(Date.now() - BUSINESS.BEWERTUNG_NACH_TAGEN * tag).toISOString();
 
-  const kaufRes = await fetch(
+  const kaufAbfrage =
     SUPABASE_URL + "/rest/v1/nkr_purchases?abgemeldet=eq.false&purchased_at=gte." + encodeURIComponent(von) +
-      "&purchased_at=lte." + encodeURIComponent(bis) + "&select=session_id,email,vorname",
-    { headers: H }
-  );
-  if (!kaufRes.ok) { console.error("Supabase-Abfrage (Käufe) fehlgeschlagen:", await kaufRes.text()); process.exit(1); }
+    "&purchased_at=lte." + encodeURIComponent(bis) + "&select=session_id,email,vorname";
+  // NEU 20.11.2026: keine Bewertungsbitten an Testkäufe (src/lib/testkauf.js).
+  // Fehlt die Spalte "test" noch, wie bisher ohne Filter.
+  let kaufRes = await fetch(kaufAbfrage + TEST_FILTER, { headers: H });
+  let kaufFehler = kaufRes.ok ? "" : await kaufRes.text();
+  if (!kaufRes.ok && testSpalteFehlt(kaufFehler)) {
+    console.warn("Spalte nkr_purchases.test fehlt (supabase/2026-11-20-testkaeufe.sql) — ohne Testfilter.");
+    kaufRes = await fetch(kaufAbfrage, { headers: H });
+    kaufFehler = kaufRes.ok ? "" : await kaufRes.text();
+  }
+  if (!kaufRes.ok) { console.error("Supabase-Abfrage (Käufe) fehlgeschlagen:", kaufFehler); process.exit(1); }
   const kaeufe = await kaufRes.json();
   if (!kaeufe.length) { console.log("Keine Käufe im Zeitfenster."); return; }
 
