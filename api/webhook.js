@@ -33,6 +33,7 @@
 // nkr_purchases NEU angelegt wurde (siehe "ignore-duplicates" unten).
 // ─────────────────────────────────────────────────────────────────────────
 import { vertragsbestaetigungHtml, vertragsbestaetigungBetreff } from '../src/lib/vertragsmail.js';
+import { istTestkauf, testSpalteFehlt } from '../src/lib/testkauf.js';
 // Siehe gleichnamige Funktion in send-email.js (dort ausführlich erklärt).
 // ÄNDERN SICH DIE PREISE, MUSS DIESE GRENZE MIT.
 const STUFE_VOLL_AB_CENT = 1149;
@@ -163,7 +164,17 @@ export default async function handler(req, res) {
       versandFaelligAm = basis.toISOString();
     }
 
-    const purchaseRes = await fetch(supabaseUrl + '/rest/v1/nkr_purchases', {
+    const kaufZeile = {
+      session_id: ourSessionId,
+      email,
+      vorname,
+      purchased_at: new Date().toISOString(),
+      marketing_opt_in: marketingOptIn,
+      versand_faellig_am: versandFaelligAm,
+      followup_sent: false,
+      abgemeldet: false,
+    };
+    const kaufSpeichern = zeile => fetch(supabaseUrl + '/rest/v1/nkr_purchases', {
       method: 'POST',
       headers: {
         apikey: supabaseKey,
@@ -176,20 +187,24 @@ export default async function handler(req, res) {
         // Vertragsbestätigung schon verschickt wurde.
         Prefer: 'resolution=ignore-duplicates,return=representation',
       },
-      body: JSON.stringify({
-        session_id: ourSessionId,
-        email,
-        vorname,
-        purchased_at: new Date().toISOString(),
-        marketing_opt_in: marketingOptIn,
-        versand_faellig_am: versandFaelligAm,
-        followup_sent: false,
-        abgemeldet: false,
-      }),
+      body: JSON.stringify(zeile),
     });
+    // NEU 20.11.2026: Testkäufe (Stripe-Testmodus oder 0 € per Gutschein)
+    // markieren, damit Auswertung und Mails sie auslassen (src/lib/testkauf.js).
+    // Fehlt die Spalte "test" noch, wird ohne sie gespeichert: Protokoll und
+    // Vertragsbestätigung dürfen daran nie scheitern.
+    const test = istTestkauf(obj);
+    let purchaseRes = await kaufSpeichern({ ...kaufZeile, test });
+    let purchaseFehler = purchaseRes.ok ? '' : await purchaseRes.text();
+    if (!purchaseRes.ok && testSpalteFehlt(purchaseFehler)) {
+      console.warn('Spalte nkr_purchases.test fehlt (supabase/2026-11-20-testkaeufe.sql) — speichere ohne Testkennzeichen');
+      purchaseRes = await kaufSpeichern(kaufZeile);
+      purchaseFehler = purchaseRes.ok ? '' : await purchaseRes.text();
+    }
+    if (test) console.log('Testkauf erkannt (Testmodus oder 0 €):', ourSessionId);
     let neuAngelegt = false;
     if (!purchaseRes.ok) {
-      console.error('nkr_purchases Fehler:', await purchaseRes.text());
+      console.error('nkr_purchases Fehler:', purchaseFehler);
     } else {
       const zeilen = await purchaseRes.json().catch(() => []);
       neuAngelegt = Array.isArray(zeilen) && zeilen.length > 0;
