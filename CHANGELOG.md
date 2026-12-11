@@ -2,20 +2,24 @@
 
 Alle wesentlichen Änderungen an diesem Projekt, mit Datum und Begründung. Dient der Nachvollziehbarkeit, damit auch ohne KI-Unterstützung verstanden werden kann, warum etwas so ist, wie es ist.
 
-## 07.12.2026 — Richtwerte-Monitor im Dezember und Januar zweimal täglich
+## 20.11.2026 — Testkäufe aus Auswertung und Mails herausfiltern; Wartungsmodus
 
 ### Anlass
 
-Stefan: „Wann kommt der Betriebskostenspiegel, damit wir hier schnell sind?“ Der DMB nennt keinen Termin. Die letzten Ausgaben erschienen am 18.01.2024 (Abrechnungsjahr 2022), 20.12.2024 (2023) und 18.12.2025 (2024), jeweils laut Meldung auf mieterbund.de. Der Richtwerte-Monitor lief nur am 1. jedes Monats; eine Ausgabe um den 18.12. wäre erst am 1. Januar aufgefallen.
+Stefan (20.11.2026): Alle bis dahin in `nkr_purchases` erfassten Käufe waren Testkäufe, zuletzt über einen 100-%-Gutschein im Live-Modus. Erster echter Kauf laut Stefan: 30.11.2026. Die Monatsauswertung November (Issue #16) zählte 2 Käufe und „27 von 30“ bezahlte Prüfungen, davon nach Stefans Angabe höchstens einer echt. Die Monatsauswertung Oktober (Issue #14) zählte trotzdem 1 Kauf und 25 „bezahlte Prüfungen“; die Mindestfallzahl für Pressetext-Kennzahlen (30) wäre mit Testdaten erreichbar gewesen. Eine Veröffentlichung solcher Zahlen wäre irreführend (§ 5 UWG). Rabatt-Mails und Bewertungsbitten konnten ebenfalls an Testkäufe gehen.
 
 ### Änderungen
 
-1. **`.github/workflows/richtwerte-monitor.yml`:** zusätzlicher Zeitplan `0 6,14 * 12,1 *` (Dezember und Januar täglich 06:00 und 14:00 UTC). Der monatliche Lauf bleibt.
-2. **`scripts/richtwerte-monitor.mjs`:** Vor dem Anlegen eines Issues wird geprüft, ob bereits ein offenes Issue mit dem Label `richtwerte` existiert; dann kein neues. Ohne diese Sperre hätte jeder Lauf bis zur Übernahme ein weiteres Issue erzeugt. Schlägt die Abfrage fehl, wird das Issue trotzdem angelegt.
+- `src/lib/testkauf.js` (neu): Testkauf = Stripe-Testmodus (`livemode === false`) oder 0 € bezahlt (`amount_total === 0`).
+- `api/webhook.js`: speichert `test` in `nkr_purchases`. Fehlt die Spalte noch, wird wie bisher ohne sie gespeichert; Protokoll und Vertragsbestätigung (§ 312f BGB) bleiben unverändert.
+- `scripts/monatsauswertung.mjs`, `scripts/marketing-rabatt-versand.mjs`, `scripts/bewertung-versand.mjs`: lesen nur Käufe mit `test = false`. Ohne Spalte laufen sie wie bisher; die Monatsauswertung weist dann ausdrücklich darauf hin.
+- `supabase/2026-11-20-testkaeufe.sql` (neu): Spalte anlegen, alle Käufe vor dem 30.11.2026 als Test markieren, Käufe ab 30.11. zur Kontrolle auflisten. **Vor dem Merge ausführen.**
 
-Unverändert: Der Monitor überschreibt keine Werte. Die Einzelwerte stehen beim DMB nur in der Jahresgrafik und werden von Hand übertragen (Freigabe Stefan).
+Nicht geändert: Kaufablauf, Preise, Rechtstexte, Startseite.
 
-Ausgerollt am 11.12.2026 über den GitHub-Webeditor (am 07.12. war kein Browser verbunden, Git-Push für diese Sitzung gesperrt).
+### Wartungsmodus (Entscheidung Stefan, 20.11.2026)
+
+Bewertung vom 20.11.2026: Bis dahin seit Live-Gang (28.06.2026) kein echter Kauf; Trichter 18.–31.10.: 25 gestartete Prüfungen → 6 Ergebnisse → 0 Kaufklicks. Mehrere Anbieter bieten KI-Prüfungen kostenlos oder unter 8 € an (u. a. mister-check.com, nebenkostencheck24.de, nebenkostencheck.app 4,99 €, Mietchecker.app 7,99 €; Quellen: Anbieterseiten, ki-syndikat.de Stand 06.11.2026, finanztip.de 29.10.2026). Folge: SEO/GEO-Aufgabe nur noch monatlich (1.), Search-Console-Check monatlich (2.). Entscheidungstermin über Fortführung: 31.03.2027.
 
 ## 04.12.2026 — SEO/GEO-Lauf: Gartenpflege-Artikel (Durchschnitt pro m², BGH zur Baumfällung), interne Verlinkung
 
