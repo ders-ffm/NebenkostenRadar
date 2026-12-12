@@ -472,6 +472,11 @@ ${alleUrls.map(u => `  <url>
 }
 // ── Hauptprogramm ─────────────────────────────────────────────────────────────
 async function main() {
+  // STILLGELEGT am 12.12.2026 (Entscheidung Stefan), siehe Kommentar in
+  // .github/workflows/rechtsmonitor.yml und CHANGELOG. Bricht vor jedem
+  // API-Aufruf ab, damit auch ein versehentlicher Start nichts kostet.
+  console.error('Rechtsmonitor ist seit 12.12.2026 stillgelegt. Neue Artikel entstehen im SEO/GEO-Lauf (siehe CHANGELOG).');
+  process.exit(1);
   console.log('NebenkostenRadar Rechtsmonitor\n' + '='.repeat(40));
   if (!ANTHROPIC_KEY) { console.error('ANTHROPIC_API_KEY fehlt'); process.exit(1); }
   const bestehendeArtikel = await ladeBestehendeArtikel();

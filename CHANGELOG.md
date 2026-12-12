@@ -2,6 +2,22 @@
 
 Alle wesentlichen Änderungen an diesem Projekt, mit Datum und Begründung. Dient der Nachvollziehbarkeit, damit auch ohne KI-Unterstützung verstanden werden kann, warum etwas so ist, wie es ist.
 
+## 12.12.2026 (3) — Alter Artikel-Generator stillgelegt; neue Artikel ab jetzt im SEO/GEO-Lauf
+
+### Anlass
+
+Stefan (12.12.2026): „Warum werden keine regelmäßigen Artikel generiert? Die letzten sind aus September.“ Befund im Code und in den Actions-Logs:
+
+- `scripts/rechtsmonitor.mjs` (Workflow `rechtsmonitor.yml`, am 1. des Monats) fügt neue Artikel bei der Zeile `const ARTIKEL = [` in `src/artikel.js` ein. Seit der Umstellung auf mitwandernde Jahreszahlen (Commit f927461, 19.09.2026) heißt die Zeile `const ARTIKEL_ROH = [`. Die Ersetzung findet nichts, die Datei bleibt unverändert, das Skript meldet trotzdem Erfolg, der Commit-Schritt hat nichts zu committen, der Workflow endet grün.
+- Actions-Logs: Lauf vom 02.12.2026 „2 neue Artikel erstellt“ (Versicherungskosten, Modernisierungsumlage), gespeichert wurde nichts. Lauf vom 01.10.2026: ein Artikel erzeugt (Versicherungskosten), einer mit JSON-Fehler abgebrochen (stop_reason max_tokens); gespeichert wurde nichts. Lauf vom 01.11.2026 ebenfalls grün ohne Commit (Log nicht einzeln geöffnet). Bei diesen Läufen wurde die Claude-API aufgerufen, ohne dass ein Ergebnis veröffentlicht wurde.
+- Die Themenliste prüft per id, ob ein Thema existiert. Nach den Umbenennungen im September hätte sie Dubletten erzeugt (Versicherung, Leerstand, Gartenpflege, Aufzug, Auszug existieren unter anderen ids).
+
+### Änderungen
+
+- `.github/workflows/rechtsmonitor.yml`: Zeitplan entfernt, nur noch manueller Start; Kommentar mit Grund.
+- `scripts/rechtsmonitor.mjs`: bricht am Anfang von `main()` mit Exit-Code 1 ab, vor jedem API-Aufruf.
+- Neue Artikel entstehen seit 12.12.2026 in den geplanten SEO/GEO-Läufen (Entscheidung Stefan): bis Ende Februar 2027 wöchentlich (mittwochs) und am 1. des Monats je ein Artikel, ab März 2027 monatlich einer. Jeder Artikel schließt eine belegte Lücke (Search Console, google.de), hat Primärquellen, Fragenblock, Platzhalter-Jahreszahlen, ein selbst erzeugtes Titelbild auf dem eigenen Server und läuft über einen Pull Request.
+
 ## 12.12.2026 (2) — Freigaben umgesetzt: Startseiten-Hinweis zur Nachrüstfrist, Musterbriefe, Betriebskostenspiegel vorbereitet
 
 ### Anlass
