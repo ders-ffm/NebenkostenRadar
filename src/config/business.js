@@ -89,6 +89,24 @@ export const BUSINESS = {
     schornstein: 0.04,
     sonstiges: 0.07,
   },
+  // Kenndaten der DMB-Ausgabe (Vorbereitung 12.12.2026, Freigabe Stefan).
+  // Die Ratgeber-Texte (src/artikel.js) ziehen Abrechnungsjahr, Datum und
+  // Kennzahlen von hier und aus RICHTWERTE. Bei einer neuen Ausgabe
+  // zusammen mit RICHTWERTE und RICHTWERTE_JAHR ändern, Ablauf siehe
+  // docs/betriebskostenspiegel-update.md. Werte der Ausgabe vom 18.12.2025
+  // (mieterbund.de, abgerufen 12.12.2026).
+  RICHTWERTE_AUSGABE: {
+    abrechnungsjahr: 2024,
+    veroeffentlicht: "18.12.2025",
+    // "kann die zweite Miete bis zu … €/qm/Monat betragen" (alle Kostenarten)
+    gesamtMax: 3.68,
+    // "Für eine 80 Quadratmeter große Wohnung … durchschnittlich … Euro" (alle Kostenarten, Jahr)
+    beispiel80qmAlle: 3532.80,
+    // "… und damit … Euro mehr als im Vorjahr"
+    beispiel80qmMehrAlsVorjahr: 508.80,
+    // "stiegen … im Vergleich zum Vorjahr um mehr als 6 Prozent" (Wortlaut für den Fließtext)
+    anstiegText: "um mehr als sechs Prozent",
+  },
   // Fester Rabattcode für die automatische Mail 10 Monate nach Kauf (an
   // Kunden mit Opt-in, siehe Adressen.jsx + scripts/marketing-rabatt-versand.mjs).
   // WICHTIG: Dieser Code muss VORHER manuell im Stripe-Dashboard angelegt werden

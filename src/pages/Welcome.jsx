@@ -71,6 +71,10 @@ import LegalFooter from "../components/layout/LegalFooter.jsx";
 import Verweis from "../components/ui/Verweis.jsx";
 import Icon from "../components/ui/Icon.jsx";
 
+// Hinweis auf die Nachrüstfrist der HeizkostenV (unter der Navigation).
+// Erstes Ende: Beginn des 1.1.2027 in deutscher Zeit (MEZ).
+const FRIST_HINWEIS_BIS = new Date("2027-01-01T00:00:00+01:00");
+
 // Darstellung je Status im Beispielergebnis. Bewusst Symbol UND Wort: Die
 // Farbe allein darf die Bedeutung nicht tragen (WCAG 1.4.1).
 function statusStil(C, status) {
@@ -95,6 +99,25 @@ export default function Welcome({ navigateTo, navigateToArtikel, IS_DEMO }) {
   return (
     <div style={{ fontFamily: THEME.font.body, background: C.bg, color: C.text, minHeight: "100vh" }}>
       <Nav activeStep="welcome" navigateTo={navigateTo} />
+
+      {/* HINWEIS NACHRÜSTFRIST (Freigabe Stefan 12.12.2026, "alles
+          umsetzen"): Am 31.12.2026 endet die Frist, alte, nicht fernablesbare
+          Heizkostenverteiler und Zähler auszutauschen (§ 5 Abs. 3
+          HeizkostenV). Verweist auf den kostenlosen Kürzungs-Check. Zeitlich
+          begrenzt: verschwindet ab 1.1.2027 von selbst (FRIST_HINWEIS_BIS).
+          Gegenstück im vorgerenderten Text: scripts/prerender.mjs,
+          startseiteInhalt(). */}
+      {new Date() < FRIST_HINWEIS_BIS && (
+        <div style={{ background: C.brandBg, borderBottom: "1px solid " + C.border }}>
+          <div style={{ ...innen, padding: "10px 24px", fontSize: 15, lineHeight: 1.5, color: C.text, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+            <span style={{ color: C.brandStrong, display: "inline-flex" }}><Icon name="info" size={18} /></span>
+            <span>Frist 31.12.2026: Alte Heizkostenzähler müssen bis Jahresende fernablesbar sein.</span>
+            <Verweis href="/heizkosten-kuerzen-3-prozent" onNavigate={() => navigateTo("werkzeug-heizkosten")} style={{ color: C.brandStrong, fontWeight: 600, textDecoration: "underline" }}>
+              Prüfen, wann du deine Heizkosten um 3 % kürzen darfst
+            </Verweis>
+          </div>
+        </div>
+      )}
 
       {/* ── 1. Hero ─────────────────────────────────────────────────────── */}
       <div style={{ ...innen, padding: "clamp(36px, 6vw, 64px) 24px clamp(44px, 6vw, 72px)", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 440px), 1fr))", gap: "clamp(36px, 5vw, 56px)", alignItems: "center" }}>

@@ -2,6 +2,23 @@
 
 Alle wesentlichen Änderungen an diesem Projekt, mit Datum und Begründung. Dient der Nachvollziehbarkeit, damit auch ohne KI-Unterstützung verstanden werden kann, warum etwas so ist, wie es ist.
 
+## 12.12.2026 (2) — Freigaben umgesetzt: Startseiten-Hinweis zur Nachrüstfrist, Musterbriefe, Betriebskostenspiegel vorbereitet
+
+### Anlass
+
+Stefan (12.12.2026) zu den Vorschlägen aus dem SEO/GEO-Lauf desselben Tages: „ok, alles umsetzen“. Rhythmus des SEO/GEO-Laufs bis Ende Februar 2027 wöchentlich (Antwort Stefan, 12.12.2026), danach wieder monatlich.
+
+### Änderungen
+
+1. **Startseite** (`src/pages/Welcome.jsx`, Freigabe Stefan): schmaler Hinweis unter der Navigation „Frist 31.12.2026: Alte Heizkostenzähler müssen bis Jahresende fernablesbar sein“ mit Link auf den Heizkosten-Kürzungs-Check. Zeitlich begrenzt: wird ab 1.1.2027 (MEZ) nicht mehr angezeigt (`FRIST_HINWEIS_BIS`). Gegenstück im vorgerenderten Text (`scripts/prerender.mjs`, `fristHinweis()`), nur in Builds vor dem 1.1.2027; der Jahreswechsel-Build am 2.1. entfernt ihn. Grund: interne Verlinkung von der stärksten Seite auf den Kürzungs-Check in der Saisonspitze (Medienwelle zur Frist, siehe Eintrag davor). Rechtsgrundlage: § 5 Abs. 3 HeizkostenV.
+2. **Heizkosten-Ratgeber** (`src/artikel.js`): zwei kostenlose Musterbriefe mit Kopierknopf, (a) Anfrage an den Vermieter, ob die Zähler fernablesbar sind oder rechtzeitig umgerüstet werden, mit Anforderung der monatlichen Verbrauchsinformation (§ 5 Abs. 3, § 6a Abs. 1 Nr. 2, § 12 Abs. 1 Satz 2 und 3 HeizkostenV); (b) Widerspruch gegen die Anmietung von Messgeräten (§ 4 Abs. 2 Satz 2 HeizkostenV), mit dem Hinweis, dass er nur wirkt, wenn die Mehrheit der Nutzer innerhalb eines Monats widerspricht. Vorbild: brief-wechsel.de rankt bei „heizkosten 3 prozent kürzen“ mit einer Vorlage (google.de, 12.12.2026). Keine Aussage zur Kumulierung mehrerer 3-%-Kürzungen (nicht abschließend geklärt).
+3. **Betriebskostenspiegel vorbereitet**: Neue Konstante `RICHTWERTE_AUSGABE` in `src/config/business.js` (Abrechnungsjahr, Veröffentlichungsdatum, Höchstwert 3,68 €, 80-m²-Beispiel 3.532,80 €, Mehrbetrag 508,80 €, Anstieg „um mehr als sechs Prozent“; Werte der DMB-Meldung vom 18.12.2025). Alle bisher fest geschriebenen DMB-Zahlen und Jahresangaben in den Artikeln Betriebskostenspiegel, Müll, Wasser, Gartenpflege und Kabelanschluss werden jetzt daraus und aus `RICHTWERTE` berechnet (Suchtitel, Beschreibung, Teaser, Rechenbeispiele, Fragenblock). Vorher/nachher-Vergleich der gebauten Seiten: Texte unverändert bis auf das Prüfdatum der Frage „Gibt es schon einen Betriebskostenspiegel …?“ (04.12. → 12.12.2026) und die Datumsform „18.12.2025“ statt „18. Dezember 2025“. Neue Anleitung `docs/betriebskostenspiegel-update.md`; das Issue des Richtwerte-Monitors verweist darauf. Grund: Die neue DMB-Ausgabe erschien zuletzt am 18.12.; eine Aktualisierung am selben Tag kann früher als aktuelle Quelle erscheinen (Annahme, nicht belegt).
+4. **Kurzvideo** (nicht im Repo): 45 Sekunden, Hochformat 1080 × 1920, ohne Ton, zur Nachrüstfrist und zur 3-%-Kürzung mit Paragrafenangaben und Hinweis „keine Rechtsberatung im Einzelfall“. Veröffentlichung durch Stefan.
+
+### Geprüft
+
+`npm run check` grün (33 Seiten, 0 Verstöße; 72 Konstellationen, 0 Verletzungen; 31 Eingaben).
+
 ## 12.12.2026 — SEO/GEO-Lauf: Heizkosten-Kürzungs-Check und Heizkosten-Ratgeber zur Nachrüstfrist 31.12.2026, Rechtsfehler korrigiert
 
 ### Anlass (Daten vom 12.12.2026)

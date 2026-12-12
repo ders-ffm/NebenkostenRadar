@@ -412,8 +412,17 @@ function startseiteInhalt() {
     <h2>Worauf die Prüfung beruht</h2>
     <p>Grundlage sind der Betriebskostenspiegel des Deutschen Mieterbundes für das Abrechnungsjahr ${escapeHtml(BUSINESS.RICHTWERTE_JAHR)}, § 2 der Betriebskostenverordnung, die Heizkostenverordnung, das CO₂-Kostenaufteilungsgesetz und § 35a EStG. Der Betriebskostenspiegel ist ein bundesweiter Durchschnitt ohne regionale Aufschlüsselung: Eine Abweichung nach oben ist ein Anlass zur Nachfrage, kein Nachweis eines Fehlers.</p>
     <p><a href="/pruefen/wohnung">Kostenlos prüfen</a> · <a href="/ratgeber">Ratgeber</a> · <a href="/faq">Häufige Fragen</a> · <a href="/ueber-uns">Über uns</a></p>
-    <p>Kostenlose Werkzeuge: <a href="/nebenkostenabrechnung-pruefen">Nebenkostenabrechnung online prüfen</a> · <a href="/fristenrechner-nebenkostenabrechnung">Fristenrechner</a> · <a href="/heizkosten-kuerzen-3-prozent">Heizkosten-Kürzungs-Check</a></p>
+    <p>Kostenlose Werkzeuge: <a href="/nebenkostenabrechnung-pruefen">Nebenkostenabrechnung online prüfen</a> · <a href="/fristenrechner-nebenkostenabrechnung">Fristenrechner</a> · <a href="/heizkosten-kuerzen-3-prozent">Heizkosten-Kürzungs-Check</a></p>${fristHinweis()}
   `;
+}
+
+// Hinweis auf die Nachrüstfrist der HeizkostenV (Freigabe Stefan 12.12.2026),
+// Gegenstück zum Hinweis in src/pages/Welcome.jsx. Erscheint nur in Builds vor
+// dem 1.1.2027; der Jahreswechsel-Build am 2.1. entfernt ihn.
+function fristHinweis() {
+  if (new Date() >= new Date("2027-01-01T00:00:00+01:00")) return "";
+  return `
+    <p>Frist 31.12.2026: Alte Heizkostenzähler müssen bis Jahresende fernablesbar sein (§ 5 Abs. 3 HeizkostenV). <a href="/heizkosten-kuerzen-3-prozent">Prüfen, wann du deine Heizkosten um 3 % kürzen darfst</a></p>`;
 }
 
 // ───────────────────────────────────────────────────────────────────────────
