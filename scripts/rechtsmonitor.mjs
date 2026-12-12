@@ -37,6 +37,9 @@
  *   gegenprüfen.
  * - BGH: bundesgerichtshof.de, Pressemitteilungen (fortlaufend nummeriert,
  *   Adresse /SharedDocs/Pressemitteilungen/DE/<Jahr>/<Jahr><Nr>.html).
+ *   Ausweichquelle, falls nicht erreichbar: RSS-Feed der BGH-Entscheidungen
+ *   auf rechtsprechung-im-internet.de (meldet neue Entscheidungen des
+ *   VIII. Zivilsenats, da der Feed kein Thema nennt).
  *
  * AUFRUF:
  *   node scripts/rechtsmonitor.mjs
@@ -109,6 +112,9 @@ function textAusHtml(html) {
     .replace(/\s+/g, " ")
     .trim();
 }
+// Netzwerkfehler mit Ursache (z. B. ECONNRESET, UNABLE_TO_VERIFY_LEAF_SIGNATURE),
+// damit sich ein blockierter Abruf gezielt beheben lässt.
+const fehlertext = e => e.message + (e.cause ? " (" + (e.cause.code || e.cause.message || e.cause) + ")" : "");
 const abdruck = text => createHash("sha256").update(text).digest("hex").slice(0, 16);
 const heute = () => new Date().toISOString().slice(0, 10);
 
@@ -151,7 +157,7 @@ async function pruefeGesetze(stand) {
       stand.normen[n.buzer] = jetzt;
       await new Promise(r => setTimeout(r, 400)); // höflicher Abstand zwischen Abrufen
     } catch (e) {
-      fehler.push(`${n.name}: ${e.message} (${url})`);
+      fehler.push(`${n.name}: ${fehlertext(e)} (${url})`);
     }
   }
   return { aenderungen, fehler, neu };
@@ -174,7 +180,7 @@ async function pruefeBGH(stand) {
     const naechste = nummer + 1;
     let url = bghUrl(jahr, naechste);
     let res;
-    try { res = await holeText(url); } catch (e) { fehler.push(`BGH ${naechste}/${jahr}: ${e.message}`); break; }
+    try { res = await holeText(url); } catch (e) { fehler.push(`BGH-Pressemitteilung ${naechste}/${jahr}: ${fehlertext(e)}`); break; }
     abrufe++;
     if (res.status === 404) {
       // Jahreswechsel: Gibt es im neuen Jahr schon Nr. 001, dort weitermachen.
@@ -198,6 +204,38 @@ async function pruefeBGH(stand) {
     await new Promise(r => setTimeout(r, 400));
   }
   stand.bgh = { jahr, nummer, geprueft: heute() };
+  return { treffer, fehler };
+}
+
+// ── BGH, Ausweichquelle ────────────────────────────────────────────────────
+// RSS-Feed der BGH-Entscheidungen auf rechtsprechung-im-internet.de (amtliches
+// Portal des Bundes, betrieben von juris). Der Titel nennt nur Senat, Datum
+// und Aktenzeichen, kein Thema. Gemeldet werden deshalb neue Entscheidungen
+// des VIII. Zivilsenats (Wohnraummiete, aber auch Kaufrecht), zur Einordnung.
+// Wird genutzt, wenn bundesgerichtshof.de nicht erreichbar ist (Erfahrung
+// erster Lauf 12.12.2026: "fetch failed" aus GitHub Actions).
+const BGH_FEED = "https://www.rechtsprechung-im-internet.de/jportal/docs/feed/bsjrs-bgh.xml";
+async function pruefeBGHFeed(stand) {
+  const treffer = [], fehler = [];
+  try {
+    const { status, html } = await holeText(BGH_FEED);
+    if (status !== 200) return { treffer, fehler: [`BGH-Feed: HTTP ${status}`] };
+    const items = [...html.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => ({
+      titel: textAusHtml(m[1].match(/<title>([\s\S]*?)<\/title>/)?.[1] || ""),
+      link: (m[1].match(/<link>([\s\S]*?)<\/link>/)?.[1] || "").replace(/&amp;/g, "&").replace(/&amp;/g, "&").trim(), // im Feed doppelt maskiert
+      guid: textAusHtml(m[1].match(/<guid[^>]*>([\s\S]*?)<\/guid>/)?.[1] || ""),
+    })).filter(i => i.guid);
+    if (!items.length) return { treffer, fehler: ["BGH-Feed: abrufbar, aber keine Einträge lesbar"] };
+    const bekannt = new Set(stand.bghFeed?.gesehen || []);
+    const ersterAbruf = !stand.bghFeed;
+    for (const i of items) {
+      if (bekannt.has(i.guid) || ersterAbruf) continue;
+      if (/VIII ZR|8\. Zivilsenat/.test(i.titel)) treffer.push({ nr: "Entscheidung", titel: i.titel, az: i.titel.match(/VIII ZR \d+\/\d{2}/)?.[0] || "", url: i.link, stark: false });
+    }
+    stand.bghFeed = { gesehen: [...new Set([...items.map(i => i.guid), ...bekannt])].slice(0, 400), geprueft: heute() };
+  } catch (e) {
+    fehler.push(`BGH-Feed: ${fehlertext(e)}`);
+  }
   return { treffer, fehler };
 }
 
@@ -236,7 +274,19 @@ async function main() {
   const ersterLauf = Object.keys(stand.normen).length === 0;
 
   const g = await pruefeGesetze(stand);
-  const b = await pruefeBGH(stand);
+  let b = await pruefeBGH(stand);
+  if (b.fehler.length) {
+    // Pressemitteilungen nicht erreichbar: Ausweichquelle versuchen. Ist sie
+    // erreichbar, ist die BGH-Prüfung erfolgt (über den Feed); der Fehler der
+    // Hauptquelle wird dann nur im Protokoll vermerkt.
+    const f = await pruefeBGHFeed(stand);
+    if (!f.fehler.length) {
+      b.fehler.forEach(x => console.error("  Hauptquelle BGH nicht erreichbar, Ausweichquelle genutzt: " + x));
+      b = { treffer: b.treffer.concat(f.treffer), fehler: [] };
+    } else {
+      b = { treffer: b.treffer.concat(f.treffer), fehler: b.fehler.concat(f.fehler) };
+    }
+  }
 
   writeFileSync(STAND_DATEI, JSON.stringify(stand, null, 2) + "\n");
 
@@ -264,14 +314,14 @@ async function main() {
   // 2) BGH-Treffer
   if (b.treffer.length) {
     const stark = b.treffer.filter(t => t.stark), miete = b.treffer.filter(t => !t.stark);
-    const z = ["Neue Pressemitteilungen des Bundesgerichtshofs mit Bezug zu Betriebskosten oder Wohnraummiete.", ""];
-    if (stark.length) { z.push("## Betriebskosten, Heizkosten, CO₂-Kosten", ""); stark.forEach(t => z.push(`- Nr. ${t.nr}${t.az ? " (" + t.az + ")" : ""}: [${t.titel}](${t.url})`)); z.push(""); }
-    if (miete.length) { z.push("## Wohnraummiete allgemein (zur Einordnung)", ""); miete.forEach(t => z.push(`- Nr. ${t.nr}${t.az ? " (" + t.az + ")" : ""}: [${t.titel}](${t.url})`)); z.push(""); }
+    const z = ["Neue Pressemitteilungen bzw. Entscheidungen des Bundesgerichtshofs mit Bezug zu Betriebskosten oder Wohnraummiete.", ""];
+    if (stark.length) { z.push("## Betriebskosten, Heizkosten, CO₂-Kosten", ""); stark.forEach(t => z.push(`- ${/^\d/.test(t.nr) ? "Nr. " + t.nr : t.nr}${t.az ? " (" + t.az + ")" : ""}: [${t.titel}](${t.url})`)); z.push(""); }
+    if (miete.length) { z.push("## Wohnraummiete allgemein (zur Einordnung)", ""); miete.forEach(t => z.push(`- ${/^\d/.test(t.nr) ? "Nr. " + t.nr : t.nr}${t.az ? " (" + t.az + ")" : ""}: [${t.titel}](${t.url})`)); z.push(""); }
     z.push("## Was zu tun ist", "",
       "1. Pressemitteilung lesen; bei Urteilen zusätzlich die Entscheidung abwarten bzw. lesen.",
       "2. Prüfen, ob Prüfregeln, Ratgeber (u. a. `bgh-urteile-mietrecht-nebenkosten-2026`) oder FAQ betroffen sind. Aktenzeichen erst nach Prüfung in der Pressemitteilung übernehmen.", "",
       "Automatisch erstellt vom Rechtsmonitor. Es wurde nichts automatisch geändert.");
-    await melde(`Rechtsmonitor: ${b.treffer.length} neue BGH-Pressemitteilung${b.treffer.length === 1 ? "" : "en"} zu Miete/Betriebskosten (${heute()})`, z.join("\n"), stark.length ? ["rechtsmonitor", "manuelle-pruefung-noetig"] : ["rechtsmonitor"]);
+    await melde(`Rechtsmonitor: ${b.treffer.length} neue BGH-Meldung${b.treffer.length === 1 ? "" : "en"} zu Miete/Betriebskosten (${heute()})`, z.join("\n"), stark.length ? ["rechtsmonitor", "manuelle-pruefung-noetig"] : ["rechtsmonitor"]);
   }
 
   // 3) Prüfung nicht (vollständig) möglich: nicht still scheitern.
