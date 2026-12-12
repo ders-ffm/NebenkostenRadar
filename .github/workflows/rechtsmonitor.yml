@@ -1,44 +1,57 @@
-# STILLGELEGT am 12.12.2026 (Entscheidung Stefan): Neue Artikel entstehen
-# seit 12.12.2026 im SEO/GEO-Lauf (geplante Aufgabe, ein Artikel pro Lauf,
-# mit Primärquellen und Review per Pull Request).
-# Grund: scripts/rechtsmonitor.mjs fügte Artikel bei "const ARTIKEL = ["
-# ein; die Zeile heißt seit 19.09.2026 "const ARTIKEL_ROH = [". Die Läufe am
-# 01.10., 01.11. und 02.12.2026 haben deshalb Artikel per Claude-API
-# schreiben lassen, die nirgends gespeichert wurden (Workflow trotzdem grün).
-# Außerdem hätte die Themenliste Dubletten erzeugt. Der Zeitplan ist
-# entfernt; ein manueller Start bricht im Skript sofort ab.
-name: Rechtsmonitor – Artikel Generator (stillgelegt)
+name: Rechtsmonitor (Gesetze und BGH)
+
+# NEU 12.12.2026 (Auftrag Stefan: "Rechtsmonitor soll weiterhin Workflow
+# haben"). Prüft wöchentlich, ob sich die Vorschriften geändert haben, auf
+# die sich NebenkostenRadar stützt (BGB, BetrKV, HeizkostenV, CO2KostAufG),
+# und ob der Bundesgerichtshof neue Pressemitteilungen zu Betriebskosten oder
+# Wohnraummiete veröffentlicht hat. Funde werden als GitHub-Issue gemeldet;
+# geändert wird nichts. Keine KI, keine Kosten. Läuft auf GitHub, also auch,
+# wenn Stefans MacBook aus ist. Einzelheiten im Kopf von
+# scripts/rechtsmonitor.mjs.
+#
+# Bis 12.12.2026 stand unter diesem Namen ein Artikel-Generator, der seit
+# 19.09.2026 seine Artikel verwarf (siehe CHANGELOG 12.12.2026). Neue
+# Ratgeber-Artikel entstehen seitdem in den geplanten SEO/GEO-Läufen.
+#
+# Montags 05:23 UTC, damit er sich nicht mit den anderen Monitoren
+# (Richtwerte am 1., Steuerrecht am 3.) überschneidet.
 
 on:
-  workflow_dispatch:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch: {}      # erlaubt den Start von Hand im Actions-Tab
+
+permissions:
+  issues: write              # Meldungen anlegen
+  contents: write            # Stand-Datei zurückschreiben
+
+concurrency:
+  group: rechtsmonitor
+  cancel-in-progress: false
 
 jobs:
-  rechtsmonitor:
+  pruefen:
     runs-on: ubuntu-latest
     steps:
-      - name: Repository auschecken
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Node.js einrichten
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
-      - name: Abhaengigkeiten installieren
-        run: npm install
-
-      - name: Rechtsmonitor ausfuehren
+          node-version: "22"
+      - name: Gesetze und BGH pruefen
+        id: pruefen
+        continue-on-error: true   # Stand trotzdem sichern, Fehler wird unten gemeldet
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPO: ${{ github.repository }}
         run: node scripts/rechtsmonitor.mjs
-
-      - name: Neue Artikel committen
+      - name: Stand-Datei sichern
         run: |
-          git config --global user.name "Rechtsmonitor Bot"
-          git config --global user.email "bot@nebenkostenradar.com"
-          git add src/artikel.js public/sitemap.xml
-          git diff --staged --quiet || git commit -m "Automatisch: Neue Artikel $(date +'%Y-%m')"
-          git push
+          git config user.name "Rechtsmonitor"
+          git config user.email "bot@nebenkostenradar.com"
+          git add scripts/rechtsmonitor-stand.json
+          git diff --staged --quiet || (git commit -m "Rechtsmonitor: Stand $(date +'%Y-%m-%d')" && git push)
+      - name: Ergebnis
+        if: steps.pruefen.outcome == 'failure'
+        run: |
+          echo "Der Rechtsmonitor hat einen Fehler oder eine nicht vollständige Prüfung gemeldet (siehe Issue mit Label rechtsmonitor)."
+          exit 1
