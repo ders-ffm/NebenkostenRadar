@@ -67,6 +67,18 @@ function gartenTabelle() {
   const zeilen = [50, 70, 90, 110].map(qm => [qm + "\u00A0m²", euroDE(g * qm, 2), euroDE(g * qm * 12, 0)]);
   return [kopf, ...zeilen];
 }
+// DMB-Ausgabe (Vorbereitung 12.12.2026): Jahr, Datum und Kennzahlen kommen
+// aus BUSINESS.RICHTWERTE_AUSGABE und BUSINESS.RICHTWERTE. Bei einer neuen
+// Ausgabe ändern sich alle Texte unten mit; nur die als AUSGABE-SPEZIFISCH
+// markierten Sätze (Treiber, Kabel) müssen neu geschrieben werden.
+// Ablauf: docs/betriebskostenspiegel-update.md
+const DMB = BUSINESS.RICHTWERTE_AUSGABE;
+const RW = BUSINESS.RICHTWERTE;
+const DMB_JAHR = String(DMB.abrechnungsjahr);
+const DMB_VORJAHR = String(DMB.abrechnungsjahr - 1);
+const DMB_NAECHSTES = String(DMB.abrechnungsjahr + 1);
+const DMB_STAND = "Abrechnungsjahr " + DMB_JAHR + ", veröffentlicht am " + DMB.veroeffentlicht;
+const zahlDE = (x, stellen) => x.toLocaleString("de-DE", { minimumFractionDigits: stellen, maximumFractionDigits: stellen });
 const GARTEN_QM = euroDE(BUSINESS.RICHTWERTE.gartenpflege, 2);
 const GARTEN_70_JAHR = euroDE(BUSINESS.RICHTWERTE.gartenpflege * 70 * 12, 0);
 // FELD "quellen" (11.12.2026): Liste der im Artikel zitierten Primärquellen,
@@ -697,7 +709,7 @@ const ARTIKEL_ROH = [
         },
         {
                 "typ": "text",
-                "text": "Um einzuschätzen, ob Ihre Müllkosten im üblichen Rahmen liegen, hilft ein Blick auf regionale und bundesweite Vergleichswerte. Diese schwanken je nach Kommune, Objektgröße und Entsorgungsmodell teils deutlich, geben aber eine erste Orientierung, ob eine Nachforderung plausibel erscheint. Laut Betriebskostenspiegel des Deutschen Mieterbunds (Abrechnungsjahr 2024, veröffentlicht am 18.12.2025) kostet die Müllbeseitigung im Schnitt 0,16 Euro pro Quadratmeter und Monat, für eine 75-Quadratmeter-Wohnung also rund 144 Euro im Jahr."
+                "text": "Um einzuschätzen, ob Ihre Müllkosten im üblichen Rahmen liegen, hilft ein Blick auf regionale und bundesweite Vergleichswerte. Diese schwanken je nach Kommune, Objektgröße und Entsorgungsmodell teils deutlich, geben aber eine erste Orientierung, ob eine Nachforderung plausibel erscheint. Laut Betriebskostenspiegel des Deutschen Mieterbunds (" + DMB_STAND + ") kostet die Müllbeseitigung im Schnitt " + zahlDE(RW.muell, 2) + " Euro pro Quadratmeter und Monat, für eine 75-Quadratmeter-Wohnung also rund " + zahlDE(RW.muell * 75 * 12, 0) + " Euro im Jahr."
         },
         {
                 "typ": "verweis",
@@ -747,12 +759,12 @@ const ARTIKEL_ROH = [
       // Fragenblock (23.10.2026): Fragen aus Search Console (28 Tage).
       // Belegt mit § 556 Abs. 1, § 556a Abs. 1 und 2 BGB, § 1 Abs. 1 und
       // § 2 Nr. 8 BetrKV (gesetze-im-internet.de, abgerufen 23.10.2026) und
-      // dem DMB-Betriebskostenspiegel (Meldung vom 18.12.2025). Bei neuer
-      // DMB-Ausgabe 0,16 € und 144 € mitziehen.
+      // dem DMB-Betriebskostenspiegel. Werte seit 12.12.2026 aus
+      // BUSINESS.RICHTWERTE und RICHTWERTE_AUSGABE (ziehen automatisch mit).
       faq: [
         { frage: "Werden Müllgebühren nach Personen oder nach Quadratmetern verteilt?", antwort: "Zuerst gilt, was im Mietvertrag vereinbart ist; das kann auch die Personenzahl sein. Ist nichts vereinbart, wird nach dem Anteil der Wohnfläche verteilt (§ 556a Abs. 1 Satz 1 BGB). Wird die Müllmenge je Wohnung erfasst, etwa mit einer Müllmengenerfassungsanlage, muss der Maßstab diese Verursachung berücksichtigen (Satz 2). Auf eine solche Verteilung darf der Vermieter auch einseitig umstellen, in Textform und nur vor Beginn eines Abrechnungszeitraums (§ 556a Abs. 2 BGB)." },
         { frage: "Wer zahlt die Müllgebühren: Mieter oder Vermieter?", antwort: "Die Gebühren der Müllabfuhr sind Betriebskosten (§ 2 Nr. 8 BetrKV). Der Mieter trägt sie nur, wenn der Mietvertrag die Umlage der Betriebskosten vereinbart (§ 556 Abs. 1 BGB), sonst bleiben sie beim Vermieter. Rechnet die Gemeinde die Gebühr direkt mit den Bewohnern ab, darf sie nicht zusätzlich in der Nebenkostenabrechnung stehen." },
-        { frage: "Wie viel Müllgebühren sind normal?", antwort: "Laut Betriebskostenspiegel des Deutschen Mieterbunds (Abrechnungsjahr 2024, veröffentlicht am 18.12.2025) im Schnitt 0,16 € pro Quadratmeter und Monat, bei 75 m² also rund 144 € im Jahr. Die Gebühren unterscheiden sich je nach Kommune deutlich. Ein höherer Betrag ist ein Anlass, die Belege anzusehen, aber noch kein Beweis für einen Fehler." },
+        { frage: "Wie viel Müllgebühren sind normal?", antwort: "Laut Betriebskostenspiegel des Deutschen Mieterbunds (" + DMB_STAND + ") im Schnitt " + zahlDE(RW.muell, 2) + " € pro Quadratmeter und Monat, bei 75 m² also rund " + zahlDE(RW.muell * 75 * 12, 0) + " € im Jahr. Die Gebühren unterscheiden sich je nach Kommune deutlich. Ein höherer Betrag ist ein Anlass, die Belege anzusehen, aber noch kein Beweis für einen Fehler." },
         { frage: "Welche Müllkosten darf der Vermieter umlegen?", antwort: "Nach § 2 Nr. 8 BetrKV die Gebühren der Müllabfuhr, die Kosten vergleichbarer nicht öffentlicher Entsorgung sowie den Betrieb von Müllkompressoren, Müllschluckern, Müllabsauganlagen und Müllmengenerfassungsanlagen einschließlich Berechnung und Aufteilung. Die Anschaffung oder der Ersatz von Tonnen gehört nicht dazu, weil Betriebskosten laufend entstehen müssen (§ 1 Abs. 1 BetrKV)." },
       ],
     },
@@ -847,7 +859,7 @@ const ARTIKEL_ROH = [
         },
         {
                 "typ": "text",
-                "text": "Zur Orientierung: Laut Betriebskostenspiegel des Deutschen Mieterbunds (Abrechnungsjahr 2024, veröffentlicht am 18.12.2025) kosten Wasser und Abwasser im Schnitt 0,29 Euro pro Quadratmeter und Monat. Für eine 75-Quadratmeter-Wohnung sind das rund 261 Euro im Jahr. Liegt Ihr Betrag deutlich darüber, ist das kein Beweis für einen Fehler, aber ein guter Grund, die Rechnung des Versorgers und die Zählerstände einzusehen."
+                "text": "Zur Orientierung: Laut Betriebskostenspiegel des Deutschen Mieterbunds (" + DMB_STAND + ") kosten Wasser und Abwasser im Schnitt " + zahlDE(RW.wasser_abwasser, 2) + " Euro pro Quadratmeter und Monat. Für eine 75-Quadratmeter-Wohnung sind das rund " + zahlDE(RW.wasser_abwasser * 75 * 12, 0) + " Euro im Jahr. Liegt Ihr Betrag deutlich darüber, ist das kein Beweis für einen Fehler, aber ein guter Grund, die Rechnung des Versorgers und die Zählerstände einzusehen."
         },
         {
                 "typ": "verweis",
@@ -1279,6 +1291,28 @@ const ARTIKEL_ROH = [
                 ]
         },
         {
+                "typ": "h2",
+                "text": "Musterbriefe: Zähler-Anfrage und Widerspruch gegen gemietete Geräte"
+        },
+        {
+                "typ": "text",
+                "text": "Mit dem ersten Brief fragen Sie den Vermieter, ob Ihre Zähler fernablesbar sind oder rechtzeitig umgerüstet werden, und fordern die monatlichen Verbrauchsinformationen an. Ersetzen Sie die Angaben in eckigen Klammern und schicken Sie den Brief so, dass Sie den Zugang belegen können."
+        },
+        {
+                "typ": "muster",
+                "titel": "Musterbrief: Anfrage zu fernablesbaren Zählern",
+                "text": "[Ihr Name]\n[Straße und Hausnummer]\n[PLZ Ort]\n\n[Name des Vermieters oder der Hausverwaltung]\n[Straße und Hausnummer]\n[PLZ Ort]\n\n[Ort], [Datum]\n\nAusstattung zur Verbrauchserfassung nach § 5 HeizkostenV\nMietobjekt: [Adresse, Lage der Wohnung]\n\nSehr geehrte Damen und Herren,\n\nin meiner Wohnung werden die Werte für Heizung und Warmwasser bisher [in der Wohnung abgelesen / mit Heizkostenverteilern mit Glasröhrchen erfasst]. Nach § 5 Abs. 3 HeizkostenV müssen nicht fernablesbare Heizkostenverteiler, Wärme- und Warmwasserzähler bis zum 31. Dezember 2026 nachgerüstet oder ausgetauscht werden.\n\nBitte teilen Sie mir mit,\n1. ob die Ausstattung in meiner Wohnung bereits fernablesbar ist oder bis zum 31. Dezember 2026 fernablesbar gemacht wird und\n2. falls nicht, aus welchem Grund eine Ausnahme nach § 5 Abs. 3 Satz 2 HeizkostenV vorliegen soll.\n\nSobald fernablesbare Geräte installiert sind, bitte ich um die monatlichen Verbrauchsinformationen nach § 6a Abs. 1 Nr. 2 und Abs. 2 HeizkostenV, gern per E-Mail an [E-Mail-Adresse].\n\nVorsorglich weise ich darauf hin, dass ich bei fehlender fernablesbarer Ausstattung oder fehlenden Verbrauchsinformationen meinen Anteil an den Heiz- und Warmwasserkosten nach § 12 Abs. 1 Satz 2 und 3 HeizkostenV um 3 Prozent kürzen kann.\n\nFür eine Antwort bis zum [Datum, etwa drei Wochen später] danke ich Ihnen.\n\nMit freundlichen Grüßen\n\n[Unterschrift]\n[Name]"
+        },
+        {
+                "typ": "text",
+                "text": "Der zweite Brief passt, wenn der Vermieter ankündigt, die neuen Geräte zu mieten. Der Widerspruch wirkt nur, wenn die Mehrheit der Nutzer im Haus innerhalb eines Monats nach Zugang der Mitteilung widerspricht (§ 4 Abs. 2 Satz 2 HeizkostenV). Sprechen Sie sich deshalb mit Ihren Nachbarn ab. Den Einbau selbst müssen Sie in jedem Fall dulden."
+        },
+        {
+                "typ": "muster",
+                "titel": "Musterbrief: Widerspruch gegen die Anmietung von Messgeräten",
+                "text": "[Ihr Name]\n[Straße und Hausnummer]\n[PLZ Ort]\n\n[Name des Vermieters oder der Hausverwaltung]\n[Straße und Hausnummer]\n[PLZ Ort]\n\n[Ort], [Datum]\n\nIhre Mitteilung vom [Datum]: Anmietung von Geräten zur Verbrauchserfassung\nMietobjekt: [Adresse, Lage der Wohnung]\n\nSehr geehrte Damen und Herren,\n\nmit Ihrer Mitteilung vom [Datum], bei mir eingegangen am [Datum], haben Sie angekündigt, die Geräte zur Erfassung von Heizung und Warmwasser zu mieten. Die Kosten geben Sie mit [Betrag] an.\n\nDer Anmietung widerspreche ich nach § 4 Abs. 2 Satz 2 HeizkostenV. [Optional: Ihre Begründung.]\n\nBitte teilen Sie mir nach Ablauf der Monatsfrist mit, wie viele Nutzer der Anmietung widersprochen haben.\n\nMit freundlichen Grüßen\n\n[Unterschrift]\n[Name]"
+        },
+        {
                 "typ": "hinweis",
                 "text": "Ob Ihre Abrechnung eine der Kürzungen nach HeizkostenV oder CO2KostAufG auslöst, zeigt der kostenlose Heizkosten-Kürzungs-Check unter „Kostenlose Werkzeuge“ am Ende dieses Artikels in fünf Fragen."
         },
@@ -1549,7 +1583,7 @@ const ARTIKEL_ROH = [
         ]},
         { typ: "verweis", ziel: "nebenkostenabrechnung-formell-unwirksam", text: "Welche vier Angaben in jeder Abrechnung stehen müssen und was gilt, wenn eine fehlt, erklärt der Artikel zur formell unwirksamen Abrechnung." },
         { typ: "verweis", ziel: "kabelanschluss-nicht-umlagefaehig", text: "Kabelanschluss in Ihrer Abrechnung? Seit Juli 2024 ist dieser Posten grundsätzlich nicht mehr umlagefähig. Details im Artikel zur Rechtsänderung." },
-        { typ: "verweis", ziel: "betriebskostenspiegel-2024", text: "Nicht sicher, ob Ihre Beträge zu hoch sind? Der aktuelle DMB-Betriebskostenspiegel (Abrechnungsjahr 2024) zeigt die Durchschnittswerte je Kostenart." },
+        { typ: "verweis", ziel: "betriebskostenspiegel-2024", text: "Nicht sicher, ob Ihre Beträge zu hoch sind? Der aktuelle DMB-Betriebskostenspiegel (Abrechnungsjahr " + DMB_JAHR + ") zeigt die Durchschnittswerte je Kostenart." },
         { typ: "h2", text: "Schritt-für-Schritt: So legen Sie wirksam Widerspruch ein" },
         { typ: "schritte", items: [
           "Abrechnung systematisch prüfen: Jeden Posten auf Umlagefähigkeit (§ 2 BetrKV) und Plausibilität (DMB-Betriebskostenspiegel) prüfen.",
@@ -1649,11 +1683,12 @@ const ARTIKEL_ROH = [
       // stärkste Seite in den KI-Übersichten (322) und bei "betriebskostenspiegel
       // {JAHR}" als Quelle zitiert. Titel nennt jetzt die gesuchte Kernzahl.
       // BEI NEUER DMB-AUSGABE (meist Dezember, scripts/richtwerte-monitor.mjs
-      // meldet sie): "2,67" hier, in metaBeschreibung, Intro, Rechenbeispiel
-      // und im Fragenblock unten mitziehen; RICHTWERTE in business.js sind
-      // die Quelle (gesamt: 2.67).
-      seoTitel: "Betriebskostenspiegel {JAHR}: 2,67 €/m² Nebenkosten (DMB)",
-      metaBeschreibung: "Durchschnittliche Nebenkosten pro m² laut Deutschem Mieterbund: 2,67 € im Monat (Abrechnungsjahr 2024). Alle Einzelwerte, Tabelle nach Wohnungsgröße.",
+      // meldet sie): Seit 12.12.2026 kommen alle Zahlen dieses Artikels aus
+      // BUSINESS.RICHTWERTE und RICHTWERTE_AUSGABE. Nur die als
+      // AUSGABE-SPEZIFISCH markierten Sätze neu schreiben, siehe
+      // docs/betriebskostenspiegel-update.md.
+      seoTitel: "Betriebskostenspiegel {JAHR}: " + zahlDE(RW.gesamt, 2) + " €/m² Nebenkosten (DMB)",
+      metaBeschreibung: "Durchschnittliche Nebenkosten pro m² laut Deutschem Mieterbund: " + zahlDE(RW.gesamt, 2) + " € im Monat (Abrechnungsjahr " + DMB_JAHR + "). Alle Einzelwerte, Tabelle nach Wohnungsgröße.",
       // WICHTIG: Dieses Feld, nicht "titel", landet im <title> der Seite und
       // damit in der Google-Trefferliste (siehe artikelTitel() in
       // src/config/seo.js). Beim Ändern der Jahreszahl am 19.09.2026 hätte
@@ -1692,7 +1727,7 @@ const ARTIKEL_ROH = [
       // in der Tabelle. Der Titel verspricht Aktualität, der Text liefert die
       // Einordnung. Beides muss so bleiben.
       titel: "Betriebskostenspiegel {JAHR}: was ist normal? Aktuelle DMB-Zahlen",
-      teaser: "Der Deutsche Mieterbund veröffentlicht jährlich Durchschnittswerte für alle Nebenkostenarten. Die aktuellen Zahlen stammen aus dem Abrechnungsjahr 2024. Hier erfahren Sie, was für Ihre Wohnungsgröße normal ist und wann Ihre Abrechnung zu teuer ist.",
+      teaser: "Der Deutsche Mieterbund veröffentlicht jährlich Durchschnittswerte für alle Nebenkostenarten. Die aktuellen Zahlen stammen aus dem Abrechnungsjahr " + DMB_JAHR + ". Hier erfahren Sie, was für Ihre Wohnungsgröße normal ist und wann Ihre Abrechnung zu teuer ist.",
       datum: "September 2026",
       aktualisiert: "Oktober 2026",
       lesezeit: "5 Min.",
@@ -1710,7 +1745,7 @@ const ARTIKEL_ROH = [
         { typ: "richtwerte" },
         { typ: "hinweis", text: "Liegt Ihre Abrechnung deutlich über dem Durchschnitt, lohnt sich eine genauere Prüfung. Wichtig: Eine Abweichung nach oben ist ein Anlass zur Nachfrage, kein Beweis für einen Fehler, warum, erklärt der Abschnitt zu den Grenzen weiter unten." },
         { typ: "h2", text: "Wie nutze ich die Richtwerte?" },
-        { typ: "text", text: "Multiplizieren Sie den €/m²/Monat-Wert mit Ihrer Wohnfläche und mit 12: das ergibt den erwarteten Jahresbetrag für Ihre Wohnung. Beispiel: Der Gesamtdurchschnitt von 2,67 €/m²/Monat bedeutet für eine 75-Quadratmeter-Wohnung rund 2.403 Euro im Jahr, also etwa 200 Euro im Monat." },
+        { typ: "text", text: "Multiplizieren Sie den €/m²/Monat-Wert mit Ihrer Wohnfläche und mit 12: das ergibt den erwarteten Jahresbetrag für Ihre Wohnung. Beispiel: Der Gesamtdurchschnitt von " + zahlDE(RW.gesamt, 2) + " €/m²/Monat bedeutet für eine 75-Quadratmeter-Wohnung rund " + zahlDE(RW.gesamt * 75 * 12, 0) + " Euro im Jahr, also etwa " + zahlDE(Math.round(RW.gesamt * 75 / 10) * 10, 0) + " Euro im Monat." },
         { typ: "text", text: "Für einzelne Positionen funktioniert die Rechnung genauso. Liegt ein Posten deutlich über dem erwarteten Wert, ist das der Punkt, an dem Sie Belegeinsicht verlangen sollten, nicht, um sofort zu widersprechen, sondern um nachzuvollziehen, wie der Betrag zustande kommt." },
         // SEO-LAUF 29.10.2026: Search Console (28 Tage) zeigt viele Anfragen
         // nach "nebenkosten pro qm", "durchschnittliche betriebskosten pro m2",
@@ -1723,13 +1758,16 @@ const ARTIKEL_ROH = [
         { typ: "h2", text: "Nebenkosten pro m²: Durchschnitt nach Wohnungsgröße" },
         { typ: "text", text: "Die folgende Tabelle rechnet die DMB-Durchschnittswerte auf typische Wohnungsgrößen um (Wert pro m² und Monat mal Wohnfläche, beim Jahresbetrag mal 12). Sie zeigt, was im bundesweiten Schnitt üblich ist, nicht, was in Ihrem Haus richtig ist." },
         { typ: "tabelle", zeilen: groessenTabelle() },
-        { typ: "hinweis", text: "Rechenbeispiel, keine Prüfung: Quelle der Werte ist der Betriebskostenspiegel des Deutschen Mieterbunds für das Abrechnungsjahr 2024 (veröffentlicht am 18.12.2025). Fallen in Ihrem Haus alle Kostenarten an, kann der Durchschnitt laut DMB bis zu 3,68 € pro m² und Monat betragen." },
+        { typ: "hinweis", text: "Rechenbeispiel, keine Prüfung: Quelle der Werte ist der Betriebskostenspiegel des Deutschen Mieterbunds für das Abrechnungsjahr " + DMB_JAHR + " (veröffentlicht am " + DMB.veroeffentlicht + "). Fallen in Ihrem Haus alle Kostenarten an, kann der Durchschnitt laut DMB bis zu " + zahlDE(DMB.gesamtMax, 2) + " € pro m² und Monat betragen." },
 
         { typ: "h2", text: "Was sich gegenüber dem Vorjahr verändert hat" },
-        { typ: "text", text: "Der Betriebskostenspiegel für das Abrechnungsjahr 2024 wurde am 18. Dezember 2025 veröffentlicht. Gegenüber dem Abrechnungsjahr 2023 sind die durchschnittlichen Betriebskosten um mehr als sechs Prozent gestiegen. Fallen in einem Gebäude sämtliche denkbaren Betriebskostenarten an, kann die sogenannte zweite Miete laut DMB bis zu 3,68 €/m²/Monat betragen." },
+        { typ: "text", text: "Der Betriebskostenspiegel für das Abrechnungsjahr " + DMB_JAHR + " wurde am " + DMB.veroeffentlicht + " veröffentlicht. Gegenüber dem Abrechnungsjahr " + DMB_VORJAHR + " sind die durchschnittlichen Betriebskosten " + DMB.anstiegText + " gestiegen. Fallen in einem Gebäude sämtliche denkbaren Betriebskostenarten an, kann die sogenannte zweite Miete laut DMB bis zu " + zahlDE(DMB.gesamtMax, 2) + " €/m²/Monat betragen." },
+        // AUSGABE-SPEZIFISCH: Die Sätze 3 und 4 dieser Liste (Treiber, Kabel)
+        // beschreiben die Ausgabe vom 18.12.2025 und müssen bei einer neuen
+        // Ausgabe nach der DMB-Meldung neu geschrieben werden.
         { typ: "liste", items: [
-          "Für eine 80 Quadratmeter große Wohnung ergaben sich beim Anfallen aller Betriebskostenarten durchschnittlich 3.532,80 Euro für das Abrechnungsjahr 2024.",
-          "Das sind 508,80 Euro mehr als im Vorjahr, bei unveränderter Wohnung und unverändertem Verhalten.",
+          "Für eine 80 Quadratmeter große Wohnung ergaben sich beim Anfallen aller Betriebskostenarten durchschnittlich " + zahlDE(DMB.beispiel80qmAlle, 2) + " Euro für das Abrechnungsjahr " + DMB_JAHR + ".",
+          "Das sind " + zahlDE(DMB.beispiel80qmMehrAlsVorjahr, 2) + " Euro mehr als im Vorjahr, bei unveränderter Wohnung und unverändertem Verhalten.",
           "Treiber sind vor allem die Energiepreise sowie die CO2-Abgabe, die fossile Energieträger zusätzlich verteuert.",
           "Gegenläufig entwickelte sich eine einzige Position: Antenne und Kabel sanken um rund 42 Prozent, weil das sogenannte Nebenkostenprivileg zum 1. Juli 2024 weggefallen ist.",
         ]},
@@ -1772,12 +1810,13 @@ const ARTIKEL_ROH = [
       // FAQPage-Markup; Fragen 1 und 2 aus "Ähnliche Fragen" bei google.de
       // für "betriebskostenspiegel {JAHR}" (abgerufen 18.10.2026). Zahlen:
       // DMB-Meldung vom 18.12.2025 (mieterbund.de), abgerufen 18.10.2026.
+      // Zahlen seit 12.12.2026 aus BUSINESS.RICHTWERTE/RICHTWERTE_AUSGABE.
       faq: [
-        { frage: "Wie viel Nebenkosten sind {JAHR} normal?", antwort: "Laut aktuellem Betriebskostenspiegel des Deutschen Mieterbunds (Abrechnungsjahr 2024, veröffentlicht am 18.12.2025) zahlen Mieter im Schnitt 2,67 € pro Quadratmeter und Monat, Heizung und Warmwasser eingerechnet. Fallen alle denkbaren Kostenarten an, können es bis zu 3,68 € sein. Für eine 75-Quadratmeter-Wohnung entspricht der Durchschnitt rund 200 € im Monat." },
-        { frage: "Wie hoch sind die Nebenkosten pro m² im Durchschnitt?", antwort: "Im Schnitt 2,67 € pro Quadratmeter und Monat, Heizung und Warmwasser eingerechnet (DMB-Betriebskostenspiegel, Abrechnungsjahr 2024). Für 50 m² sind das rund 134 € im Monat, für 70 m² rund 187 €, für 100 m² rund 267 €. Ohne Heizung und Warmwasser (1,32 €) bleiben im Schnitt rund 1,35 € pro m² für die übrigen Betriebskosten." },
-        { frage: "Gibt es schon einen Betriebskostenspiegel für das Abrechnungsjahr 2025?", antwort: "Noch nicht (geprüft am 04.12.2026 auf mieterbund.de). Die aktuelle Ausgabe wertet das Abrechnungsjahr 2024 aus und wurde am 18.12.2025 veröffentlicht. Sobald der Deutsche Mieterbund neue Werte veröffentlicht, übernehmen wir sie hier." },
-        { frage: "Wie hoch sind die durchschnittlichen Heizkosten pro Quadratmeter?", antwort: "Für Heizung und Warmwasser nennt der Deutsche Mieterbund für das Abrechnungsjahr 2024 durchschnittlich 1,32 € pro Quadratmeter und Monat, als Spitzenwert 2,18 €. Wie hoch die Kosten im Einzelfall sind, hängt stark vom energetischen Zustand des Gebäudes, vom Energieträger und vom Versorger ab." },
-        { frage: "Woher stammen die Daten?", antwort: "Vom Deutschen Mieterbund, ausgewertet aus bundesweit eingereichten realen Abrechnungen. Die Ausgabe für das Abrechnungsjahr 2024 wurde am 18.12.2025 veröffentlicht." },
+        { frage: "Wie viel Nebenkosten sind {JAHR} normal?", antwort: "Laut aktuellem Betriebskostenspiegel des Deutschen Mieterbunds (" + DMB_STAND + ") zahlen Mieter im Schnitt " + zahlDE(RW.gesamt, 2) + " € pro Quadratmeter und Monat, Heizung und Warmwasser eingerechnet. Fallen alle denkbaren Kostenarten an, können es bis zu " + zahlDE(DMB.gesamtMax, 2) + " € sein. Für eine 75-Quadratmeter-Wohnung entspricht der Durchschnitt rund " + zahlDE(Math.round(RW.gesamt * 75 / 10) * 10, 0) + " € im Monat." },
+        { frage: "Wie hoch sind die Nebenkosten pro m² im Durchschnitt?", antwort: "Im Schnitt " + zahlDE(RW.gesamt, 2) + " € pro Quadratmeter und Monat, Heizung und Warmwasser eingerechnet (DMB-Betriebskostenspiegel, Abrechnungsjahr " + DMB_JAHR + "). Für 50 m² sind das rund " + zahlDE(RW.gesamt * 50, 0) + " € im Monat, für 70 m² rund " + zahlDE(RW.gesamt * 70, 0) + " €, für 100 m² rund " + zahlDE(RW.gesamt * 100, 0) + " €. Ohne Heizung und Warmwasser (" + zahlDE(RW.heizung_warmwasser, 2) + " €) bleiben im Schnitt rund " + zahlDE(RW.gesamt - RW.heizung_warmwasser, 2) + " € pro m² für die übrigen Betriebskosten." },
+        { frage: "Gibt es schon einen Betriebskostenspiegel für das Abrechnungsjahr " + DMB_NAECHSTES + "?", antwort: "Noch nicht (geprüft am 12.12.2026 auf mieterbund.de). Die aktuelle Ausgabe wertet das Abrechnungsjahr " + DMB_JAHR + " aus und wurde am " + DMB.veroeffentlicht + " veröffentlicht. Sobald der Deutsche Mieterbund neue Werte veröffentlicht, übernehmen wir sie hier." },
+        { frage: "Wie hoch sind die durchschnittlichen Heizkosten pro Quadratmeter?", antwort: "Für Heizung und Warmwasser nennt der Deutsche Mieterbund für das Abrechnungsjahr " + DMB_JAHR + " durchschnittlich " + zahlDE(RW.heizung_warmwasser, 2) + " € pro Quadratmeter und Monat, als Spitzenwert " + zahlDE(RW.heizung_max, 2) + " €. Wie hoch die Kosten im Einzelfall sind, hängt stark vom energetischen Zustand des Gebäudes, vom Energieträger und vom Versorger ab." },
+        { frage: "Woher stammen die Daten?", antwort: "Vom Deutschen Mieterbund, ausgewertet aus bundesweit eingereichten realen Abrechnungen. Die Ausgabe für das Abrechnungsjahr " + DMB_JAHR + " wurde am " + DMB.veroeffentlicht + " veröffentlicht." },
         { frage: "Warum gibt es keine Werte für meine Stadt?", antwort: "Auf Stadt- oder Kreisebene existieren in Deutschland keine belastbaren Betriebskostendaten. Was dort veröffentlicht wird, sind Mietspiegel: Die bilden die Kaltmiete ab, nicht die Nebenkosten." },
         { frage: "Ist eine Abweichung nach oben ein Beweis für einen Fehler?", antwort: "Nein. Sie ist ein Anlass, Belegeinsicht zu verlangen (§ 556 Abs. 4 BGB). Diesen Anspruch haben Sie ohne Angabe von Gründen." },
         { frage: "Muss ich zahlen, wenn ich die Abrechnung anzweifle?", antwort: "In der Regel ja, und zwar zuerst. Zahlen Sie unter Vorbehalt und widersprechen Sie parallel. Wer nicht zahlt, riskiert Verzugszinsen, unabhängig davon, ob der Widerspruch später Erfolg hat. Solange der Vermieter eine berechtigte Bitte um Belegeinsicht nicht erfüllt, dürfen Sie die Nachzahlung allerdings zurückhalten (§ 273 Abs. 1 BGB)." },
@@ -2212,7 +2251,7 @@ const ARTIKEL_ROH = [
         { typ: "h2", text: "Kurz beantwortet" },
         { typ: "liste", items: [
           "Umlagefähig, wenn der Mietvertrag die Umlage der Betriebskosten vereinbart: § 2 Nr. 10 BetrKV nennt die Gartenpflege ausdrücklich.",
-          "Im Schnitt " + GARTEN_QM + " pro Quadratmeter Wohnfläche und Monat, bei 70 m² also rund " + GARTEN_70_JAHR + " im Jahr (Betriebskostenspiegel des Deutschen Mieterbunds, Abrechnungsjahr 2024).",
+          "Im Schnitt " + GARTEN_QM + " pro Quadratmeter Wohnfläche und Monat, bei 70 m² also rund " + GARTEN_70_JAHR + " im Jahr (Betriebskostenspiegel des Deutschen Mieterbunds, Abrechnungsjahr " + DMB_JAHR + ").",
           "Laufende Pflege ja, Neuanlage und Umgestaltung nein.",
           "Das Fällen eines morschen, nicht mehr standsicheren Baums ist grundsätzlich umlagefähig (BGH, Urteil vom 10. November 2021, VIII ZR 107/20).",
           "Flächen, die für die Öffentlichkeit gewidmet sind, gehören nicht dazu (BGH, Urteil vom 10. Februar 2016, VIII ZR 33/15).",
@@ -2222,7 +2261,7 @@ const ARTIKEL_ROH = [
         { typ: "text", text: "§ 2 Nr. 10 BetrKV nennt die Kosten der Gartenpflege ausdrücklich: die Pflege gärtnerisch angelegter Flächen einschließlich der Erneuerung von Pflanzen und Gehölzen, die Pflege von Spielplätzen einschließlich der Erneuerung von Sand sowie die Pflege von Plätzen, Zugängen und Zufahrten, die dem nicht öffentlichen Verkehr dienen." },
         { typ: "text", text: "Bemerkenswert ist der Zusatz „einschließlich der Erneuerung von Pflanzen und Gehölzen“. Das Ersetzen einer eingegangenen Hecke ist also umlagefähig, obwohl es einer Reparatur ähnelt. Der Verordnungsgeber hat das bewusst so geregelt." },
         { typ: "h2", text: "Was kostet Gartenpflege im Schnitt pro m²?" },
-        { typ: "text", text: "Laut Betriebskostenspiegel des Deutschen Mieterbunds zahlten Mieterinnen und Mieter für die Gartenpflege im Abrechnungsjahr 2024 durchschnittlich " + GARTEN_QM + " pro Quadratmeter Wohnfläche und Monat. Daraus ergeben sich diese Beträge:" },
+        { typ: "text", text: "Laut Betriebskostenspiegel des Deutschen Mieterbunds zahlten Mieterinnen und Mieter für die Gartenpflege im Abrechnungsjahr " + DMB_JAHR + " durchschnittlich " + GARTEN_QM + " pro Quadratmeter Wohnfläche und Monat. Daraus ergeben sich diese Beträge:" },
         { typ: "tabelle", zeilen: gartenTabelle() },
         { typ: "hinweis", text: "Der Durchschnitt ist eine Orientierung, keine Obergrenze. Große Gartenflächen, wenige Wohnungen im Haus oder ein Spielplatz treiben die Kosten nach oben. Liegt Ihr Betrag deutlich darüber, ist das ein Anlass, die Belege anzusehen, aber noch kein Beweis für einen Fehler." },
         { typ: "verweis", ziel: "betriebskostenspiegel-2024", text: "Die Durchschnittswerte für alle anderen Kostenarten stehen im Ratgeber zum Betriebskostenspiegel {JAHR}." },
@@ -2256,7 +2295,7 @@ const ARTIKEL_ROH = [
       // 04.12.2026), Frage 4 greift den Steuerhinweis der KI-Übersicht auf
       // (Rechtsgrundlage § 35a EStG, Arbeitskosten ohne Material).
       faq: [
-        { frage: "Wie hoch darf Gartenpflege in den Nebenkosten sein?", antwort: "Eine feste Obergrenze gibt es nicht. Der Vermieter muss aber wirtschaftlich handeln (§ 556 Abs. 3 Satz 1 BGB). Zur Orientierung: Im Schnitt zahlten Mieter laut Betriebskostenspiegel des Deutschen Mieterbunds im Abrechnungsjahr 2024 " + GARTEN_QM + " pro Quadratmeter und Monat. Liegt Ihr Betrag deutlich darüber, lohnt die Belegeinsicht." },
+        { frage: "Wie hoch darf Gartenpflege in den Nebenkosten sein?", antwort: "Eine feste Obergrenze gibt es nicht. Der Vermieter muss aber wirtschaftlich handeln (§ 556 Abs. 3 Satz 1 BGB). Zur Orientierung: Im Schnitt zahlten Mieter laut Betriebskostenspiegel des Deutschen Mieterbunds im Abrechnungsjahr " + DMB_JAHR + " " + GARTEN_QM + " pro Quadratmeter und Monat. Liegt Ihr Betrag deutlich darüber, lohnt die Belegeinsicht." },
         { frage: "Welche Gartenarbeiten dürfen auf den Mieter umgelegt werden?", antwort: "Die laufende Pflege: Rasenmähen, Heckenschnitt, Laubentfernung, Bewässerung, Düngung, der Ersatz abgestorbener Pflanzen und Gehölze sowie die Pflege von Spielplätzen, Zugängen und Zufahrten (§ 2 Nr. 10 BetrKV). Auch das Fällen eines morschen, nicht mehr standsicheren Baums gehört grundsätzlich dazu (BGH, VIII ZR 107/20). Neuanlagen, Umgestaltungen und Reparaturen gehören nicht dazu." },
         { frage: "Muss ich als Mieter die Gartenpflege bezahlen?", antwort: "Ja, wenn der Mietvertrag die Umlage der Betriebskosten vereinbart (§ 556 Abs. 1 BGB) und die Fläche zum gemeinschaftlichen Gebrauch bestimmt ist, auch wenn Sie den Garten selbst nicht nutzen. Nein für Flächen, die einem anderen Mieter allein überlassen sind, und für Flächen, die für die Öffentlichkeit gewidmet sind (BGH, VIII ZR 33/15)." },
         { frage: "Kann ich Gartenpflegekosten von der Steuer absetzen?", antwort: "Der Arbeitskostenanteil kann als haushaltsnahe Dienstleistung nach § 35a EStG berücksichtigt werden, auch wenn Sie ihn über die Nebenkosten zahlen. Dafür brauchen Sie eine Aufstellung, aus der der Lohnanteil hervorgeht. Materialkosten zählen nicht. Ob und in welcher Höhe es sich für Sie auswirkt, klärt im Zweifel eine Steuerberatung." },
