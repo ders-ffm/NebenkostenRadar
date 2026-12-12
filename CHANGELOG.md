@@ -2,6 +2,21 @@
 
 Alle wesentlichen Änderungen an diesem Projekt, mit Datum und Begründung. Dient der Nachvollziehbarkeit, damit auch ohne KI-Unterstützung verstanden werden kann, warum etwas so ist, wie es ist.
 
+## 12.12.2026 (4) — Rechtsmonitor neu: überwacht jetzt wirklich Gesetze und BGH
+
+### Anlass
+
+Stefan (12.12.2026): „Rechtsmonitor soll weiterhin Workflow haben.“ Der alte „Rechtsmonitor“ war trotz des Namens ein reiner Artikel-Generator und hat nie Recht überwacht (siehe Eintrag davor). Für Mietrecht, BetrKV, HeizkostenV, CO2KostAufG und BGH-Entscheidungen gab es keine automatische Prüfung; nur § 35a EStG (Steuerrecht-Monitor) und der DMB-Betriebskostenspiegel (Richtwerte-Monitor) wurden überwacht. Vorgabe Stefan: Automatismen müssen auch laufen, wenn sein MacBook nicht erreichbar ist; der Monitor läuft deshalb als GitHub-Workflow.
+
+### Änderungen
+
+- `scripts/rechtsmonitor.mjs` neu (alter Generator-Code in der Git-Historie, Commit 9bfa620):
+  - **Gesetze:** 21 Vorschriften (§§ 556, 556a, 556b, 556c, 560 BGB; §§ 1, 2 BetrKV; §§ 1, 4, 5, 6, 6a, 7, 8, 9, 12 HeizkostenV; §§ 5–8 CO2KostAufG und Anlage). Je Vorschrift werden Normtext (Fingerabdruck) und die Angabe „Text in der Fassung … m.W.v. …“ von buzer.de mit dem gespeicherten Stand verglichen. buzer.de, weil gesetze-im-internet.de Abrufe aus Rechenzentren abweist (Erfahrung Steuerrecht-Monitor, 13.09.2026); gemeldete Änderungen sind am amtlichen Text gegenzuprüfen. Lese-Logik am 12.12.2026 an den echten Seiten getestet (u. a. § 556 BGB, § 2 BetrKV, § 12 HeizkostenV, Anlage CO2KostAufG).
+  - **BGH:** alle Pressemitteilungen seit der zuletzt geprüften Nummer (Start: 248/2026) über die fortlaufende Adresse `/SharedDocs/Pressemitteilungen/DE/<Jahr>/<Jahr><Nr>.html`; Treffer bei Betriebskosten, Heizkosten, CO₂-Kosten, Grundsteuer, § 556/§ 560 (wichtig) bzw. Wohnraummiete allgemein (zur Einordnung).
+  - Meldung als GitHub-Issue (Labels `rechtsmonitor`, bei wichtigen Funden zusätzlich `manuelle-pruefung-noetig`); gleichlautende offene Meldungen werden kommentiert statt doppelt angelegt. Nicht erreichbare Quellen werden ebenfalls gemeldet, nicht still übergangen. Ändert nichts, ruft keine KI auf.
+  - Neue Stand-Datei `scripts/rechtsmonitor-stand.json` (legt der erste Lauf an).
+- `.github/workflows/rechtsmonitor.yml`: wöchentlich montags 05:23 UTC und von Hand; schreibt die Stand-Datei zurück (`contents: write`). Die Stand-Datei löst keinen IndexNow-Lauf aus (Pfadfilter), aber einen Vercel-Build.
+
 ## 12.12.2026 (3) — Alter Artikel-Generator stillgelegt; neue Artikel ab jetzt im SEO/GEO-Lauf
 
 ### Anlass
