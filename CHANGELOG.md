@@ -2,6 +2,34 @@
 
 Alle wesentlichen Änderungen an diesem Projekt, mit Datum und Begründung. Dient der Nachvollziehbarkeit, damit auch ohne KI-Unterstützung verstanden werden kann, warum etwas so ist, wie es ist.
 
+## 12.12.2026 — SEO/GEO-Lauf: Heizkosten-Kürzungs-Check und Heizkosten-Ratgeber zur Nachrüstfrist 31.12.2026, Rechtsfehler korrigiert
+
+### Anlass (Daten vom 12.12.2026)
+
+Search Console, 28 Tage (bis 10.12.): 116 Klicks, 20.200 Impressionen, CTR 0,6 %, Ø Position 11,9 (11.12.: 115 / 20.200 / 0,6 % / 11,8). 3 Monate: 286 / 45.100 / 0,6 % / 10,4. Die Änderungen vom 11.12. sind in diesen Daten noch nicht enthalten; Titel und Beschreibungen aus diesem Lauf wurden deshalb nicht erneut angefasst.
+
+- Saisonplan Mitte Dezember bis Februar: Heizkosten. Am 31.12.2026 endet die Frist, alte, nicht fernablesbare Heizkostenverteiler, Wärme- und Warmwasserzähler nachzurüsten (§ 5 Abs. 3 HeizkostenV). google.de am 12.12.2026 für „heizkosten 3 prozent kürzen“: KI-Übersicht (Quellen u. a. Berliner Mieterverein, fr.de, anwalt.de), vorn merkur.de (30.11.), fr.de, academycon.de, berliner-mieterverein.de, brief-wechsel.de, nebify.de, hausundgrund.de, anwalt.de; wir nicht auf Seite 1. „fernablesbare zähler 2027“: Anzeigen ista.com, techem.com, ditech-haustechnik.de; vorn br.de, merkur.de, kalo.de, mein-nebenkostenrechner.de; wir nicht auf Seite 1.
+- Unsere Seiten dazu: /heizkosten-kuerzen-3-prozent 292 Impressionen, Ø Position 6,9, CTR 1 %; Heizkosten-Ratgeber 125 Impressionen, Ø Position 8,5, 0 Klicks. Der Titel des Kürzungs-Checks enthielt weder „fernablesbar“ noch die Frist.
+- Viele Medienberichte schreiben „ab 2027 dürfen Mieter kürzen“. Nach § 12 Abs. 1 Satz 2 i. V. m. § 5 Abs. 3 HeizkostenV betrifft das bei alten Geräten erst Abrechnungszeiträume nach dem Stichtag, bei Kalenderjahr also die Abrechnung über 2027 (Zugang bis 31.12.2028). Diese Klarstellung fehlte bei den vorderen Ergebnissen weitgehend; die KI-Übersicht nennt sie.
+- Prüfung des Heizkosten-Ratgebers ergab Rechtsfehler: (1) „Die Aufteilung muss … ausgewiesen werden (§ 8 CO2KostAufG)“: § 8 betrifft Nichtwohngebäude; richtig ist § 7 Abs. 3, das 3-%-Kürzungsrecht steht in § 7 Abs. 4. (2) „Eine reine Verbrauchsabrechnung … ist unzulässig und kann auch nicht per Mietvertrag ausgeschlossen werden“: Nach § 10 HeizkostenV darf ein höherer Verbrauchsanteil als 70 % vereinbart werden. (3) Die 15-%-Kürzung wurde für jeden Verstoß gegen die Verordnung genannt; § 12 Abs. 1 Satz 1 knüpft an eine nicht verbrauchsabhängige Abrechnung an. (4) Monatliche Verbrauchsinformation „seit Dezember 2021 … für Wasserzähler“: § 6a Abs. 1 Nr. 2 verlangt sie ab 1.1.2022 für Heizung und Warmwasser; das Fehlen löst selbst das 3-%-Kürzungsrecht aus (§ 12 Abs. 1 Satz 3), nicht nur „zusätzliche Ansprüche“. (5) „Häufigster Schlüssel 70/30“ und „Studien und Verbraucherzentralen gehen davon aus …“ ohne Beleg.
+
+### Rechtslage (Primärquellen, gesetze-im-internet.de, abgerufen 12.12.2026)
+
+§§ 4, 5, 6a, 7, 10, 12 HeizkostenV; §§ 5, 7, 8 CO2KostAufG und Anlage (Stufenmodell: Vermieteranteil 0 % unter 12 kg CO₂/m²/a bis 95 % ab 52 kg). § 4 Abs. 2 Satz 2 HeizkostenV: Will der Vermieter Messgeräte mieten, muss er das vorher mit den Kosten mitteilen; widerspricht die Mehrheit der Nutzer innerhalb eines Monats, ist die Anmietung unzulässig. DMB-Betriebskostenspiegel unverändert (2,67 €/m², Abrechnungsjahr 2024; mieterbund.de, abgerufen 12.12.2026). BGH-Pressemitteilungen 241/2026 bis 248/2026 (04.–11.12.2026): nichts zu Betriebskosten.
+
+### Änderungen
+
+1. **Heizkosten-Kürzungs-Check** (`src/config/werkzeuge.js`, URL unverändert): Suchtitel „Heizkosten 3 % kürzen? Fernablesbare Zähler ab 2027“, neue Beschreibung mit Frist 31.12.2026 und 15 %. Abschnitt „Ab 2027 wird es strenger“ um die Angabe ergänzt, ab welcher Abrechnung das gilt. Neue Abschnitte: „Woran du erkennst, ob deine Zähler fernablesbar sind“ (§ 5 Abs. 2 Satz 2, § 6a Abs. 1 Nr. 2), „Rechenbeispiel: 3 Prozent wovon?“ (mit ausdrücklich angenommenen Werten), „Muss ich den Zählertausch dulden, und wer zahlt?“ (§ 4 Abs. 2, § 7 Abs. 2). Zwei neue Fragen mit FAQPage-Markup.
+2. **Heizkosten-Ratgeber** (`src/artikel.js`, URL unverändert): Korrekturen (1) bis (5) oben; neuer Abschnitt „Fernablesbare Zähler: Frist 31. Dezember 2026 und 3 Prozent Kürzung“; Fragenblock mit 3 Fragen (FAQPage-Markup); Überschrift mit {JAHR} statt fester 2026; Teaser ohne unbelegte Häufigkeitsaussage; `aktualisiert: "Dezember 2026"`. Quellen ergänzt: §§ 4, 5, 6a, 7, 10 HeizkostenV, § 7 CO2KostAufG und Anlage; § 8 CO2KostAufG entfernt (nicht mehr zitiert). Suchtitel unverändert.
+
+### Nicht geändert / offen
+
+Startseite, Preise, Rechtstexte, Kaufablauf unverändert. Reddit war nicht erreichbar (der eingebaute Browser sperrt reddit.com, die Websuche mit Beschränkung auf reddit.com wurde abgelehnt); keine Spiegelseiten genutzt. Die Jahresauswahl im Kürzungs-Check endet bei 2027; vor dem Jahreswechsel 2027/28 erweitern.
+
+### Geprüft
+
+`npm run check` grün (33 Seiten, 0 Verstöße; 72 Konstellationen, 0 Verletzungen; 31 Eingaben).
+
 ## 11.12.2026 — Ratgeber: Quellen verlinkt, dünne Artikel ausgebaut, Titel nach Suchanfragen
 
 ### Anlass (Daten vom 11.12.2026)

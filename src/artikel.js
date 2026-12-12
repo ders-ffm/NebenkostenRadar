@@ -1139,26 +1139,42 @@ const ARTIKEL_ROH = [
       id: "heizkostenabrechnung-vermieterfehler-2026-leitfaden",
       quellen: [
         { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 4 HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__4.html" },
+        { titel: "§ 5 HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__5.html" },
+        { titel: "§ 6a HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__6a.html" },
+        { titel: "§ 7 HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__7.html" },
+        { titel: "§ 10 HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__10.html" },
         { titel: "§ 12 HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__12.html" },
         { titel: "§ 5 CO2KostAufG, Kohlendioxidkostenaufteilungsgesetz (CO2KostAufG) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/co2kostaufg/__5.html" },
-        { titel: "§ 8 CO2KostAufG, Kohlendioxidkostenaufteilungsgesetz (CO2KostAufG) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/co2kostaufg/__8.html" },
+        { titel: "§ 7 CO2KostAufG, Kohlendioxidkostenaufteilungsgesetz (CO2KostAufG) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/co2kostaufg/__7.html" },
+        { titel: "Anlage CO2KostAufG (Stufenmodell), Kohlendioxidkostenaufteilungsgesetz (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/co2kostaufg/anlage.html" },
         { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
       ],
       seoTitel: "Heizkostenabrechnung: 6 Fehler, die Mieter Geld kosten",
       metaBeschreibung: "Verpasste Frist, falscher Verteilerschlüssel, CO₂-Kosten voll umgelegt: 6 typische Fehler in der Heizkostenabrechnung und wie Sie darauf reagieren.",
       titelKurz: "Heizkostenabrechnung: typische Fehler",
-      titel: "Heizkostenabrechnung 2026: Die häufigsten Fehler der Vermieter und wie Sie als Mieter reagieren",
-      teaser: "Nach Schätzung des Deutschen Mieterbunds enthält ein erheblicher Teil der Heizkostenabrechnungen Fehler, die Mieter bares Geld kosten. Dieser Leitfaden zeigt die typischen Stolperfallen 2026 und erklärt, wie Sie Ihre Abrechnung Schritt für Schritt prüfen.",
+      titel: "Heizkostenabrechnung {JAHR}: Typische Fehler der Vermieter und wie Sie als Mieter reagieren",
+      teaser: "Verpasste Frist, falscher Verteilerschlüssel, fehlende CO₂-Aufteilung, alte Zähler: Dieser Leitfaden zeigt typische Fehler in der Heizkostenabrechnung, wann Sie 15 oder 3 Prozent kürzen dürfen und was die Frist für fernablesbare Zähler zum 31. Dezember 2026 bedeutet.",
       datum: "Juli 2026",
       lesezeit: "8 Min.",
       bild: "/artikelbilder/heizkostenabrechnung-vermieterfehler-2026-leitfaden.jpg",
       bildAlt: "Weißer Heizkörper an einer Zimmerwand",
+      aktualisiert: "Dezember 2026",
+      // Fragenblock (SEO-Lauf 12.12.2026): Medienwelle zur Nachrüstfrist
+      // 31.12.2026 (KI-Übersicht bei google.de für "heizkosten 3 prozent
+      // kürzen", abgerufen 12.12.2026). Rechtsgrundlagen am 12.12.2026 auf
+      // gesetze-im-internet.de geprüft.
+      faq: [
+        { frage: "Wann darf ich die Heizkostenabrechnung kürzen?", antwort: "Um 15 Prozent, wenn nicht nach Verbrauch abgerechnet wird (§ 12 Abs. 1 Satz 1 HeizkostenV). Um 3 Prozent, wenn vorgeschriebene fernablesbare Zähler fehlen (§ 12 Abs. 1 Satz 2) oder Pflichtinformationen nach § 6a fehlen, etwa der grafische Vorjahresvergleich (§ 12 Abs. 1 Satz 3). Ebenfalls um 3 Prozent, wenn die Aufteilung der CO₂-Kosten nicht ausgewiesen ist (§ 7 Abs. 4 CO2KostAufG). Teilen Sie dem Vermieter die Kürzung mit Begründung mit." },
+        { frage: "Ab wann gilt die Pflicht für fernablesbare Zähler?", antwort: "Für Geräte, die nach dem 1. Dezember 2021 eingebaut wurden, gilt sie schon jetzt. Ältere Geräte müssen bis zum 31. Dezember 2026 nachgerüstet oder ausgetauscht sein (§ 5 Abs. 3 HeizkostenV). Bei Abrechnung nach Kalenderjahr ist die erste Abrechnung, die Sie wegen alter Geräte um 3 Prozent kürzen können, die über 2027." },
+        { frage: "Welchen Anteil der CO₂-Kosten trägt der Vermieter?", antwort: "Das richtet sich nach dem CO₂-Ausstoß des Gebäudes pro Quadratmeter Wohnfläche und Jahr. In zehn Stufen trägt der Vermieter zwischen 0 Prozent (unter 12 kg) und 95 Prozent (ab 52 kg) der CO₂-Kosten (§ 5 CO2KostAufG mit Anlage)." },
+      ],
       kategorie: "Mietrecht",
       keywords: [],
       inhalt: [
         {
                 "typ": "intro",
-                "text": "Jedes Jahr flattert sie ins Haus: die Heizkostenabrechnung. Und jedes Jahr sorgt sie für Kopfschmerzen, nicht nur wegen der Höhe der Nachzahlung, sondern weil sich in vielen Abrechnungen handfeste Fehler verstecken. Studien und Verbraucherzentralen gehen davon aus, dass ein erheblicher Teil aller Abrechnungen fehlerhaft ist. Dieser Ratgeber erklärt verständlich, welche Fehler Vermieter 2026 am häufigsten machen und wie Sie als Mieter davon profitieren können."
+                "text": "Jedes Jahr flattert sie ins Haus: die Heizkostenabrechnung. Und jedes Jahr sorgt sie für Kopfschmerzen, nicht nur wegen der Höhe der Nachzahlung, sondern weil sich in vielen Abrechnungen handfeste Fehler verstecken. Wie oft das vorkommt, ist nicht unabhängig erhoben (dazu gleich mehr). Dieser Ratgeber erklärt, welche Fehler typisch sind, welche Kürzungsrechte Ihnen die Heizkostenverordnung und das CO₂-Kostenaufteilungsgesetz geben und wie Sie reagieren."
         },
         {
                 "typ": "h2",
@@ -1199,14 +1215,14 @@ const ARTIKEL_ROH = [
         {
                 "typ": "liste",
                 "items": [
-                        "Verbrauchsabhängige Abrechnung ist Pflicht: 50 bis 70 Prozent der Heiz- und Warmwasserkosten müssen nach erfasstem Verbrauch abgerechnet werden, der Rest nach Wohnfläche (§ 7 HeizkV)",
-                        "Eine reine Verbrauchsabrechnung oder eine reine Flächenabrechnung ist unzulässig und kann auch nicht per Mietvertrag ausgeschlossen werden",
-                        "Häufigster konkreter Schlüssel in der Praxis ist die 70/30-Aufteilung, die sparsames Heizen am stärksten belohnt"
+                        "Verbrauchsabhängige Abrechnung ist Pflicht: Mindestens 50 und höchstens 70 Prozent der Kosten für Heizung und Warmwasser werden nach erfasstem Verbrauch verteilt, der Rest nach Wohn- oder Nutzfläche (§ 7 Abs. 1, § 8 Abs. 1 HeizkostenV)",
+                        "In älteren Gebäuden mit Öl- oder Gasheizung, die die Wärmeschutzverordnung von 1994 nicht erfüllen und deren freiliegende Heizleitungen überwiegend gedämmt sind, müssen es genau 70 Prozent nach Verbrauch sein (§ 7 Abs. 1 Satz 2 HeizkostenV)",
+                        "Ein höherer Verbrauchsanteil als 70 Prozent darf vertraglich vereinbart werden (§ 10 HeizkostenV). Unzulässig ist es dagegen, ohne Ausnahmegrund nach § 11 HeizkostenV ganz auf die Verbrauchserfassung zu verzichten und nur nach Fläche abzurechnen"
                 ]
         },
         {
                 "typ": "hinweis",
-                "text": "Verstößt der Vermieter gegen die Vorgaben der Heizkostenverordnung, haben Sie ein Kürzungsrecht: Die Heizkostenabrechnung darf um pauschal 15 Prozent gekürzt werden und zwar unabhängig davon, ob Ihnen dadurch tatsächlich ein Nachteil entstanden ist. Dieses Recht ist in § 12 HeizkostenV verankert."
+                "text": "Wird gar nicht nach Verbrauch abgerechnet, etwa alles nach Wohnfläche, dürfen Sie Ihren Anteil an diesen Kosten um 15 Prozent kürzen, ohne einen konkreten Nachteil nachweisen zu müssen (§ 12 Abs. 1 Satz 1 HeizkostenV). Liegt dagegen nur der Verbrauchsanteil außerhalb von 50 bis 70 Prozent, ist die Verteilung fehlerhaft: Dann schulden Sie nur den Betrag, der sich bei richtiger Verteilung ergibt, und können eine berichtigte Abrechnung verlangen."
         },
         {
                 "typ": "h2",
@@ -1221,7 +1237,7 @@ const ARTIKEL_ROH = [
                 "items": [
                         "Seit dem 01.01.2023 muss die CO2-Abgabe nach dem CO2-Kostenaufteilungsgesetz zwischen Mieter und Vermieter aufgeteilt werden, abhängig vom energetischen Zustand des Gebäudes",
                         "§ 5 CO2KostAufG schreibt eine 10-Stufen-Tabelle vor: Bei sehr schlecht gedämmten Gebäuden trägt der Vermieter bis zu 95 Prozent der CO2-Kosten, bei energetisch sehr guten Gebäuden 0 Prozent",
-                        "Die Aufteilung muss in der Heizkostenabrechnung gesondert ausgewiesen werden (§ 8 CO2KostAufG)"
+                        "Der Vermieter muss in der Heizkostenabrechnung Ihren Anteil an den CO2-Kosten, die Einstufung des Gebäudes und die Berechnungsgrundlagen ausweisen (§ 7 Abs. 3 CO2KostAufG). Fehlt das, dürfen Sie Ihren Anteil an den Heizkosten um 3 Prozent kürzen (§ 7 Abs. 4 CO2KostAufG)"
                 ]
         },
         {
@@ -1242,7 +1258,29 @@ const ARTIKEL_ROH = [
         },
         {
                 "typ": "text",
-                "text": "Bei fernablesbaren Geräten gilt eine zusätzliche Informationspflicht: Seit Dezember 2021 müssen Vermieter bei fernablesbaren Heizkostenverteilern und Wasserzählern den Mietern monatlich eine Verbrauchsinformation bereitstellen. Fehlt diese monatliche Information dauerhaft, kann dies neben dem Kürzungsrecht nach § 12 HeizkV zusätzliche Ansprüche begründen. Bis Ende 2026 müssen zudem alle Messgeräte in Wohngebäuden auf fernauslesbare Technik umgerüstet sein: ein Punkt, der viele Vermieter aktuell noch beschäftigt."
+                "text": "Sind fernablesbare Zähler oder Heizkostenverteiler installiert, muss der Vermieter Ihnen seit dem 1. Januar 2022 jeden Monat eine Verbrauchsinformation für Heizung und Warmwasser mitteilen: Ihren Verbrauch im Vormonat in Kilowattstunden, den Vergleich mit Vormonat und Vorjahresmonat und mit einem Durchschnittsnutzer (§ 6a Abs. 1 Nr. 2, Abs. 2 HeizkostenV). Fehlen diese Informationen oder sind sie unvollständig, dürfen Sie Ihren Anteil an den Heiz- und Warmwasserkosten um 3 Prozent kürzen (§ 12 Abs. 1 Satz 3 HeizkostenV). Dasselbe gilt, wenn in der Jahresabrechnung der grafische Vergleich mit Ihrem witterungsbereinigten Vorjahresverbrauch fehlt (§ 6a Abs. 3 Satz 1 Nr. 5 HeizkostenV)."
+        },
+        {
+                "typ": "h2",
+                "text": "Fernablesbare Zähler: Frist 31. Dezember 2026 und 3 Prozent Kürzung"
+        },
+        {
+                "typ": "text",
+                "text": "Heizkostenverteiler, Wärmezähler und Warmwasserzähler, die nicht aus der Ferne ablesbar sind, müssen bis zum 31. Dezember 2026 nachgerüstet oder ausgetauscht werden (§ 5 Abs. 3 HeizkostenV). Fernablesbar ist ein Gerät, wenn es ohne Zugang zu Ihrer Wohnung abgelesen werden kann (§ 5 Abs. 2 Satz 2 HeizkostenV), etwa per Funk. Kommt jedes Jahr ein Ableser in die Wohnung oder werden Glasröhrchen an den Heizkörpern getauscht, ist die Ausstattung nicht fernablesbar. Ausnahmen gibt es nur, wenn die Umrüstung im Einzelfall technisch nicht möglich ist oder eine unbillige Härte wäre. Geräte, die nach dem 1. Dezember 2021 eingebaut wurden, müssen schon jetzt fernablesbar sein (§ 5 Abs. 2 Satz 1 HeizkostenV)."
+        },
+        {
+                "typ": "liste",
+                "items": [
+                        "Fehlt die vorgeschriebene fernablesbare Ausstattung, dürfen Sie Ihren Anteil an den Heiz- und Warmwasserkosten um 3 Prozent kürzen (§ 12 Abs. 1 Satz 2 HeizkostenV).",
+                        "Für ältere Geräte greift das erst für Abrechnungszeiträume nach dem Stichtag. Bei Abrechnung nach Kalenderjahr ist das zuerst die Abrechnung über 2027, die spätestens am 31. Dezember 2028 bei Ihnen sein muss (§ 556 Abs. 3 Satz 2 BGB). Die Abrechnung über 2026 können Sie wegen alter Geräte noch nicht kürzen, außer diese wurden nach dem 1. Dezember 2021 eingebaut.",
+                        "Die 3 Prozent beziehen sich auf Ihren Anteil an den Heiz- und Warmwasserkosten laut Abrechnung, nicht auf die Nachzahlung. Rechenbeispiel: Bei 1.200 Euro Anteil sind das 36 Euro.",
+                        "Den Einbau neuer Geräte müssen Sie dulden (§ 4 Abs. 2 Satz 1 HeizkostenV). Will der Vermieter die Geräte mieten statt kaufen, muss er das vorher mit den Kosten ankündigen. Widerspricht die Mehrheit der Nutzer innerhalb eines Monats, ist die Anmietung unzulässig (§ 4 Abs. 2 Satz 2 HeizkostenV). Miete, Ablesung und Verbrauchsinformationen darf er als Heizkosten umlegen (§ 7 Abs. 2 HeizkostenV).",
+                        "Kaltwasserzähler fallen nicht unter diese Pflicht der Heizkostenverordnung."
+                ]
+        },
+        {
+                "typ": "hinweis",
+                "text": "Ob Ihre Abrechnung eine der Kürzungen nach HeizkostenV oder CO2KostAufG auslöst, zeigt der kostenlose Heizkosten-Kürzungs-Check unter „Kostenlose Werkzeuge“ am Ende dieses Artikels in fünf Fragen."
         },
         {
                 "typ": "h2",
