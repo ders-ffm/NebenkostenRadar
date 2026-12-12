@@ -1,8 +1,15 @@
-name: Rechtsmonitor – Artikel Generator
+# STILLGELEGT am 12.12.2026 (Entscheidung Stefan): Neue Artikel entstehen
+# seit 12.12.2026 im SEO/GEO-Lauf (geplante Aufgabe, ein Artikel pro Lauf,
+# mit Primärquellen und Review per Pull Request).
+# Grund: scripts/rechtsmonitor.mjs fügte Artikel bei "const ARTIKEL = ["
+# ein; die Zeile heißt seit 19.09.2026 "const ARTIKEL_ROH = [". Die Läufe am
+# 01.10., 01.11. und 02.12.2026 haben deshalb Artikel per Claude-API
+# schreiben lassen, die nirgends gespeichert wurden (Workflow trotzdem grün).
+# Außerdem hätte die Themenliste Dubletten erzeugt. Der Zeitplan ist
+# entfernt; ein manueller Start bricht im Skript sofort ab.
+name: Rechtsmonitor – Artikel Generator (stillgelegt)
 
 on:
-  schedule:
-    - cron: '0 8 1 * *'
   workflow_dispatch:
 
 jobs:
