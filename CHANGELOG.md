@@ -16,6 +16,7 @@ Stefan (12.12.2026): „Rechtsmonitor soll weiterhin Workflow haben.“ Der alte
   - Meldung als GitHub-Issue (Labels `rechtsmonitor`, bei wichtigen Funden zusätzlich `manuelle-pruefung-noetig`); gleichlautende offene Meldungen werden kommentiert statt doppelt angelegt. Nicht erreichbare Quellen werden ebenfalls gemeldet, nicht still übergangen. Ändert nichts, ruft keine KI auf.
   - Neue Stand-Datei `scripts/rechtsmonitor-stand.json` (legt der erste Lauf an).
 - `.github/workflows/rechtsmonitor.yml`: wöchentlich montags 05:23 UTC und von Hand; schreibt die Stand-Datei zurück (`contents: write`). Die Stand-Datei löst keinen IndexNow-Lauf aus (Pfadfilter), aber einen Vercel-Build.
+- Nachtrag (Commit e65a86a): Der erste Lauf erreichte bundesgerichtshof.de nicht (aus GitHub Actions „fetch failed“, Ursache laut zweitem Lauf ECONNRESET; Issue #25). Ausweichquelle ergänzt: RSS-Feed der BGH-Entscheidungen auf rechtsprechung-im-internet.de; gemeldet werden dort neue Entscheidungen des VIII. Zivilsenats, weil der Feed kein Thema nennt. Fehlermeldungen enthalten jetzt die technische Ursache. Manueller Lauf #20 (12.12.2026) erfolgreich: Gesetze 21/21, BGH über Ausweichquelle (274 Einträge als Ausgangsstand), 0 Treffer. Issue #25 geschlossen.
 
 ## 12.12.2026 (3) — Alter Artikel-Generator stillgelegt; neue Artikel ab jetzt im SEO/GEO-Lauf
 
