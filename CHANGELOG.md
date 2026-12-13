@@ -2,6 +2,14 @@
 
 Alle wesentlichen Änderungen an diesem Projekt, mit Datum und Begründung. Dient der Nachvollziehbarkeit, damit auch ohne KI-Unterstützung verstanden werden kann, warum etwas so ist, wie es ist.
 
+## 13.12.2026 — BGH-Quellen geprüft und verlinkt, Indexierung beantragt
+
+Alle 11 in den Ratgeber-Artikeln zitierten BGH-Aktenzeichen in der Entscheidungsdatenbank des Bundesgerichtshofs (bundesgerichtshof.de, Filter „Aktenzeichen“) nachgeschlagen: VIII ZR 78/05 (08.03.2006), VIII ZR 167/03 (07.04.2004), VIII ZR 112/10 (17.11.2010), VIII ZR 107/08 (21.01.2009), VIII ZR 159/05 (31.05.2006), VIII ZR 103/06 (20.09.2006), VIII ZR 128/08 (08.04.2009), VIII ZR 107/20 (10.11.2021), VIII ZR 33/15 (10.02.2016), VIII ZR 6/24 (20.05.2026), VIII ZR 9/14 (10.12.2014). Alle existieren, alle im Text genannten Daten stimmen mit der Datenbank überein. Geprüft wurden Existenz und Datum, nicht der Volltext der Entscheidungen.
+
+Die BGH-Einträge im Feld `quellen` tragen jetzt das Datum und verlinken auf die Trefferseite der BGH-Datenbank (die direkten PDF-Adressen sind ohne Sitzungsparameter nicht stabil abrufbar).
+
+In der Search Console wurde am 13.12.2026 die Indexierung für 11 überarbeitete Artikel beantragt (Tageskontingent danach erschöpft); /ratgeber/kabelanschluss-nicht-umlagefaehig war bis dahin „gecrawlt – zurzeit nicht indexiert“.
+
 ## 13.12.2026 — SEO/GEO-Wochenlauf: neuer Ratgeber „Heizkostenabrechnung prüfen“
 
 ### Anlass (Daten vom 13.12.2026)
