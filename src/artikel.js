@@ -94,8 +94,161 @@ const VERS_QM = euroDE(BUSINESS.RICHTWERTE.versicherungen, 2);
 const VERS_70_JAHR = euroDE(BUSINESS.RICHTWERTE.versicherungen * 70 * 12, 0);
 const GESAMT_QM = euroDE(BUSINESS.RICHTWERTE.gesamt, 2);
 const GESAMT_70_JAHR = euroDE(BUSINESS.RICHTWERTE.gesamt * 70 * 12, 0);
+// Heizung und Warmwasser nach Wohnungsgröße (SEO/GEO-Lauf 13.12.2026) für
+// den Artikel "Heizkostenabrechnung prüfen". Aus BUSINESS.RICHTWERTE, damit
+// eine neue DMB-Ausgabe automatisch ankommt. Reine Multiplikation.
+function heizTabelle() {
+  const d = BUSINESS.RICHTWERTE.heizung_warmwasser;
+  const m = BUSINESS.RICHTWERTE.heizung_max;
+  const kopf = ["Fläche", "Ø Monat", "Ø Jahr", "Spitzenwert Jahr"];
+  const zeilen = [50, 70, 90].map(qm => [qm + "\u00A0m²", euroDE(d * qm, 2), euroDE(d * qm * 12, 0), euroDE(m * qm * 12, 0)]);
+  return [kopf, ...zeilen];
+}
 
 const ARTIKEL_ROH = [
+    // ─────────────────────────────────────────────────────────────────────
+    // NEUER ARTIKEL "Heizkostenabrechnung prüfen", SEO/GEO-Lauf 13.12.2026.
+    //
+    // LÜCKE (Search Console, 3 Monate bis 11.12.2026): "heizkostenabrechnung
+    // prüfen" Ø Position 89, "heizkostenabrechnung prüfen kostenlos" 82,
+    // "widerspruch heizkostenabrechnung" 5 Impressionen, Position 55,4. Es gab
+    // keine eigene Seite dazu, nur den Fehler-Leitfaden. google.de am
+    // 13.12.2026 für "heizkostenabrechnung prüfen": vorn verbraucherzentrale.de,
+    // heizspiegel.de (co2online), nebenkostenpro.de, adac.de, dmb-hannover.de,
+    // senercon.de, mieterbund.de, heizkostenchecker.de, alle mit eigener
+    // Prüf-Anleitung; Anzeigen mineko.de, co2online.de. Wir nicht auf Seite 1.
+    //
+    // ABGRENZUNG zum Fehler-Leitfaden (heizkostenabrechnung-vermieterfehler-
+    // 2026-leitfaden): Der Leitfaden erklärt typische Fehler und Kürzungsrechte,
+    // dieser Artikel führt in der Reihenfolge der Abrechnung durch die
+    // Prüfung (Geltungsbereich, Kostenposten nach § 7 Abs. 2, Aufteilung
+    // Heizung/Warmwasser, Verteilung, Schätzung, Nutzerwechsel, Pflicht-
+    // angaben) und verweist für Kürzungen und CO₂ auf den Leitfaden.
+    //
+    // RECHTSGRUNDLAGEN am 13.12.2026 auf gesetze-im-internet.de gelesen:
+    // §§ 1, 6, 6a, 7, 8, 9, 9a, 9b, 10, 11, 12 HeizkostenV; § 556, § 560 BGB;
+    // § 1 BetrKV; § 7 CO2KostAufG. Durchschnittswerte aus BUSINESS.RICHTWERTE.
+    // ─────────────────────────────────────────────────────────────────────
+    {
+      id: "heizkostenabrechnung-pruefen",
+      quellen: [
+        { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
+        { titel: "§ 560 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__560.html" },
+        { titel: "§ 1 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__1.html" },
+        { titel: "§ 1 HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__1.html" },
+        { titel: "§ 6 HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__6.html" },
+        { titel: "§ 6a HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__6a.html" },
+        { titel: "§ 7 HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__7.html" },
+        { titel: "§ 8 HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__8.html" },
+        { titel: "§ 9 HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__9.html" },
+        { titel: "§ 9a HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__9a.html" },
+        { titel: "§ 9b HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__9b.html" },
+        { titel: "§ 10 HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__10.html" },
+        { titel: "§ 11 HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__11.html" },
+        { titel: "§ 12 HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__12.html" },
+        { titel: "§ 7 CO2KostAufG, Kohlendioxidkostenaufteilungsgesetz (CO2KostAufG) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/co2kostaufg/__7.html" },
+        { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
+      ],
+      seoTitel: "Heizkostenabrechnung prüfen: Checkliste in 8 Schritten",
+      metaBeschreibung: "Heizkostenabrechnung kostenlos selbst prüfen: Frist, erlaubte Kosten, 50–70 % nach Verbrauch, geschätzte Werte, Pflichtangaben und CO₂-Aufteilung. Mit Paragrafen und Durchschnittswerten.",
+      titelKurz: "Heizkostenabrechnung prüfen",
+      titel: "Heizkostenabrechnung prüfen: Schritt für Schritt durch Ihre Abrechnung",
+      teaser: "Von der Frist über die erlaubten Kostenposten bis zum Verbrauchsanteil: In acht Schritten prüfen Sie Ihre Heizkostenabrechnung selbst, mit der jeweiligen Vorschrift der Heizkostenverordnung und Vergleichswerten des Deutschen Mieterbunds.",
+      datum: "Dezember 2026",
+      lesezeit: "8 Min.",
+      bild: "/artikelbilder/heizkostenabrechnung-pruefen.jpg",
+      bildAlt: "Grafik: Checkliste mit Häkchen neben einem Heizkörper, dazu der Verbrauchsanteil 50 bis 70 Prozent",
+      kategorie: "Mietrecht",
+      keywords: ["Heizkostenabrechnung prüfen", "Heizkostenabrechnung prüfen kostenlos", "Heizkostenverordnung", "Verbrauchsanteil 50 bis 70 Prozent", "Widerspruch Heizkostenabrechnung"],
+      inhalt: [
+        { typ: "intro", text: "Die Heizkostenabrechnung ist meist der größte Posten der Nebenkosten und zugleich der am schwersten lesbare. Sie folgt aber festen Regeln: der Heizkostenverordnung (HeizkostenV) und, für die Frist, § 556 BGB. Wer die Abrechnung in der richtigen Reihenfolge durchgeht, erkennt in rund einer halben Stunde, ob etwas nicht stimmt. Diese Anleitung führt Sie Schritt für Schritt durch die Prüfung." },
+        { typ: "h2", text: "Kurz beantwortet" },
+        { typ: "liste", items: [
+          "Frist: Die Abrechnung muss spätestens zwölf Monate nach Ende des Abrechnungszeitraums bei Ihnen sein, sonst ist eine Nachforderung in der Regel ausgeschlossen (§ 556 Abs. 3 Satz 2 und 3 BGB).",
+          "Verteilung: Mindestens 50 und höchstens 70 Prozent der Heizkosten müssen nach Ihrem Verbrauch verteilt werden, der Rest nach Fläche (§ 7 Abs. 1 HeizkostenV). Ein höherer Verbrauchsanteil darf vereinbart werden (§ 10 HeizkostenV).",
+          "Kosten: Umlegen darf der Vermieter nur die in § 7 Abs. 2 HeizkostenV genannten Betriebskosten der Anlage, keine Reparaturen und keine Verwaltung (§ 1 Abs. 2 BetrKV).",
+          "Vergleich: Im Schnitt kosteten Heizung und Warmwasser laut Deutschem Mieterbund " + euroDE(RW.heizung_warmwasser, 2) + " pro m² und Monat (Abrechnungsjahr " + DMB_JAHR + ").",
+          "Einwände: spätestens zwölf Monate nach Zugang der Abrechnung (§ 556 Abs. 3 Satz 5 BGB). Belege dürfen Sie einsehen (§ 556 Abs. 4 BGB).",
+        ]},
+        { typ: "h2", text: "Was Sie für die Prüfung brauchen" },
+        { typ: "text", text: "Legen Sie die aktuelle Heizkostenabrechnung, die des Vorjahres und Ihren Mietvertrag nebeneinander. Die Heizkostenabrechnung ist oft ein eigenes Blatt des Messdienstes, das der Vermieter seiner Betriebskostenabrechnung beilegt. Notieren Sie das Datum, an dem die Abrechnung bei Ihnen angekommen ist: Davon hängen beide Fristen ab." },
+        { typ: "h2", text: "Schritt 1: Gilt die Heizkostenverordnung für Sie?" },
+        { typ: "text", text: "Die Heizkostenverordnung gilt, wenn eine zentrale Heizungs- oder Warmwasseranlage mehrere Wohnungen versorgt oder wenn Wärme oder Warmwasser gewerblich geliefert wird, etwa als Fernwärme (§ 1 Abs. 1 HeizkostenV). Heizen Sie mit einer eigenen Gasetagenheizung und rechnen direkt mit dem Versorger ab, gibt es keine Heizkostenabrechnung des Vermieters. Ausnahmen von der verbrauchsabhängigen Abrechnung gibt es nur in den Fällen des § 11 HeizkostenV, zum Beispiel für Gebäude mit einem Heizwärmebedarf unter 15 kWh pro m² und Jahr oder wenn die Verbrauchserfassung nur mit unverhältnismäßig hohen Kosten möglich wäre." },
+        { typ: "h2", text: "Schritt 2: Zeitraum und Zugang" },
+        { typ: "text", text: "Der Abrechnungszeitraum umfasst in der Regel zwölf Monate und muss zu Ihrer Mietzeit passen. Entscheidend ist, wann die Abrechnung bei Ihnen eingegangen ist, nicht das Datum auf dem Schreiben. Endet der Abrechnungszeitraum am 31. Dezember {VORJAHR}, muss die Abrechnung bis zum 31. Dezember {JAHR} bei Ihnen sein (§ 556 Abs. 3 Satz 2 BGB). Kommt sie später, kann der Vermieter keine Nachzahlung mehr verlangen, es sei denn, er hat die Verspätung nicht zu vertreten. Ein Guthaben muss er trotzdem auszahlen." },
+        { typ: "h2", text: "Schritt 3: Die Gesamtkosten der Heizanlage" },
+        { typ: "text", text: "Ganz oben steht, was die Heizung für das ganze Haus gekostet hat. Welche Posten dazugehören dürfen, legt § 7 Abs. 2 HeizkostenV fest:" },
+        { typ: "liste", items: [
+          "die verbrauchten Brennstoffe und ihre Lieferung, bei Wärmepumpen der Strom zur Wärmeerzeugung,",
+          "der Betriebsstrom, etwa für Brenner und Umwälzpumpe,",
+          "Bedienung, Überwachung und Pflege der Anlage, die regelmäßige Prüfung durch eine Fachkraft sowie die Reinigung der Anlage und des Heizraums,",
+          "die Messungen nach dem Bundes-Immissionsschutzgesetz,",
+          "Miete oder Kauf, Eichung und Ablesung der Messgeräte sowie die Kosten der Abrechnung und der Verbrauchsinformationen.",
+        ]},
+        { typ: "text", text: "Bei Fernwärme tritt an die Stelle der Brennstoffkosten das Entgelt für die Wärmelieferung (§ 7 Abs. 4 HeizkostenV). Nicht in die Heizkosten gehören Reparaturen und der Austausch defekter Teile (Instandhaltung) sowie Verwaltungskosten, denn beides sind keine Betriebskosten (§ 1 Abs. 2 BetrKV). Abgerechnet werden die verbrauchten Brennstoffe (§ 7 Abs. 2 HeizkostenV), bei Heizöl also nicht einfach die im Jahr gekaufte Menge. Nachvollziehbar wird das über Anfangsbestand, Zukäufe und Endbestand im Tank. Fehlen diese Angaben, ist das ein Grund, die Belege anzusehen." },
+        { typ: "h2", text: "Schritt 4: Aufteilung zwischen Heizung und Warmwasser" },
+        { typ: "text", text: "Erzeugt dieselbe Anlage Wärme und Warmwasser, müssen die Kosten zuerst auf beides aufgeteilt werden (§ 9 Abs. 1 HeizkostenV). Die Wärmemenge für das Warmwasser ist mit einem Wärmezähler zu messen. Nur wenn das einen unzumutbar hohen Aufwand bedeuten würde, darf sie mit einer Formel aus der Warmwassermenge berechnet werden, und nur in Ausnahmefällen pauschal nach der Wohnfläche (§ 9 Abs. 2 HeizkostenV). Steht in Ihrer Abrechnung eine Formel statt eines gemessenen Werts, fragen Sie nach dem Grund." },
+        { typ: "h2", text: "Schritt 5: Grundkosten und Verbrauchskosten" },
+        { typ: "text", text: "Danach werden die Heizkosten und die Warmwasserkosten jeweils in einen Grundanteil und einen Verbrauchsanteil geteilt. Nach Verbrauch müssen mindestens 50 und höchstens 70 Prozent verteilt werden, der Rest nach Wohn- oder Nutzfläche (§ 7 Abs. 1, § 8 Abs. 1 HeizkostenV). In älteren Gebäuden mit Öl- oder Gasheizung, die die Wärmeschutzverordnung von 1994 nicht erfüllen und deren freiliegende Heizleitungen überwiegend gedämmt sind, sind es genau 70 Prozent (§ 7 Abs. 1 Satz 2 HeizkostenV)." },
+        { typ: "liste", items: [
+          "Vergleichen Sie den Schlüssel mit dem Vorjahr. Der Vermieter darf ihn nur aus den in § 6 Abs. 4 HeizkostenV genannten Gründen und nur mit Wirkung zum Beginn eines Abrechnungszeitraums ändern.",
+          "Wird gar nicht nach Verbrauch abgerechnet, etwa alles nach Wohnfläche, dürfen Sie Ihren Anteil um 15 Prozent kürzen (§ 12 Abs. 1 Satz 1 HeizkostenV).",
+          "Prüfen Sie, ob die Wohnfläche für den Grundanteil mit Ihrem Mietvertrag übereinstimmt.",
+        ]},
+        { typ: "h2", text: "Schritt 6: Ihre Verbrauchswerte" },
+        { typ: "text", text: "Auf dem Einzelblatt stehen Ihre Zähler oder Heizkostenverteiler mit Nummer, Raum und Ablesewert. Stimmen Anzahl und Räume mit Ihrer Wohnung überein? Steht bei einem Wert „geschätzt“, gilt § 9a HeizkostenV: Schätzen darf der Vermieter nur, wenn ein Gerät ausgefallen ist oder der Verbrauch aus anderen zwingenden Gründen nicht erfasst werden konnte. Grundlage ist dann Ihr Verbrauch in vergleichbaren Zeiträumen, der Verbrauch vergleichbarer Räume oder der Durchschnitt des Hauses. Betrifft die Schätzung mehr als 25 Prozent der Fläche im Haus, müssen die Kosten insgesamt nach Fläche verteilt werden (§ 9a Abs. 2 HeizkostenV)." },
+        { typ: "text", text: "Sind Sie im Abrechnungszeitraum ein- oder ausgezogen, muss der Vermieter eine Zwischenablesung vornehmen und die Verbrauchskosten danach aufteilen (§ 9b HeizkostenV). Ist Ihr Verbrauch gegenüber dem Vorjahr stark gestiegen, ohne dass sich an Ihrem Heizverhalten etwas geändert hat, lohnt ein Blick auf die Ablesewerte beider Jahre." },
+        { typ: "h2", text: "Schritt 7: Pflichtangaben und CO₂-Kosten" },
+        { typ: "text", text: "Beruht die Abrechnung auf gemessenem Verbrauch oder auf Heizkostenverteilern, muss sie zusätzliche Informationen enthalten (§ 6a Abs. 3 HeizkostenV). Dazu gehören:" },
+        { typ: "liste", items: [
+          "der Anteil der eingesetzten Energieträger, bei Fernwärme auch die Treibhausgasemissionen und der Primärenergiefaktor des Netzes,",
+          "die erhobenen Steuern, Abgaben und Zölle,",
+          "die Entgelte für Messgeräte, Ablesung und Abrechnung,",
+          "Kontaktadressen von Verbraucherorganisationen oder Energieagenturen,",
+          "ein Vergleich mit einem Durchschnittsnutzer und ein grafischer Vergleich Ihres witterungsbereinigten Verbrauchs mit dem Vorjahr.",
+        ]},
+        { typ: "text", text: "Fehlen diese Angaben, dürfen Sie Ihren Anteil an den Heiz- und Warmwasserkosten um 3 Prozent kürzen (§ 12 Abs. 1 Satz 3 HeizkostenV). Enthält die Abrechnung CO₂-Kosten, muss sie außerdem ausweisen, welchen Anteil davon Sie tragen, wie das Gebäude eingestuft ist und wie gerechnet wurde (§ 7 Abs. 3 CO2KostAufG). Fehlt das, ist ebenfalls eine Kürzung um 3 Prozent möglich (§ 7 Abs. 4 CO2KostAufG)." },
+        { typ: "verweis", ziel: "heizkostenabrechnung-vermieterfehler-2026-leitfaden", text: "Wann welche Kürzung greift, wie der CO₂-Anteil des Vermieters berechnet wird und was ab 2027 für alte, nicht fernablesbare Zähler gilt, steht im Leitfaden zu typischen Fehlern in der Heizkostenabrechnung." },
+        { typ: "h2", text: "Schritt 8: Vergleich mit dem Durchschnitt und Vorauszahlungen" },
+        { typ: "text", text: "Teilen Sie Ihre Heiz- und Warmwasserkosten durch Ihre Wohnfläche und durch zwölf. Laut Betriebskostenspiegel des Deutschen Mieterbunds (" + DMB_STAND + ") lagen die Kosten für Heizung und Warmwasser im Schnitt bei " + euroDE(RW.heizung_warmwasser, 2) + " pro m² und Monat, in der Spitze bei " + euroDE(RW.heizung_max, 2) + ". Daraus ergeben sich diese Beträge:" },
+        { typ: "tabelle", zeilen: heizTabelle() },
+        { typ: "text", text: "Ein höherer Betrag ist kein Beweis für einen Fehler, denn Energieträger, Versorger und Zustand des Gebäudes unterscheiden sich stark. Er ist aber ein Anlass, die Belege anzusehen. Prüfen Sie zum Schluss, ob alle Vorauszahlungen, die Sie für Heizung und Warmwasser geleistet haben, richtig abgezogen sind." },
+        { typ: "tabelle", zeilen: [
+          ["Prüfpunkt", "Wo in der Abrechnung", "Vorschrift"],
+          ["Frist eingehalten", "Datum des Zugangs", "§ 556 Abs. 3 BGB"],
+          ["Nur erlaubte Kosten", "Gesamtkosten der Anlage", "§ 7 Abs. 2 HeizkostenV"],
+          ["Warmwasser gemessen", "Aufteilung Heizung/Warmwasser", "§ 9 HeizkostenV"],
+          ["50–70 % nach Verbrauch", "Verteilerschlüssel", "§§ 7, 8 HeizkostenV"],
+          ["Schätzung begründet", "Ablesewerte", "§ 9a HeizkostenV"],
+          ["Pflichtangaben vorhanden", "Zusatzblatt, Grafik", "§ 6a HeizkostenV"],
+          ["CO₂-Aufteilung ausgewiesen", "CO₂-Kosten", "§ 7 CO2KostAufG"],
+        ]},
+        { typ: "h2", text: "Fehler gefunden: So gehen Sie vor" },
+        { typ: "schritte", items: [
+          "Belege anfordern: Sie haben ein Recht auf Einsicht in die Rechnungen, etwa des Brennstofflieferanten und des Messdienstes (§ 556 Abs. 4 BGB). Der Vermieter darf sie auch elektronisch bereitstellen.",
+          "Einwände mitteilen: Nennen Sie jede beanstandete Position mit Betrag und Begründung. Die Einwände müssen spätestens zwölf Monate nach Zugang der Abrechnung beim Vermieter sein (§ 556 Abs. 3 Satz 5 BGB).",
+          "Unter Vorbehalt zahlen: Ein Widerspruch allein schiebt die Fälligkeit nicht auf. Wer unter Vorbehalt zahlt, vermeidet Verzug und kann zu viel Gezahltes zurückfordern.",
+          "Vorauszahlungen anpassen: Nach einer Abrechnung können beide Seiten die Vorauszahlungen in Textform auf eine angemessene Höhe anpassen (§ 560 Abs. 4 BGB). Das gilt auch, wenn Ihre Abrechnung ein hohes Guthaben ergibt.",
+        ]},
+        { typ: "verweis", ziel: "widerspruch-nebenkostenabrechnung", text: "Einen Musterbrief für Ihre Einwände und die Fristen im Detail finden Sie im Ratgeber zum Widerspruch gegen die Nebenkostenabrechnung." },
+        { typ: "verweis", ziel: "belegeinsicht-nebenkostenabrechnung-verlangen", text: "Wie Sie die Belege anfordern und was der Vermieter vorlegen muss, steht im Ratgeber zur Belegeinsicht." },
+        { typ: "hinweis", text: "Dieser Artikel erklärt die allgemeine Rechtslage und ersetzt keine Rechtsberatung im Einzelfall. Bei hohen Beträgen oder Streit mit dem Vermieter helfen ein Mieterverein oder eine Anwältin für Mietrecht." },
+        { typ: "cta", text: "NebenkostenRadar prüft Ihre Nebenkosten- und Heizkostenabrechnung gegen die Heizkostenverordnung, die CO₂-Aufteilung, die Fristen und den Betriebskostenspiegel. Die Basisanalyse ist kostenlos." },
+      ],
+      // Preis 12,99 € in Frage 2: bei Preisänderung (src/config/business.js,
+      // PREIS_VOLL) hier mitziehen.
+      // Fragenblock: Fragen aus "Weitere Fragen" bei google.de für
+      // "heizkostenabrechnung prüfen" (13.12.2026) und den Suchanfragen
+      // "heizkostenabrechnung prüfen kostenlos", "widerspruch heizkosten-
+      // abrechnung" (Search Console, 3 Monate bis 11.12.2026).
+      faq: [
+        { frage: "Wie kann ich meine Heizkostenabrechnung selbst prüfen?", antwort: "Gehen Sie in dieser Reihenfolge vor: Zugang innerhalb von zwölf Monaten nach Ende des Abrechnungszeitraums (§ 556 Abs. 3 BGB), nur erlaubte Kosten der Anlage (§ 7 Abs. 2 HeizkostenV), Aufteilung zwischen Heizung und Warmwasser (§ 9), 50 bis 70 Prozent nach Verbrauch (§§ 7, 8), Ihre Ablesewerte und eventuelle Schätzungen (§ 9a), Pflichtangaben und CO₂-Aufteilung (§ 6a HeizkostenV, § 7 CO2KostAufG), dann der Vergleich mit dem Durchschnitt und der Abzug Ihrer Vorauszahlungen." },
+        { frage: "Wo kann man eine Heizkostenabrechnung kostenlos prüfen lassen?", antwort: "Selbst prüfen kostet nichts: Mit der Anleitung oben und den Belegen, die Sie einsehen dürfen (§ 556 Abs. 4 BGB). Für Mitglieder prüfen Mietervereine die Abrechnung, dafür fällt ein Mitgliedsbeitrag an. Eine Rechtsschutzversicherung übernimmt die Prüfung je nach Vertrag. Bei NebenkostenRadar ist die Basisanalyse kostenlos, der Bericht mit Musterbrief kostet einmalig 12,99 Euro." },
+        { frage: "Wann ist eine Heizkostenabrechnung ungültig?", antwort: "Formell unwirksam ist sie, wenn Mindestangaben fehlen: die Gesamtkosten, der Verteilerschlüssel, die Berechnung Ihres Anteils oder der Abzug Ihrer Vorauszahlungen. Kommt sie später als zwölf Monate nach Ende des Abrechnungszeitraums, kann der Vermieter in der Regel keine Nachzahlung mehr verlangen (§ 556 Abs. 3 Satz 3 BGB). Inhaltliche Fehler, etwa ein falscher Verteilerschlüssel, machen sie nicht ungültig, sondern führen zu einer Korrektur." },
+        { frage: "Was tun, wenn die Heizkostenabrechnung extrem hoch ist?", antwort: "Vergleichen Sie Ihre Kosten pro m² und Monat mit dem Vorjahr und mit dem Durchschnitt des Deutschen Mieterbunds (" + euroDE(RW.heizung_warmwasser, 2) + "). Prüfen Sie, ob Werte geschätzt wurden und ob die Brennstoffmenge plausibel ist. Fordern Sie die Belege an, zahlen Sie im Zweifel unter Vorbehalt und passen Sie die Vorauszahlungen an (§ 560 Abs. 4 BGB)." },
+        { frage: "Wie lange kann ich der Heizkostenabrechnung widersprechen?", antwort: "Ihre Einwände müssen dem Vermieter spätestens bis zum Ablauf des zwölften Monats nach Zugang der Abrechnung vorliegen (§ 556 Abs. 3 Satz 5 BGB). Eine bestimmte Form schreibt das Gesetz nicht vor; wichtig ist, dass Sie den rechtzeitigen Zugang nachweisen können." },
+      ],
+    },
     // ─────────────────────────────────────────────────────────────────────
     // ZIELSEITE "Nebenkostenabrechnung prüfen lassen", angelegt 25.09.2026.
     //
@@ -1196,6 +1349,12 @@ const ARTIKEL_ROH = [
                 "typ": "text",
                 "text": "Verlässliche, unabhängig geprüfte Statistiken dazu gibt es nicht. Der Deutsche Mieterbund schätzt, dass etwa jede zweite Abrechnung Fehler enthält, eine veröffentlichte Methodik zu dieser Zahl gibt es allerdings nicht. Wichtig für Sie: Nicht jeder Fehler ist böswillig, oft entstehen Ungenauigkeiten schlicht durch die komplizierte Rechtslage, die sich in den letzten Jahren durch CO2-Kostenaufteilung, neue Zählerpflichten und Änderungen bei den Nebenkosten spürbar verschärft hat."
         },
+        // SEO/GEO-Lauf 13.12.2026: Verweis auf die neue Prüf-Anleitung.
+        {
+                "typ": "verweis",
+                "ziel": "heizkostenabrechnung-pruefen",
+                "text": "Sie möchten Ihre Abrechnung von oben nach unten durchgehen, nicht nur nach Fehlern suchen? Die Anleitung „Heizkostenabrechnung prüfen“ führt in acht Schritten durch alle Posten."
+        },
         {
                 "typ": "h2",
                 "text": "Fehler 1: Die 12-Monats-Frist wird nicht eingehalten"
@@ -1777,6 +1936,7 @@ const ARTIKEL_ROH = [
         // Kostenarten (Gartenpflege bisher ohne interne Verlinkung).
         { typ: "verweis", ziel: "gartenpflege-nebenkostenabrechnung", text: "Einzelne Kostenarten im Detail: Was bei der Gartenpflege umlagefähig ist und was sie im Schnitt pro Quadratmeter kostet." },
         { typ: "verweis", ziel: "muellgebuehren-und-abfallentsorgung-als-betriebskosten-2026", text: "Müllgebühren: Ob nach Personen oder Fläche verteilt wird und was im Schnitt normal ist." },
+        { typ: "verweis", ziel: "heizkostenabrechnung-pruefen", text: "Heizung und Warmwasser, der größte Posten: Wie Sie die Heizkostenabrechnung Schritt für Schritt prüfen und mit dem Durchschnitt vergleichen." },
 
         { typ: "h2", text: "Die Grenzen des Betriebskostenspiegels, ehrlich betrachtet" },
         { typ: "text", text: "Der DMB-Betriebskostenspiegel ist ein bundesweiter Durchschnitt. Er unterscheidet nicht nach Region, Gebäudegröße oder Ausstattung. Das macht ihn zu einem guten ersten Anhaltspunkt, aber zu einem schlechten Beweismittel und wer ihn als Beweis benutzt, verliert im Zweifel die Diskussion mit dem Vermieter." },

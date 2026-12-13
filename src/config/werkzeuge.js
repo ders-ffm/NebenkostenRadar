@@ -179,6 +179,13 @@ const WERKZEUGE_ROH = [
         h2: "Muss ich den Zählertausch dulden, und wer zahlt?",
         text: () => "Ja, den Einbau von Geräten zur Verbrauchserfassung musst du dulden (§ 4 Abs. 2 Satz 1 HeizkostenV). Will der Vermieter die neuen Geräte mieten statt kaufen, muss er das vorher mit den entstehenden Kosten ankündigen. Widerspricht die Mehrheit der Nutzer innerhalb eines Monats nach Zugang dieser Mitteilung, ist die Anmietung unzulässig (§ 4 Abs. 2 Satz 2 HeizkostenV). Kosten für Miete, Ablesung, Abrechnung und die monatlichen Verbrauchsinformationen darf er als Heizkosten umlegen (§ 7 Abs. 2 HeizkostenV).",
       },
+      {
+        // SEO/GEO-Lauf 13.12.2026: interne Verlinkung von dieser Seite
+        // (Ø Position 6,9) auf die neue Prüf-Anleitung.
+        h2: "Die ganze Heizkostenabrechnung prüfen",
+        text: () => "Die Kürzungsrechte betreffen nur die Form. Ob die Beträge stimmen, zeigt erst die Prüfung der ganzen Abrechnung: erlaubte Kosten der Heizanlage, Aufteilung zwischen Heizung und Warmwasser, 50 bis 70 Prozent nach Verbrauch, geschätzte Werte und der Vergleich mit dem Durchschnitt. Eine Anleitung in acht Schritten steht im Ratgeber „Heizkostenabrechnung prüfen“.",
+        verweis: "heizkostenabrechnung-pruefen",
+      },
     ],
     faq: [
       { frage: "Muss ich dem Vermieter einen Fehler nachweisen, um zu kürzen?", antwort: "Nein. Die Kürzungsrechte knüpfen an formale Pflichten an: Fehlt die vorgeschriebene Angabe oder wird nicht nach Verbrauch abgerechnet, darfst du den Anteil kürzen. Du musst dem Vermieter mitteilen, warum." },
