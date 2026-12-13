@@ -2,6 +2,49 @@
 
 Alle wesentlichen Änderungen an diesem Projekt, mit Datum und Begründung. Dient der Nachvollziehbarkeit, damit auch ohne KI-Unterstützung verstanden werden kann, warum etwas so ist, wie es ist.
 
+## 13.12.2026 — SEO/GEO-Wochenlauf: neuer Ratgeber „Heizkostenabrechnung prüfen“
+
+### Anlass (Daten vom 13.12.2026)
+
+Search Console, 28 Tage (Daten bis 11.12.): 113 Klicks, 20.000 Impressionen, CTR 0,6 %, Ø Position 12 (12.12.: 116 / 20.200 / 0,6 % / 11,9; Referenz 11.12.: 115 / 20.200 / 0,6 % / 11,8). 3 Monate: 291 / 45.900 / 0,6 % / 10,3 (12.12.: 286 / 45.100 / 0,6 % / 10,4). Der Datenstand liegt nur einen Tag nach dem letzten Lauf; die Änderungen vom 11. und 12.12. sind noch nicht messbar, Titel und Beschreibungen wurden deshalb nicht angefasst.
+
+| Seite (28 Tage) | Klicks | Impr. | CTR | Ø Pos. |
+|---|---|---|---|---|
+| Müllgebühren | 25 | 5.176 | 0,5 % | 7,1 |
+| Fristen | 23 | 4.538 | 0,5 % | 7,1 |
+| Belegeinsicht | 19 | 1.775 | 1,1 % | 8,3 |
+| Betriebskostenspiegel | 8 | 2.542 | 0,3 % | 23,3 |
+| Widerspruch | 8 | 2.211 | 0,4 % | 9,3 |
+| Gartenpflege | 2 | 654 | 0,3 % | 51,9 |
+| Heizkosten-Kürzungs-Check | 3 | 283 | 1,1 % | 6,9 |
+| Heizkosten-Leitfaden (Fehler) | 0 | 133 | 0 % | 8,1 |
+| /nebenkostenabrechnung-pruefen | 3 | 123 | 2,4 % | 27,3 |
+
+Auffällig: Betriebskostenspiegel-Artikel weiter rückläufig (Ø Position 20.11.: 12,4; 04.12.: 19,0; jetzt 23,3), vor allem durch Varianten wie „nebenkosten pro qm 2024/2025“ (Position 50–60) und regionale Anfragen. Neue DMB-Ausgabe steht noch aus (mieterbund.de am 13.12.2026: weiter Abrechnungsjahr 2024, 2,67 €/m²); sie ist der naheliegende Hebel. Kaufabsicht unverändert weit hinten: „nebenkostenabrechnung prüfen“ 65,4, „… prüfen lassen“ 58,3, „… prüfen lassen online“ 56,3, „… prüfen lassen kostenlos“ 52,5. Funnel: keine neue Monatsauswertung seit Issue #16 (November).
+
+### Neuer Artikel: Heizkostenabrechnung prüfen (`/ratgeber/heizkostenabrechnung-pruefen`)
+
+- **Lücke:** Search Console, 3 Monate: „heizkostenabrechnung prüfen“ Ø Position 89, „heizkostenabrechnung prüfen kostenlos“ 82, „widerspruch heizkostenabrechnung“ 5 Impressionen bei Position 55,4; „wann kommt heizkostenabrechnung 2025“ 4 Impressionen. Es gab keine eigene Seite, nur den Fehler-Leitfaden. google.de am 13.12.2026 für „heizkostenabrechnung prüfen“: KI-Übersicht (Quellen co2online, nebenkostenpro.de, Verbraucherzentrale); organisch vorn verbraucherzentrale.de, heizspiegel.de, nebenkostenpro.de, adac.de, die-linke.de, dmb-hannover.de, senercon.de, mieterbund.de, heizkostenchecker.de, alle mit eigener Anleitung; Anzeigen mineko.de, co2online.de. Wir nicht auf Seite 1. Saison: Heizkosten (Dezember bis Februar).
+- **Abgrenzung:** Der Fehler-Leitfaden behandelt typische Fehler und Kürzungsrechte. Der neue Artikel führt in der Reihenfolge der Abrechnung durch die Prüfung: Geltungsbereich (§§ 1, 11 HeizkostenV), Frist (§ 556 Abs. 3 BGB), erlaubte Kosten der Anlage (§ 7 Abs. 2, 4 HeizkostenV; § 1 Abs. 2 BetrKV), Aufteilung Heizung/Warmwasser (§ 9), Verteilung 50–70 % und Änderung des Schlüssels (§§ 6 Abs. 4, 7, 8, 10, 12 Abs. 1 Satz 1), Schätzung und Nutzerwechsel (§§ 9a, 9b), Pflichtangaben und CO₂ (§ 6a Abs. 3, § 12 Abs. 1 Satz 3 HeizkostenV; § 7 Abs. 3, 4 CO2KostAufG), Vergleich mit dem DMB-Durchschnitt (Tabelle aus `BUSINESS.RICHTWERTE`, `heizTabelle()`), Vorgehen bei Fehlern (§ 556 Abs. 3 Satz 5, Abs. 4; § 560 Abs. 4 BGB). Für Kürzungen und CO₂ verweist er auf den Leitfaden.
+- Fragenblock mit 5 Fragen aus „Weitere Fragen“ bei google.de und den Suchanfragen oben (FAQPage-Markup). Rund 1.850 Wörter einschließlich Fragen. Alle Vorschriften am 13.12.2026 auf gesetze-im-internet.de gelesen. Keine BGH-Aktenzeichen, keine eigenen Zahlen außer den DMB-Werten.
+- Titelbild selbst erzeugt (Playwright, 1200 × 630, 29 KB, Farben aus `theme.js`, keine Personen, keine Marken).
+
+### Weitere Änderungen
+
+1. **Interne Verlinkung auf den neuen Artikel** aus dem Heizkosten-Leitfaden (nach dem Einleitungsteil), dem Betriebskostenspiegel-Artikel (bei den Detailartikeln) und dem Heizkosten-Kürzungs-Check (`src/config/werkzeuge.js`, neuer Abschnitt „Die ganze Heizkostenabrechnung prüfen“). Grund: Der Kürzungs-Check steht auf Ø Position 6,9 und ist die stärkste Heizkosten-Seite; ein neuer Artikel ohne interne Links wird langsamer gefunden. Titel und Beschreibungen dieser Seiten unverändert.
+
+### Rechtslage
+
+Keine offenen Issues des Rechtsmonitors (letzter Lauf 12.12.2026: 21/21 Vorschriften, 0 Treffer). BGH: letzte Pressemitteilung 248/2026 (11.12.2026, Strafsache), 249/2026 noch nicht veröffentlicht. DMB-Betriebskostenspiegel unverändert.
+
+### Reddit
+
+Nicht erreichbar: Der eingebaute Browser sperrt reddit.com („Claude cannot access this site“). Keine Spiegelseiten oder Umwege genutzt. Keine Reddit-Befunde.
+
+### Geprüft
+
+`npm run check` grün (34 Seiten, 0 Verstöße; PDF-Konsistenz grün; 31 Eingaben, 0 Abweichungen). Lokal (vite preview, Playwright): neuer Artikel und Kürzungs-Check 200, Titel und Beschreibung korrekt, Bild lädt, bei 390 px kein Seitenüberlauf, keine Konsolenfehler; Artikel in /ratgeber und in der Sitemap.
+
 ## 12.12.2026 (4) — Rechtsmonitor neu: überwacht jetzt wirklich Gesetze und BGH
 
 ### Anlass
