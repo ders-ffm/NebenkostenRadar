@@ -286,7 +286,7 @@ const ARTIKEL_ROH = [
         { titel: "§ 7 HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__7.html" },
         { titel: "§ 34 RVG, Rechtsanwaltsvergütungsgesetz (RVG) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/rvg/__34.html" },
         { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
-        { titel: "Bundesgerichtshof, Az. VIII ZR 78/05" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 78/05 vom 08.03.2006 (bundesgerichtshof.de)", url: "https://www.bundesgerichtshof.de/SiteGlobals/Forms/Suche/EntscheidungssucheBGH_Formular.html?nn=373178&Aktenzeichen=true&templateQueryString=%22VIII%20ZR%2078%2F05%22" },
       ],
       // SEO-LAUF 20.11.2026: 177 Impressionen in 28 Tagen, Ø Position 20,1,
       // 0 Klicks; der Hauptbegriff "nebenkostenabrechnung prüfen lassen
@@ -399,7 +399,7 @@ const ARTIKEL_ROH = [
         { titel: "§ 560 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__560.html" },
         { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
         { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
-        { titel: "Bundesgerichtshof, Az. VIII ZR 167/03" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 167/03 vom 07.04.2004 (bundesgerichtshof.de)", url: "https://www.bundesgerichtshof.de/SiteGlobals/Forms/Suche/EntscheidungssucheBGH_Formular.html?nn=373178&Aktenzeichen=true&templateQueryString=%22VIII%20ZR%20167%2F03%22" },
       ],
       titelKurz: "Grundsteuerreform 2026 in der Abrechnung",
       titel: "Grundsteuerreform 2026: Auswirkungen auf die Nebenkostenabrechnung für Mieter",
@@ -928,7 +928,7 @@ const ARTIKEL_ROH = [
         { titel: "§ 556a BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556a.html" },
         { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
         { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
-        { titel: "Bundesgerichtshof, Az. VIII ZR 112/10" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 112/10 vom 17.11.2010 (bundesgerichtshof.de)", url: "https://www.bundesgerichtshof.de/SiteGlobals/Forms/Suche/EntscheidungssucheBGH_Formular.html?nn=373178&Aktenzeichen=true&templateQueryString=%22VIII%20ZR%20112%2F10%22" },
       ],
       // SEO-LAUF 18.10.2026: 249 Impressionen, Ø Position 7,4, 0 Klicks. Bisher
       // ohne eigenen Suchtitel ("Wasserkosten und Zähler prüfen | …") und
@@ -1096,7 +1096,7 @@ const ARTIKEL_ROH = [
         { titel: "§ 286 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__286.html" },
         { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
         { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
-        { titel: "Bundesgerichtshof, Az. VIII ZR 107/08" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 107/08 vom 21.01.2009 (bundesgerichtshof.de)", url: "https://www.bundesgerichtshof.de/SiteGlobals/Forms/Suche/EntscheidungssucheBGH_Formular.html?nn=373178&Aktenzeichen=true&templateQueryString=%22VIII%20ZR%20107%2F08%22" },
       ],
       // SEO-LAUF 18.10.2026: 491 Impressionen in 28 Tagen bei Ø Position 8,0,
       // aber 0 Klicks. Der Titel nennt jetzt den konkreten Stichtag, nach
@@ -1683,7 +1683,7 @@ const ARTIKEL_ROH = [
         { titel: "§ 1 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__1.html" },
         { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
         { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
-        { titel: "Bundesgerichtshof, Az. VIII ZR 78/05" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 78/05 vom 08.03.2006 (bundesgerichtshof.de)", url: "https://www.bundesgerichtshof.de/SiteGlobals/Forms/Suche/EntscheidungssucheBGH_Formular.html?nn=373178&Aktenzeichen=true&templateQueryString=%22VIII%20ZR%2078%2F05%22" },
       ],
       // SEO-LAUF 18.10.2026 (siehe CHANGELOG): Search Console 28 Tage
       // 992 Impressionen, Ø Position 10,2, CTR 0,8 %; zweitstärkste Seite
@@ -2011,7 +2011,7 @@ const ARTIKEL_ROH = [
       quellen: [
         { titel: "§ 556a BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556a.html" },
         { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
-        { titel: "Bundesgerichtshof, Az. VIII ZR 159/05" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 159/05 vom 31.05.2006 (bundesgerichtshof.de)", url: "https://www.bundesgerichtshof.de/SiteGlobals/Forms/Suche/EntscheidungssucheBGH_Formular.html?nn=373178&Aktenzeichen=true&templateQueryString=%22VIII%20ZR%20159%2F05%22" },
       ],
       aktualisiert: "Dezember 2026",
       faq: [
@@ -2065,7 +2065,7 @@ const ARTIKEL_ROH = [
         { titel: "§ 259 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__259.html" },
         { titel: "§ 273 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__273.html" },
         { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
-        { titel: "Bundesgerichtshof, Az. VIII ZR 78/05" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 78/05 vom 08.03.2006 (bundesgerichtshof.de)", url: "https://www.bundesgerichtshof.de/SiteGlobals/Forms/Suche/EntscheidungssucheBGH_Formular.html?nn=373178&Aktenzeichen=true&templateQueryString=%22VIII%20ZR%2078%2F05%22" },
       ],
       // SEO-LAUF 29.10.2026: Rechtsgrundlage aktualisiert. Seit 01.01.2025
       // steht das Einsichtsrecht ausdrücklich in § 556 Abs. 4 BGB (eingefügt
@@ -2134,7 +2134,7 @@ const ARTIKEL_ROH = [
         { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
         { titel: "§ 560 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__560.html" },
         { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
-        { titel: "Bundesgerichtshof, Az. VIII ZR 78/05" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 78/05 vom 08.03.2006 (bundesgerichtshof.de)", url: "https://www.bundesgerichtshof.de/SiteGlobals/Forms/Suche/EntscheidungssucheBGH_Formular.html?nn=373178&Aktenzeichen=true&templateQueryString=%22VIII%20ZR%2078%2F05%22" },
       ],
       aktualisiert: "Dezember 2026",
       faq: [
@@ -2233,7 +2233,7 @@ const ARTIKEL_ROH = [
         { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
         { titel: "§ 1 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__1.html" },
         { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
-        { titel: "Bundesgerichtshof, Az. VIII ZR 159/05" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 159/05 vom 31.05.2006 (bundesgerichtshof.de)", url: "https://www.bundesgerichtshof.de/SiteGlobals/Forms/Suche/EntscheidungssucheBGH_Formular.html?nn=373178&Aktenzeichen=true&templateQueryString=%22VIII%20ZR%20159%2F05%22" },
       ],
       aktualisiert: "Dezember 2026",
       faq: [
@@ -2282,7 +2282,7 @@ const ARTIKEL_ROH = [
         { titel: "§ 556 BGB, Bürgerliches Gesetzbuch (BGB) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/bgb/__556.html" },
         { titel: "§ 1 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__1.html" },
         { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
-        { titel: "Bundesgerichtshof, Az. VIII ZR 167/03" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 167/03 vom 07.04.2004 (bundesgerichtshof.de)", url: "https://www.bundesgerichtshof.de/SiteGlobals/Forms/Suche/EntscheidungssucheBGH_Formular.html?nn=373178&Aktenzeichen=true&templateQueryString=%22VIII%20ZR%20167%2F03%22" },
       ],
       aktualisiert: "Dezember 2026",
       faq: [
@@ -2332,8 +2332,8 @@ const ARTIKEL_ROH = [
       quellen: [
         { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
         { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
-        { titel: "Bundesgerichtshof, Az. VIII ZR 103/06" },
-        { titel: "Bundesgerichtshof, Az. VIII ZR 128/08" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 103/06 vom 20.09.2006 (bundesgerichtshof.de)", url: "https://www.bundesgerichtshof.de/SiteGlobals/Forms/Suche/EntscheidungssucheBGH_Formular.html?nn=373178&Aktenzeichen=true&templateQueryString=%22VIII%20ZR%20103%2F06%22" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 128/08 vom 08.04.2009 (bundesgerichtshof.de)", url: "https://www.bundesgerichtshof.de/SiteGlobals/Forms/Suche/EntscheidungssucheBGH_Formular.html?nn=373178&Aktenzeichen=true&templateQueryString=%22VIII%20ZR%20128%2F08%22" },
       ],
       aktualisiert: "Dezember 2026",
       faq: [
@@ -2378,9 +2378,9 @@ const ARTIKEL_ROH = [
         { titel: "§ 2 BetrKV, Betriebskostenverordnung (BetrKV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/betrkv/__2.html" },
         { titel: "§ 35a EStG, Einkommensteuergesetz (EStG) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/estg/__35a.html" },
         { titel: "Deutscher Mieterbund: Betriebskostenspiegel für Deutschland", url: "https://mieterbund.de/service/checks-formulare/betriebskosten/betriebskostenspiegel/" },
-        { titel: "Bundesgerichtshof, Az. VIII ZR 107/20" },
-        { titel: "Bundesgerichtshof, Az. VIII ZR 33/15" },
-        { titel: "Bundesgerichtshof, Az. VIII ZR 6/24" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 107/20 vom 10.11.2021 (bundesgerichtshof.de)", url: "https://www.bundesgerichtshof.de/SiteGlobals/Forms/Suche/EntscheidungssucheBGH_Formular.html?nn=373178&Aktenzeichen=true&templateQueryString=%22VIII%20ZR%20107%2F20%22" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 33/15 vom 10.02.2016 (bundesgerichtshof.de)", url: "https://www.bundesgerichtshof.de/SiteGlobals/Forms/Suche/EntscheidungssucheBGH_Formular.html?nn=373178&Aktenzeichen=true&templateQueryString=%22VIII%20ZR%2033%2F15%22" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 6/24 vom 20.05.2026 (bundesgerichtshof.de)", url: "https://www.bundesgerichtshof.de/SiteGlobals/Forms/Suche/EntscheidungssucheBGH_Formular.html?nn=373178&Aktenzeichen=true&templateQueryString=%22VIII%20ZR%206%2F24%22" },
       ],
       // SEO-LAUF 04.12.2026: 487 Impressionen in 28 Tagen bei Ø Position 59
       // (7 Tage: 241, Position 74), verteilt auf viele Varianten wie
@@ -2507,8 +2507,8 @@ const ARTIKEL_ROH = [
       id: "leerstand-nebenkosten-wer-zahlt",
       quellen: [
         { titel: "§ 7 HeizkostenV, Heizkostenverordnung (HeizkostenV) (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/heizkostenv/__7.html" },
-        { titel: "Bundesgerichtshof, Az. VIII ZR 159/05" },
-        { titel: "Bundesgerichtshof, Az. VIII ZR 9/14" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 159/05 vom 31.05.2006 (bundesgerichtshof.de)", url: "https://www.bundesgerichtshof.de/SiteGlobals/Forms/Suche/EntscheidungssucheBGH_Formular.html?nn=373178&Aktenzeichen=true&templateQueryString=%22VIII%20ZR%20159%2F05%22" },
+        { titel: "Bundesgerichtshof, Az. VIII ZR 9/14 vom 10.12.2014 (bundesgerichtshof.de)", url: "https://www.bundesgerichtshof.de/SiteGlobals/Forms/Suche/EntscheidungssucheBGH_Formular.html?nn=373178&Aktenzeichen=true&templateQueryString=%22VIII%20ZR%209%2F14%22" },
       ],
       aktualisiert: "Dezember 2026",
       faq: [
